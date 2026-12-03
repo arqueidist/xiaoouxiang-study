@@ -7,11 +7,10 @@
   <meta name="theme-color" content="#171e1b" media="(prefers-color-scheme: dark)">
   <meta name="description" content="五大阵营最新话题、Mond 日文问答和跨团饭圈词汇。">
   <title>推し手帖 · 吃瓜与日语学习</title>
-  <link rel="stylesheet" href="./styles.css">
+  <style><!-- SITE_STYLES --></style>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <script src="./app.js" defer></script>
 </head>
 <body>
   <div class="shell">
@@ -28,8 +27,12 @@
         <h1>吃瓜</h1>
         <div id="feed-groups" class="choices filter-strip" role="group" aria-label="阵营"></div>
         <div id="feed-sources" class="choices filter-strip source-strip" role="group" aria-label="来源"></div>
-        <p id="feed-status" class="reader-status" aria-live="polite"></p>
+        <p id="feed-status" class="reader-status" aria-live="polite">正在加载吃瓜话题…</p>
         <div id="gossip-list" class="gossip-list"></div>
+        <div id="feed-empty" class="card empty" hidden>
+          <p id="feed-empty-message"></p>
+          <button type="button" id="reset-feed" class="secondary">重置筛选</button>
+        </div>
         <button type="button" id="more-gossip" class="secondary more-gossip" hidden>加载更多</button>
       </section>
 
@@ -117,5 +120,6 @@
   </aside>
 
   <script id="site-data" type="application/json"><!-- SITE_DATA --></script>
+  <script><!-- SITE_SCRIPT --></script>
 </body>
 </html>

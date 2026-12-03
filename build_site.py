@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unicodedata import normalize
 
-from feed_crawler import FEED, GROUPS
+from feed_crawler import FEED, GROUPS, JAPAN, utc_date
 from mond_crawler import DATA, SOURCES, account_paths, atomic_write, read_json, sort_date
 
 
@@ -158,6 +158,17 @@ def write_text(name, content):
         atomic_write(path, content)
 
 
+def prepare_feed(feed):
+    for post in feed:
+        try:
+            stamp = utc_date(post["published_at"], JAPAN)
+            post["published_at"] = stamp
+            post["published_label"] = datetime.fromisoformat(stamp).astimezone(JAPAN).strftime("%Y/%m/%d %H:%M JST")
+        except (KeyError, AttributeError, ValueError, TypeError, OverflowError):
+            post["published_label"] = ""
+    feed.sort(key=lambda post: post["published_at"] if post["published_label"] else "", reverse=True)
+
+
 def build():
     posts, update = load_mond(read_json(SOURCES, {})["mond"])
     feed = read_json(FEED, [])
@@ -166,10 +177,14 @@ def build():
     if groups is None or vocab is None:
         raise SystemExit("缺少数据文件，请检查 data/ 目录。")
     collect_posts(posts, groups)
+    prepare_feed(feed)
     collect_vocabulary(posts, feed, vocab)
     payload = json.dumps({"posts": posts, "feed": feed, "feed_groups": GROUPS, "groups": groups, "vocab": vocab, "update": update},
                          ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     html = (SOURCE / "index.html").read_text(encoding="utf-8")
+    css = (SOURCE / "styles.css").read_text(encoding="utf-8")
+    script = (SOURCE / "app.js").read_text(encoding="utf-8")
+    html = html.replace("<!-- SITE_STYLES -->", css).replace("<!-- SITE_SCRIPT -->", script).replace("<!-- SITE_DATA -->", payload)
     manifest = {
         "name": "推し手帖 · 吃瓜与日语学习", "short_name": "推し手帖", "lang": "zh-CN",
         "id": "./", "scope": "./", "start_url": "./", "display": "standalone",
@@ -177,10 +192,9 @@ def build():
         "icons": [{"src": f"./icon-{size}.png", "sizes": f"{size}x{size}", "type": "image/png", "purpose": "any maskable"}
                   for size in (192, 512)],
     }
-    files = {"index.html": html.replace("<!-- SITE_DATA -->", payload),
+    files = {"index.html": html,
              "manifest.json": json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-             "styles.css": (SOURCE / "styles.css").read_text(encoding="utf-8"),
-             "app.js": (SOURCE / "app.js").read_text(encoding="utf-8"), ".nojekyll": ""}
+             "styles.css": css, "app.js": script, ".nojekyll": ""}
     worker = (SOURCE / "sw.js").read_text(encoding="utf-8")
     icons = {f"icon-{size}.png": png_icon(size) for size in (192, 512)}
     revision = hashlib.sha256("\0".join([worker, *files.values()]).encode("utf-8"))

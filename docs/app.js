@@ -1,12 +1,13 @@
 "use strict";
 
 const byId = id => document.getElementById(id);
-const { posts, groups, vocab, update, feed, feed_groups: feedGroups } = JSON.parse(byId("site-data").textContent);
+const payload = JSON.parse(byId("site-data").textContent);
+const { posts, groups, vocab, update } = payload;
+const isFeedPost = post => post && typeof post.id === "string" && typeof post.title === "string" && typeof post.url === "string";
+const feed = Array.isArray(payload.feed) ? payload.feed.filter(isFeedPost) : [];
+const feedGroups = Array.isArray(payload.feed_groups) ? payload.feed_groups : [];
 const feedById = new Map(feed.map(post => [post.id, post]));
 const vocabByWord = new Map(vocab.map(term => [term.word, term]));
-const dateFormat = new Intl.DateTimeFormat("zh-CN", {
-  timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit",
-});
 const PAGE_SIZE = 16;
 const members = new Map(groups.flatMap(group => group.members.map(member => [member.id, member])));
 const memberCounts = new Map([...members.keys()].map(id => [id, 0]));
@@ -56,7 +57,7 @@ function saveProgress(key, values) {
 
 const read = loadProgress("read");
 const remembered = loadProgress("vocab");
-const favorites = new Map(readStorage("favorites").filter(post => post && typeof post.id === "string").map(post => [post.id, post]));
+const favorites = new Map(readStorage("favorites").filter(isFeedPost).map(post => [post.id, post]));
 
 function element(tag, className = "", content = "") {
   const node = document.createElement(tag);
@@ -122,12 +123,13 @@ function openMember(id) {
 }
 
 function feedMetadata(post) {
-  const stamp = new Date(post.published_at);
-  const time = element("time", "", `${dateFormat.format(stamp)} JST`);
-  time.dateTime = post.published_at;
+  const utc = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2}):\d{2}(?:\+00:00|Z)$/.exec(post.published_at);
+  const labelTime = post.published_label || (utc && `${utc[1]} ${utc[2]} UTC`);
+  const time = labelTime ? element("time", "", labelTime) : element("span", "", "发布时间未提供");
+  if (labelTime) time.dateTime = post.published_at;
   const meta = [element("span", "name-tag", post.group), element("span", "name-tag", post.source_type)];
-  const label = post.source_name.replace(/^ガルちゃん · /, "");
-  if (label !== post.group) meta.push(element("span", "", label));
+  const label = (post.source_name || "").replace(/^ガルちゃん · /, "");
+  if (label && label !== post.group) meta.push(element("span", "", label));
   meta.push(time);
   if (Number.isInteger(post.comment_count)) meta.push(element("span", "", `${post.comment_count} 条评论`));
   return meta;
@@ -144,7 +146,7 @@ function toggleFavorite(post, control) {
     favorites.delete(post.id);
   } else {
     // A saved article keeps its text and word keys after it rolls out of the live list.
-    const highlights = Object.fromEntries(Object.entries(post.highlights).map(([field, matches]) =>
+    const highlights = Object.fromEntries(Object.entries(post.highlights || {}).map(([field, matches]) =>
       [field, matches.map(([start, end, index]) => [start, end, vocab[index].word])]));
     favorites.set(post.id, { ...post, highlights });
   }
@@ -153,17 +155,18 @@ function toggleFavorite(post, control) {
 }
 
 function gossipCard(post) {
+  const highlights = post.highlights || {};
   const article = element("article", "card gossip-card");
   const meta = element("div", "post-meta");
   meta.append(...feedMetadata(post));
   const title = element("h2");
   title.lang = "ja";
-  renderOriginal(title, post.title, post.highlights.title);
+  renderOriginal(title, post.title, highlights.title);
   article.append(meta, title);
   if (post.snippet) {
     const snippet = element("div", "original");
     snippet.lang = "ja";
-    renderOriginal(snippet, post.snippet, post.highlights.snippet);
+    renderOriginal(snippet, post.snippet, highlights.snippet);
     article.append(snippet);
   }
   const footer = element("footer", "post-footer");
@@ -185,7 +188,18 @@ function renderGossip(append = false) {
   const list = byId("gossip-list");
   if (append) list.append(...matches.slice(shownFeed - PAGE_SIZE, shownFeed).map(gossipCard));
   else list.replaceChildren(...matches.slice(0, shownFeed).map(gossipCard));
-  if (!matches.length) list.append(element("p", "card empty", "这个筛选暂无话题。"));
+  const message = feed.length ? "当前阵营和来源组合没有话题。" : "吃瓜流暂时没有可用话题，请稍后刷新。";
+  const allSources = feedGroup === "全部" && feedSource === "全部";
+  if (byId("feed-empty")) {
+    byId("feed-empty").hidden = Boolean(matches.length);
+    byId("feed-empty-message").textContent = message;
+    byId("reset-feed").hidden = allSources;
+  } else if (!matches.length) {
+    // A previously cached v2 document may still request the standalone script.
+    const empty = element("div", "card empty", message);
+    if (!allSources) empty.append(button("重置筛选", resetFeed, "secondary"));
+    list.append(empty);
+  }
   byId("feed-status").textContent = `${matches.length} 条话题 · 按发布时间排序`;
   byId("more-gossip").hidden = matches.length <= shownFeed;
   setChoices(byId("feed-groups"), feedGroup);
@@ -209,6 +223,15 @@ byId("more-gossip").addEventListener("click", () => {
   shownFeed += PAGE_SIZE;
   renderGossip(true);
 });
+function resetFeed() {
+  feedGroup = "全部";
+  feedSource = "全部";
+  shownFeed = PAGE_SIZE;
+  renderGossip();
+  byId("feed-groups").firstElementChild.focus();
+}
+const resetFeedButton = byId("reset-feed");
+if (resetFeedButton) resetFeedButton.addEventListener("click", resetFeed);
 
 function renderProfiles() {
   setChoices(byId("profile-groups"), profileGroup);
@@ -283,7 +306,7 @@ function closeDefinition(restoreFocus = false) {
 function renderOriginal(target, text, highlights = []) {
   const fragment = document.createDocumentFragment();
   // The builder records character offsets. Array.from keeps emoji as one character.
-  const characters = Array.from(text);
+  const characters = Array.from(text || "");
   let offset = 0;
   for (const [start, end, term] of highlights) {
     const entry = typeof term === "string" ? vocabByWord.get(term) : vocab[term];
@@ -331,10 +354,9 @@ function renderPost() {
   byId("answer-icon").hidden = isSaved;
   byId("question-label").textContent = isSaved ? "标题" : "提问";
   byId("answer-label").textContent = isSaved ? "摘要" : "回答";
-  renderOriginal(byId("question"), isSaved ? activePost.title : activePost.question,
-    activePost.highlights[isSaved ? "title" : "question"]);
-  renderOriginal(byId("answer"), isSaved ? activePost.snippet : activePost.answer,
-    activePost.highlights[isSaved ? "snippet" : "answer"]);
+  const highlights = activePost.highlights || {};
+  renderOriginal(byId("question"), isSaved ? activePost.title : activePost.question, highlights[isSaved ? "title" : "question"]);
+  renderOriginal(byId("answer"), isSaved ? activePost.snippet : activePost.answer, highlights[isSaved ? "snippet" : "answer"]);
   byId("post-link").hidden = !setSource(byId("post-link"), activePost.url);
   byId("previous").disabled = !history.length && filtered.indexOf(activePost) === 0;
   byId("next").disabled = filtered.length < 2;
@@ -457,5 +479,6 @@ filterPosts();
 selectVocabGroup("全部");
 
 if (location.protocol !== "file:" && "serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Service worker registration failed", error));
+  navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+    .catch(error => console.warn("Service worker registration failed", error));
 }

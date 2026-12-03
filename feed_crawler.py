@@ -20,7 +20,7 @@ JAPAN = timezone(timedelta(hours=9))
 GROUPS = ("指原系", "乃木坂46", "櫻坂46", "日向坂46", "AKB48")
 GROUP_LIMIT = 40
 GIRLS = "https://girlschannel.net"
-USER_AGENT = "Mozilla/5.0 (compatible; MondNotebook/2.0; public feed reader)"
+USER_AGENT = "Mozilla/5.0 (compatible; MondNotebook/2.1; public feed reader)"
 TOPIC = re.compile(r"/topics/(\d+)/?")
 GIRLS_DATE = re.compile(r"(\d{4}/\d{1,2}/\d{1,2})(?:\([^)]*\))?\s+(\d{1,2}:\d{2})")
 LOG = logging.getLogger(__name__)
@@ -34,8 +34,9 @@ class Fetcher:
         if self.last_request is not None:
             time.sleep(max(0, 1.5 - (time.monotonic() - self.last_request)))
         self.last_request = time.monotonic()
-        headers = {"User-Agent": USER_AGENT, "Accept": "application/xml, text/xml, text/html, */*"}
-        with urlopen(Request(url, headers=headers), timeout=10) as response:
+        headers = {"User-Agent": USER_AGENT, "Accept-Language": "ja,en;q=0.7",
+                   "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, text/html, */*;q=0.5"}
+        with urlopen(Request(url, headers=headers), timeout=12) as response:
             data = response.read(2_000_001)
             if len(data) > 2_000_000:
                 raise ValueError("响应超过 2 MB")
@@ -248,22 +249,32 @@ def mond_posts(account):
             LOG.warning("Mond · %s：跳过无效条目（%s）", account["username"], error)
 
 
+def source_key(post):
+    return post["group"], post["source_type"], post["source_name"]
+
+
 def collect(config, previous, fetcher):
-    active = set()
+    refreshed = {}
     fresh = []
+    prior_counts = Counter(source_key(post) for post in previous)
 
     def attempt(group, kind, name, load):
         if group not in GROUPS:
             LOG.warning("%s：跳过未知阵营 %s", name, group)
             return
-        active.add((group, kind, name))
+        key = (group, kind, name)
+        refreshed.setdefault(key, False)
         try:
             posts = list(load())
         except Exception as error:
-            LOG.warning("%s · %s：跳过（%s）", group, name, error)
+            LOG.warning("%s · %s：抓取失败（%s），保留 %s 条历史", group, name, error, prior_counts[key])
             return
+        if not posts:
+            LOG.warning("%s · %s：返回 0 条，保留 %s 条历史", group, name, prior_counts[key])
+            return
+        refreshed[key] = True
         fresh.extend(posts)
-        latest = max((post["published_at"] for post in posts), default="—")
+        latest = max(post["published_at"] for post in posts)
         LOG.info("%s · %s：%s 条，最新 %s", group, name, len(posts), latest)
 
     for group, feeds in config["rss"].items():
@@ -277,18 +288,25 @@ def collect(config, previous, fetcher):
     for account in config["mond"]:
         attempt(account["group"], "Mond", account.get("name", account["username"]), lambda: mond_posts(account))
 
-    unique = {post["url"]: post for post in previous
-              if (post["group"], post["source_type"], post["source_name"]) in active}
+    if previous and not fresh:
+        LOG.warning("本轮没有来源返回帖子，保留整个上次快照（%s 条）", len(previous))
+        return previous
+
+    unique = {post["url"]: dict(post) for post in previous if source_key(post) in refreshed}
+    protected = {url: post for url, post in unique.items() if not refreshed[source_key(post)]}
     # A current copy refreshes the comment count. A topic found by multiple keywords uses the first configured match.
     unique.update((post["url"], post) for post in reversed(fresh))
-    counts = Counter()
-    output = []
-    for post in sorted(unique.values(), key=lambda row: (row["published_at"], row["id"]), reverse=True):
+    # Reserve the existing slots of unavailable sources before applying the group cap.
+    output = list(protected.values())
+    counts = Counter(post["group"] for post in output)
+    order = lambda row: (row["published_at"], row["id"])
+    for post in sorted(unique.values(), key=order, reverse=True):
         group = post["group"]
-        if counts[group] < GROUP_LIMIT:
+        if post["url"] not in protected and counts[group] < GROUP_LIMIT:
             output.append(post)
             counts[group] += 1
-    enrich_girls(output, previous, fetcher)
+    output.sort(key=order, reverse=True)
+    enrich_girls((post for post in output if post["url"] not in protected), previous, fetcher)
     return output
 
 
@@ -297,7 +315,7 @@ def main():
     with archive_lock(FEED):
         previous = read_json(FEED, [])
         output = collect(read_json(SOURCES, {}), previous, Fetcher())
-        if output != previous or not FEED.exists():
+        if (output and output != previous) or not FEED.exists():
             save_json(FEED, output)
     counts = Counter(post["group"] for post in output)
     LOG.info("合并后 %s 条（%s）", len(output), " / ".join(f"{group} {counts[group]}" for group in GROUPS))

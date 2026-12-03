@@ -106,6 +106,7 @@ h1 { margin: 1.25rem 0 .6rem; letter-spacing: -.025em; font-size: clamp(1.85rem,
 .gossip-card .post-footer { margin-top: .65rem; }
 .gossip-card .secondary[aria-pressed="true"] { color: var(--on-yellow); background: var(--yellow); }
 .more-gossip { margin-top: .8rem; width: 100%; }
+#reset-feed { margin-top: .4rem; }
 .reader-filters { padding: .35rem .9rem; }
 .switch-row { display: flex; align-items: center; justify-content: space-between; gap: .65rem; min-height: 3.35rem; cursor: pointer; font-size: .9rem; }
 .switch-row small { display: block; font-size: .8rem; color: var(--muted); }
