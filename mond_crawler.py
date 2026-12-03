@@ -1,4 +1,4 @@
-"""Archive the public Q&A feed at https://mond.how/tomoko_equall."""
+"""Archive the public Q&A feeds configured in data/sources.json."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import sys
 import tempfile
 import time
 from contextlib import contextmanager
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -20,14 +21,10 @@ from urllib.request import Request, urlopen
 
 
 ORIGIN = "https://mond.how"
-USERNAME = "tomoko_equall"
-PROFILE = f"{ORIGIN}/{USERNAME}"
 GRAPHQL = "https://mond-hasura-7b6dhlwlea-an.a.run.app/v1/graphql"
 COMMENT_DETAIL = "https://api.mond.how/v1/comment-detail"
 DATA = Path(__file__).resolve().parent / "data"
-ARCHIVE = DATA / "mond_tomoko_equall.json"
-CHECKPOINT = DATA / ".mond_tomoko_equall.checkpoint.json"
-UPDATE = DATA / "update.json"
+SOURCES = DATA / "sources.json"
 PAGE_SIZE = 25
 EXISTING_LIMIT = 5
 TOPIC_PATH = re.compile(r"/(?:(?:[a-z]{2})/)?topics/([a-z0-9]+)/([a-z0-9]+)(?:/.*)?", re.I)
@@ -66,6 +63,24 @@ query GetUserItemFeedByAuthor($authorId: String!, $limit: Int!, $after: user_ite
 
 class SourceError(RuntimeError):
     pass
+
+
+@dataclass(frozen=True)
+class AccountPaths:
+    archive: Path
+    checkpoint: Path
+    update: Path
+    all_posts: Path
+    new_posts: Path
+
+
+def account_paths(username):
+    if not re.fullmatch(r"[A-Za-z0-9_]+", username):
+        raise ValueError(f"无效 Mond 用户名：{username}")
+    stem = f"mond_{username}"
+    prefix = "" if username == "tomoko_equall" else f"{stem}_"
+    return AccountPaths(DATA / f"{stem}.json", DATA / f".{stem}.checkpoint.json", DATA / f"{prefix}update.json",
+                        DATA / f"{prefix}all_posts.md", DATA / f"{prefix}new_posts.md")
 
 
 class BodyText(HTMLParser):
@@ -169,11 +184,11 @@ def save_json(path, value):
 
 
 @contextmanager
-def archive_lock():
+def archive_lock(archive):
     # The OS releases this lock even when the crawler is interrupted.
     import hashlib
 
-    key = hashlib.sha256(os.path.normcase(str(ARCHIVE)).encode()).hexdigest()
+    key = hashlib.sha256(os.path.normcase(str(archive)).encode()).hexdigest()
     lock = Path(tempfile.gettempdir()) / f"mond-{key}.lock"
     with lock.open("a+b") as file:
         file.seek(0)
@@ -192,9 +207,10 @@ def archive_lock():
 
 
 class Run:
-    def __init__(self, full):
-        self.archive = Archive(read_json(ARCHIVE, []))
-        self.state = read_json(CHECKPOINT, None)
+    def __init__(self, full, paths):
+        self.paths = paths
+        self.archive = Archive(read_json(paths.archive, []))
+        self.state = read_json(paths.checkpoint, None)
         if self.state:
             self.replay()
             if full and not self.state["full"]:
@@ -208,7 +224,7 @@ class Run:
         for post in self.state["pending"]:
             self.archive.add(post)
         if self.state["pending"]:
-            save_json(ARCHIVE, self.archive.ordered())
+            save_json(self.paths.archive, self.archive.ordered())
 
     def save_batch(self, posts, cursor):
         accepted = []
@@ -226,7 +242,7 @@ class Run:
                 break
         # Record the batch before publishing the archive so either file can be recovered.
         self.state.update(cursor=cursor, streak=streak, new=sorted(self.new | new_keys), pending=accepted)
-        save_json(CHECKPOINT, self.state)
+        save_json(self.paths.checkpoint, self.state)
         self.new.update(new_keys)
         self.replay()
         return len(accepted)
@@ -236,18 +252,18 @@ class Run:
 
     def export(self, complete):
         posts = self.archive.ordered()
-        if not ARCHIVE.exists():
-            save_json(ARCHIVE, posts)
+        if not self.paths.archive.exists():
+            save_json(self.paths.archive, posts)
         new = [post for post in posts if (post["id"] or post["url"]) in self.new]
-        write_markdown(DATA / "all_posts.md", "全部问答", posts, "暂无问答。")
-        write_markdown(DATA / "new_posts.md", "本次新增问答", new, "无更新。" if complete else "本次尚未抓到新增问答。")
+        write_markdown(self.paths.all_posts, "全部问答", posts, "暂无问答。")
+        write_markdown(self.paths.new_posts, "本次新增问答", new, "无更新。" if complete else "本次尚未抓到新增问答。")
         if complete:
-            update = read_json(UPDATE, {"latest_batch_at": None, "latest_batch_ids": []})
+            update = read_json(self.paths.update, {"latest_batch_at": None, "latest_batch_ids": []})
             now = datetime.now(timezone.utc).isoformat(timespec="seconds")
             update.update(updated_at=now, new_count=len(new))
             if new:
                 update.update(latest_batch_at=now, latest_batch_ids=[post["id"] or post["url"] for post in new])
-            save_json(UPDATE, update)
+            save_json(self.paths.update, update)
         return len(posts), len(new)
 
 
@@ -265,7 +281,9 @@ def write_markdown(path, title, posts, empty):
 
 
 class Requests:
-    def __init__(self):
+    def __init__(self, username):
+        self.username = username
+        self.profile = f"{ORIGIN}/{username}"
         self.last = None
 
     def pause(self):
@@ -287,7 +305,7 @@ class Requests:
 
     def get(self, url, payload=None, parse=lambda text: text):
         def fetch():
-            headers = {"Accept": "application/json, text/html", "Referer": PROFILE}
+            headers = {"Accept": "application/json, text/html", "Referer": self.profile}
             body = None
             if payload is not None:
                 headers.update({"Content-Type": "application/json", "Origin": ORIGIN})
@@ -405,7 +423,7 @@ def api_posts(rows, requests, run, graphql_only=False):
 def from_api(run, requests, graphql_only=False):
     if run.stopped():
         return "连续 5 条已存在，增量抓取结束"
-    users = requests.graphql("GetUsersByUsername", AUTHOR_QUERY, {"username": USERNAME}).get("user")
+    users = requests.graphql("GetUsersByUsername", AUTHOR_QUERY, {"username": requests.username}).get("user")
     if not users or len(users) != 1 or not users[0].get("id"):
         raise SourceError("GraphQL 未返回唯一的作者 ID。")
     author = users[0]["id"]
@@ -487,7 +505,7 @@ def from_browser(run, requests):
     with browser_context() as (context, browser_error):
         listing = context.new_page()
         detail = context.new_page()
-        browser_navigate(listing, PROFILE, DETAIL_LINK, requests, browser_error)
+        browser_navigate(listing, requests.profile, DETAIL_LINK, requests, browser_error)
         seen = set()
         stalls = 0
         run.state.update(cursor=None, streak=0)
@@ -524,15 +542,11 @@ def from_browser(run, requests):
             listing.wait_for_timeout(2000)
 
 
-def main():
-    parser = argparse.ArgumentParser(description="抓取 Mond tomoko_equall 的公开问答。")
-    parser.add_argument("--full", action="store_true", help="抓到列表末尾，忽略连续 5 条已存在的停止条件")
-    parser.add_argument("--graphql-only", action="store_true", help="只请求 GraphQL，保存公开可见的正文，不使用浏览器或详情页")
-    args = parser.parse_args()
-    DATA.mkdir(parents=True, exist_ok=True)
-    with archive_lock():
-        run = Run(args.full)
-        requests = Requests()
+def crawl_account(username, args):
+    paths = account_paths(username)
+    with archive_lock(paths.archive):
+        run = Run(args.full, paths)
+        requests = Requests(username)
         complete = False
         try:
             try:
@@ -543,18 +557,30 @@ def main():
                 print(f"API 路径暂不可用，改用 Playwright：{error}", file=sys.stderr, flush=True)
                 result = from_browser(run, requests)
             complete = True
+        finally:
+            total, new = run.export(complete)
+            print(f"{username}：存档 {total} 条，本次新增 {new} 条。", flush=True)
+        paths.checkpoint.unlink(missing_ok=True)
+        print(result, flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="抓取 data/sources.json 中的 Mond 公开问答。")
+    parser.add_argument("--full", action="store_true", help="抓到列表末尾，忽略连续 5 条已存在的停止条件")
+    parser.add_argument("--graphql-only", action="store_true", help="只请求 GraphQL，保存公开可见的正文，不使用浏览器或详情页")
+    args = parser.parse_args()
+    accounts = list(dict.fromkeys(account["username"] for account in read_json(SOURCES, {})["mond"]))
+    failed = 0
+    for username in accounts:
+        try:
+            crawl_account(username, args)
         except KeyboardInterrupt:
             print("抓取已中断，保留进度供下次续传。", file=sys.stderr)
             return 130
         except Exception as error:
-            print(f"抓取未完成：{error}", file=sys.stderr)
-            return 1
-        finally:
-            total, new = run.export(complete)
-            print(f"存档 {total} 条，本次新增 {new} 条，已生成两份 Markdown。", flush=True)
-        CHECKPOINT.unlink(missing_ok=True)
-        print(result, flush=True)
-        return 0
+            failed += 1
+            print(f"{username}：抓取未完成，跳过（{error}）", file=sys.stderr, flush=True)
+    return int(bool(accounts) and failed == len(accounts))
 
 
 if __name__ == "__main__":

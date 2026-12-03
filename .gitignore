@@ -1,4 +1,4 @@
 /.mond-venv/
 /__pycache__/
 /logs/
-/data/.mond_tomoko_equall.checkpoint.json
+/data/.mond_*.checkpoint.json

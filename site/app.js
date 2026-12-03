@@ -1,7 +1,13 @@
 "use strict";
 
 const byId = id => document.getElementById(id);
-const { posts, groups, vocab, update } = JSON.parse(byId("site-data").textContent);
+const { posts, groups, vocab, update, feed, feed_groups: feedGroups } = JSON.parse(byId("site-data").textContent);
+const feedById = new Map(feed.map(post => [post.id, post]));
+const vocabByWord = new Map(vocab.map(term => [term.word, term]));
+const dateFormat = new Intl.DateTimeFormat("zh-CN", {
+  timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit",
+});
+const PAGE_SIZE = 16;
 const members = new Map(groups.flatMap(group => group.members.map(member => [member.id, member])));
 const memberCounts = new Map([...members.keys()].map(id => [id, 0]));
 for (const post of posts) {
@@ -22,14 +28,22 @@ let definitionTrigger = null;
 let vocabGroup = "全部";
 let deck = [];
 let flipped = false;
+let feedGroup = "全部";
+let feedSource = "全部";
+let shownFeed = PAGE_SIZE;
+let studySource = "mond";
 
-function loadProgress(key) {
+function readStorage(key) {
   try {
     const saved = JSON.parse(localStorage.getItem(`mond-notebook-${key}`));
-    return new Set(Array.isArray(saved) ? saved : []);
+    return Array.isArray(saved) ? saved : [];
   } catch {
-    return new Set();
+    return [];
   }
+}
+
+function loadProgress(key) {
+  return new Set(readStorage(key));
 }
 
 function saveProgress(key, values) {
@@ -42,6 +56,7 @@ function saveProgress(key, values) {
 
 const read = loadProgress("read");
 const remembered = loadProgress("vocab");
+const favorites = new Map(readStorage("favorites").filter(post => post && typeof post.id === "string").map(post => [post.id, post]));
 
 function element(tag, className = "", content = "") {
   const node = document.createElement(tag);
@@ -60,7 +75,7 @@ function button(label, handler, className = "") {
 function setSource(link, source) {
   try {
     const url = new URL(source);
-    if (url.origin !== "https://mond.how" || !url.pathname.startsWith("/topics/")) return false;
+    if (!["https:", "http:"].includes(url.protocol) || url.username || url.password) return false;
     link.href = url.href;
     return true;
   } catch {
@@ -70,6 +85,7 @@ function setSource(link, source) {
 
 function showTab(id) {
   closeDefinition();
+  if (id === "reader" && studySource === "saved") filterPosts();
   for (const tab of tabs) {
     const active = tab.getAttribute("aria-controls") === id;
     byId(tab.getAttribute("aria-controls")).hidden = !active;
@@ -96,6 +112,7 @@ function setChoices(container, selected) {
 }
 
 function openMember(id) {
+  studySource = "mond";
   membersOnly.checked = true;
   memberFilter.value = id;
   newOnly.checked = false;
@@ -103,6 +120,95 @@ function openMember(id) {
   showTab("reader");
   memberFilter.focus({ preventScroll: true });
 }
+
+function feedMetadata(post) {
+  const stamp = new Date(post.published_at);
+  const time = element("time", "", `${dateFormat.format(stamp)} JST`);
+  time.dateTime = post.published_at;
+  const meta = [element("span", "name-tag", post.group), element("span", "name-tag", post.source_type)];
+  const label = post.source_name.replace(/^ガルちゃん · /, "");
+  if (label !== post.group) meta.push(element("span", "", label));
+  meta.push(time);
+  if (Number.isInteger(post.comment_count)) meta.push(element("span", "", `${post.comment_count} 条评论`));
+  return meta;
+}
+
+function updateStar(control, id) {
+  const saved = favorites.has(id);
+  control.textContent = saved ? "★ 已收入学习库" : "☆ 收入学习库";
+  control.setAttribute("aria-pressed", saved);
+}
+
+function toggleFavorite(post, control) {
+  if (favorites.has(post.id)) {
+    favorites.delete(post.id);
+  } else {
+    // A saved article keeps its text and word keys after it rolls out of the live list.
+    const highlights = Object.fromEntries(Object.entries(post.highlights).map(([field, matches]) =>
+      [field, matches.map(([start, end, index]) => [start, end, vocab[index].word])]));
+    favorites.set(post.id, { ...post, highlights });
+  }
+  saveProgress("favorites", favorites.values());
+  updateStar(control, post.id);
+}
+
+function gossipCard(post) {
+  const article = element("article", "card gossip-card");
+  const meta = element("div", "post-meta");
+  meta.append(...feedMetadata(post));
+  const title = element("h2");
+  title.lang = "ja";
+  renderOriginal(title, post.title, post.highlights.title);
+  article.append(meta, title);
+  if (post.snippet) {
+    const snippet = element("div", "original");
+    snippet.lang = "ja";
+    renderOriginal(snippet, post.snippet, post.highlights.snippet);
+    article.append(snippet);
+  }
+  const footer = element("footer", "post-footer");
+  const star = button("", () => toggleFavorite(post, star), "secondary");
+  updateStar(star, post.id);
+  const link = element("a", "", "看原帖 ↗");
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  footer.append(star);
+  if (setSource(link, post.url)) footer.append(link);
+  article.append(footer);
+  return article;
+}
+
+function renderGossip(append = false) {
+  closeDefinition();
+  const matches = feed.filter(post => (feedGroup === "全部" || post.group === feedGroup) &&
+    (feedSource === "全部" || post.source_type === feedSource));
+  const list = byId("gossip-list");
+  if (append) list.append(...matches.slice(shownFeed - PAGE_SIZE, shownFeed).map(gossipCard));
+  else list.replaceChildren(...matches.slice(0, shownFeed).map(gossipCard));
+  if (!matches.length) list.append(element("p", "card empty", "这个筛选暂无话题。"));
+  byId("feed-status").textContent = `${matches.length} 条话题 · 按发布时间排序`;
+  byId("more-gossip").hidden = matches.length <= shownFeed;
+  setChoices(byId("feed-groups"), feedGroup);
+  setChoices(byId("feed-sources"), feedSource);
+}
+
+for (const [id, options] of [["feed-groups", ["全部", ...feedGroups]], ["feed-sources", ["全部", "まとめ", "ガルちゃん", "Mond"]]]) {
+  for (const choice of options) {
+    const label = choice === "AKB48" ? choice : choice.replace(/46$/, "");
+    const control = button(label, () => {
+      if (id === "feed-groups") feedGroup = choice;
+      else feedSource = choice;
+      shownFeed = PAGE_SIZE;
+      renderGossip();
+    });
+    control.dataset.choice = choice;
+    byId(id).append(control);
+  }
+}
+byId("more-gossip").addEventListener("click", () => {
+  shownFeed += PAGE_SIZE;
+  renderGossip(true);
+});
 
 function renderProfiles() {
   setChoices(byId("profile-groups"), profileGroup);
@@ -139,9 +245,14 @@ memberFilter.value = "";
 function postKey(post) { return post.id || post.url; }
 
 function filterPosts() {
-  filtered = posts.filter(post => (!membersOnly.checked || post.has_member) &&
-    (!memberFilter.value || post.tags.includes(memberFilter.value)) &&
-    (!newOnly.checked || latestBatch.has(postKey(post))));
+  const isSaved = studySource === "saved";
+  setChoices(byId("study-sources"), studySource);
+  memberFilter.hidden = isSaved;
+  byId("mond-filters").hidden = isSaved;
+  filtered = isSaved ? Array.from(favorites.values()).reverse().map(post => feedById.get(post.id) || post) :
+    posts.filter(post => (!membersOnly.checked || post.has_member) &&
+      (!memberFilter.value || post.tags.includes(memberFilter.value)) &&
+      (!newOnly.checked || latestBatch.has(postKey(post))));
   history = [];
   activePost = filtered[0] || null;
   renderPost();
@@ -175,9 +286,11 @@ function renderOriginal(target, text, highlights = []) {
   const characters = Array.from(text);
   let offset = 0;
   for (const [start, end, term] of highlights) {
+    const entry = typeof term === "string" ? vocabByWord.get(term) : vocab[term];
+    if (!entry) continue;
     const matched = characters.slice(start, end).join("");
     fragment.append(characters.slice(offset, start).join(""));
-    const control = button(matched, () => showDefinition(vocab[term], control), "word-hit");
+    const control = button(matched, () => showDefinition(entry, control), "word-hit");
     control.setAttribute("aria-expanded", "false");
     control.setAttribute("aria-controls", "definition");
     fragment.append(control);
@@ -196,6 +309,7 @@ function updatePostProgress() {
 
 function renderPost() {
   closeDefinition();
+  const isSaved = studySource === "saved";
   byId("no-post").hidden = Boolean(activePost);
   byId("post-card").hidden = !activePost;
   byId("reader-actions").hidden = !activePost;
@@ -203,15 +317,24 @@ function renderPost() {
   byId("result-label").textContent = activePost ?
     `第 ${filtered.indexOf(activePost) + 1} 条 · 共 ${filtered.length} 条` : "共 0 条";
   if (!activePost) {
-    byId("no-post").textContent = newOnly.checked && !latestBatch.size ?
+    byId("no-post").textContent = isSaved ? "还没有收藏。去吃瓜页把想精读的帖子收入学习库。" : newOnly.checked && !latestBatch.size ?
       "暂无增量批次。关闭「仅看最近新增」即可浏览存档。" : "没有符合筛选条件的原帖。";
     return;
   }
-  const meta = [element("span", "", activePost.created_at.slice(0, 10) || "日期不详")];
-  for (const tag of activePost.tags) meta.push(element("span", "name-tag", members.get(tag).name));
-  if (latestBatch.has(postKey(activePost))) meta.push(element("span", "name-tag", "最近新增"));
+  const meta = isSaved ? feedMetadata(activePost) : [element("span", "", activePost.created_at.slice(0, 10) || "日期不详")];
+  if (!isSaved) {
+    for (const tag of activePost.tags) meta.push(element("span", "name-tag", members.get(tag).name));
+    if (latestBatch.has(postKey(activePost))) meta.push(element("span", "name-tag", "最近新增"));
+  }
   byId("post-meta").replaceChildren(...meta);
-  for (const field of ["question", "answer"]) renderOriginal(byId(field), activePost[field], activePost.highlights[field]);
+  byId("question-icon").hidden = isSaved;
+  byId("answer-icon").hidden = isSaved;
+  byId("question-label").textContent = isSaved ? "标题" : "提问";
+  byId("answer-label").textContent = isSaved ? "摘要" : "回答";
+  renderOriginal(byId("question"), isSaved ? activePost.title : activePost.question,
+    activePost.highlights[isSaved ? "title" : "question"]);
+  renderOriginal(byId("answer"), isSaved ? activePost.snippet : activePost.answer,
+    activePost.highlights[isSaved ? "snippet" : "answer"]);
   byId("post-link").hidden = !setSource(byId("post-link"), activePost.url);
   byId("previous").disabled = !history.length && filtered.indexOf(activePost) === 0;
   byId("next").disabled = filtered.length < 2;
@@ -245,6 +368,10 @@ byId("post-progress").addEventListener("click", () => {
   updatePostProgress();
 });
 for (const input of [membersOnly, memberFilter, newOnly]) input.addEventListener("change", filterPosts);
+for (const control of byId("study-sources").children) control.addEventListener("click", () => {
+  studySource = control.dataset.choice;
+  filterPosts();
+});
 for (const id of ["random", "next"]) byId(id).addEventListener("click", randomPost);
 byId("close-definition").addEventListener("click", () => closeDefinition(true));
 document.addEventListener("keydown", event => {
@@ -273,7 +400,7 @@ function renderFlashSide() {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     if (setSource(link, example.url)) {
-      const caption = element("figcaption");
+      const caption = element("figcaption", "", `${example.collection} · `);
       caption.append(link);
       figure.append(caption);
     }
@@ -321,10 +448,11 @@ byId("flash-card").addEventListener("click", () => {
 byId("again").addEventListener("click", () => advanceFlash(false));
 byId("remember").addEventListener("click", () => advanceFlash(true));
 
-byId("update-label").textContent = `更新于 ${update.updated_at_local} | 共 ${posts.length} 条`;
+byId("update-label").textContent = update.updated_at_local ? `更新于 ${update.updated_at_local} | Mond 共 ${posts.length} 条` : `Mond 共 ${posts.length} 条`;
 byId("new-count").textContent = `本次新增 ${update.new_count} 条`;
 byId("batch-label").textContent = update.latest_batch_at_local ? `${update.latest_batch_at_local} · ${latestBatch.size} 条` : "暂无增量批次";
 renderProfiles();
+renderGossip();
 filterPosts();
 selectVocabGroup("全部");
 

@@ -95,7 +95,17 @@ h1 { margin: 1.25rem 0 .6rem; letter-spacing: -.025em; font-size: clamp(1.85rem,
 .empty { padding: 1rem; color: var(--muted); }
 @media (min-width: 44rem) { .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-#reader, #flashcards { max-width: 42rem; margin-inline: auto; }
+#gossip, #reader, #flashcards { max-width: 42rem; margin-inline: auto; }
+.filter-strip { flex-wrap: nowrap; overflow-x: auto; padding: .2rem .2rem .4rem; scrollbar-width: thin; }
+.filter-strip button { white-space: nowrap; }
+.source-strip { margin-top: -.45rem; }
+.gossip-list { display: grid; gap: .65rem; }
+.gossip-card { padding: 1rem; }
+.gossip-card h2 { margin: .6rem 0 .35rem; font-size: 1.08rem; line-height: 1.65; overflow-wrap: anywhere; }
+.gossip-card .original { color: var(--muted); font-size: .95rem; }
+.gossip-card .post-footer { margin-top: .65rem; }
+.gossip-card .secondary[aria-pressed="true"] { color: var(--on-yellow); background: var(--yellow); }
+.more-gossip { margin-top: .8rem; width: 100%; }
 .reader-filters { padding: .35rem .9rem; }
 .switch-row { display: flex; align-items: center; justify-content: space-between; gap: .65rem; min-height: 3.35rem; cursor: pointer; font-size: .9rem; }
 .switch-row small { display: block; font-size: .8rem; color: var(--muted); }
@@ -104,6 +114,9 @@ h1 { margin: 1.25rem 0 .6rem; letter-spacing: -.025em; font-size: clamp(1.85rem,
 .switch-row input:checked { background: var(--primary); border-color: var(--primary); }
 .switch-row input:checked::before { margin-inline-start: calc(1.43rem - 1px); background: var(--on-primary); }
 .member-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; padding: .5rem 0; border-block: 1px solid var(--line); }
+.member-row:first-child { border-top: 0; }
+.member-row:has(select[hidden]) { grid-template-columns: 1fr; border-bottom: 0; }
+#mond-filters .switch-row + .switch-row { border-top: 1px solid var(--line); }
 select { width: 100%; }
 .reader-status { margin: .85rem .2rem .6rem; font-size: .875rem; color: var(--muted); }
 .post-card { padding: clamp(.9rem, 4vw, 1.45rem); }
@@ -139,17 +152,10 @@ blockquote { margin: 0; }
 .examples a { display: inline-block; padding-block: .5rem; }
 
 .bottom-bar { position: fixed; inset: auto 0 0; z-index: 2; border-top: 1px solid var(--line); background: var(--surface); padding: .35rem max(.6rem, env(safe-area-inset-right)) max(.35rem, env(safe-area-inset-bottom)) max(.6rem, env(safe-area-inset-left)); }
-.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .3rem; max-width: 38rem; margin: 0 auto; }
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; max-width: 38rem; margin: 0 auto; }
 .tabs button { display: grid; justify-items: center; align-content: center; gap: .35rem; min-height: 3.45rem; color: var(--muted); background: transparent; border: none; border-radius: .9rem; font-weight: 650; font-size: .875rem; }
 .tabs [aria-selected="true"] { color: var(--primary); background: var(--soft); }
-.tab-icon { position: relative; width: 17px; height: 16px; border: 1.65px solid; border-radius: 3px; }
-.tab-icon::after { position: absolute; content: ""; }
-.icon-profiles::after { inset: 4px 3px; border-block: 1.5px solid; }
-.icon-reader { border-radius: 5px; }
-.icon-reader::after { width: 5px; height: 5px; border: solid; border-width: 0 0 1.5px 1.5px; bottom: -4px; left: 2px; transform: skewY(-35deg); background: var(--surface); }
-[aria-selected="true"] .icon-reader::after { background: var(--soft); }
-.icon-flash { box-shadow: 3px 3px 0 -1px var(--surface), 4px 4px 0 -1px currentColor; }
-[aria-selected="true"] .icon-flash { box-shadow: 3px 3px 0 -1px var(--soft), 4px 4px 0 -1px currentColor; }
+.mode-icon { font-size: 1.12rem; line-height: 1; }
 .definition { position: fixed; z-index: 3; inset: auto 1rem calc(var(--nav-size) + .5rem); max-width: 31rem; margin: auto; padding: .65rem 1rem 1rem; }
 .definition-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .definition strong { color: var(--primary); font-size: 1.15rem; }

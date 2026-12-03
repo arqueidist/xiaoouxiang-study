@@ -9,7 +9,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unicodedata import normalize
 
-from mond_crawler import ARCHIVE, DATA, UPDATE, atomic_write, read_json
+from feed_crawler import FEED, GROUPS
+from mond_crawler import DATA, SOURCES, account_paths, atomic_write, read_json, sort_date
 
 
 ROOT = Path(__file__).resolve().parent
@@ -26,6 +27,8 @@ WORD_VARIANTS = {
     "蔑ろにする": ["蔑ろにされる", "蔑ろにしすぎ", "蔑ろにして", "蔑ろにした"],
     "イキる": ["イキって", "イキった"],
     "物申す": ["物申して", "物申した"],
+    "全握 / 個握": ["全握", "個握"],
+    "ひらがな": ["ひなた坂46"],
 }
 MEMBER_PATTERNS = {
     # The shortest nicknames need context to avoid words such as ももか and もったいない.
@@ -65,32 +68,69 @@ def vocabulary_pattern(vocab):
     return pattern, lookup
 
 
-def collect_posts(posts, groups, vocab):
+def collect_posts(posts, groups):
     patterns = list(member_patterns(groups))
-    word_pattern, lookup = vocabulary_pattern(vocab)
-    examples = [{} for _ in vocab]
     for post in posts:
         original = normalize("NFKC", f"{post['question']}\n{post['answer']}")
         post["tags"] = [member for member, pattern in patterns if pattern.search(original)]
         post["has_member"] = bool(post["tags"])
-        post["highlights"] = {}
-        for field in ("question", "answer"):
-            matches = []
-            for sentence in SENTENCE.finditer(post[field]):
-                for match in word_pattern.finditer(sentence[0]):
-                    index = lookup[match.lastgroup]
-                    start = sentence.start() + match.start()
-                    matches.append([start, start + len(match[0]), index])
-                    # Consider at most one sentence per source post, preferring complete, compact lines.
-                    quote = sentence[0].strip()
-                    candidates = examples[index]
-                    previous = candidates.get(post["id"])
-                    if previous is None or len(quote) < len(previous["text"]):
-                        candidates[post["id"]] = {"text": quote, "url": post["url"]}
-            if matches:
-                post["highlights"][field] = matches
+
+
+def collect_vocabulary(posts, feed, vocab):
+    word_pattern, lookup = vocabulary_pattern(vocab)
+    examples = [{} for _ in vocab]
+    for rows, fields in ((posts, ("question", "answer")), (feed, ("title", "snippet"))):
+        for row in rows:
+            row["highlights"] = {}
+            for field in fields:
+                matches = []
+                for sentence in SENTENCE.finditer(row[field]):
+                    for match in word_pattern.finditer(sentence[0]):
+                        index = lookup[match.lastgroup]
+                        start = sentence.start() + match.start()
+                        matches.append([start, start + len(match[0]), index])
+                        quote = sentence[0].strip()
+                        candidates = examples[index]
+                        key = row["url"] or row["id"]
+                        previous = candidates.get(key)
+                        if quote.endswith("…"):
+                            continue
+                        if previous is None or len(quote) < len(previous["text"]):
+                            candidates[key] = {"text": quote, "url": row["url"], "collection": "Mond" if rows is posts else "吃瓜"}
+                if matches:
+                    row["highlights"][field] = matches
     for entry, candidates in zip(vocab, examples):
-        entry["examples"] = sorted(candidates.values(), key=lambda match: len(match["text"]))[:2]
+        ordered = sorted(candidates.values(), key=lambda match: len(match["text"]))
+        if ordered:
+            # When both collections have examples, show one from each.
+            other = next((quote for quote in ordered[1:] if quote["collection"] != ordered[0]["collection"]), None)
+            entry["examples"] = [ordered[0], other] if other else ordered[:2]
+        else:
+            entry["examples"] = []
+
+
+def local_day(stamp):
+    return datetime.fromisoformat(stamp).astimezone(CHINA).date().isoformat() if stamp else None
+
+
+def load_mond(accounts):
+    archive = {}
+    individual = []
+    for username in dict.fromkeys(account["username"] for account in accounts):
+        paths = account_paths(username)
+        for post in read_json(paths.archive, []):
+            key = post["url"] or post["id"]
+            archive.setdefault(key, post)
+        update = read_json(paths.update, {})
+        if update:
+            individual.append(update)
+    checked = max((local_day(row["updated_at"]) for row in individual), default=None)
+    batches = [row for row in individual if row["latest_batch_at"]]
+    batch_day = max((local_day(row["latest_batch_at"]) for row in batches), default=None)
+    update = {"updated_at_local": checked, "latest_batch_at_local": batch_day,
+              "new_count": sum(row["new_count"] for row in individual if local_day(row["updated_at"]) == checked),
+              "latest_batch_ids": sorted({key for row in batches if local_day(row["latest_batch_at"]) == batch_day for key in row["latest_batch_ids"]})}
+    return sorted(archive.values(), key=sort_date, reverse=True), update
 
 
 def png_icon(size):
@@ -119,22 +159,19 @@ def write_text(name, content):
 
 
 def build():
-    posts = read_json(ARCHIVE, None)
+    posts, update = load_mond(read_json(SOURCES, {})["mond"])
+    feed = read_json(FEED, [])
     groups = read_json(DATA / "profiles.json", None)
     vocab = read_json(DATA / "vocab.json", None)
-    update = read_json(UPDATE, None)
-    if any(source is None for source in (posts, groups, vocab, update)):
+    if groups is None or vocab is None:
         raise SystemExit("缺少数据文件，请检查 data/ 目录。")
-    collect_posts(posts, groups, vocab)
-
-    for key in ("updated_at", "latest_batch_at"):
-        stamp = update[key]
-        update[key + "_local"] = datetime.fromisoformat(stamp).astimezone(CHINA).date().isoformat() if stamp else None
-    payload = json.dumps({"posts": posts, "groups": groups, "vocab": vocab, "update": update},
+    collect_posts(posts, groups)
+    collect_vocabulary(posts, feed, vocab)
+    payload = json.dumps({"posts": posts, "feed": feed, "feed_groups": GROUPS, "groups": groups, "vocab": vocab, "update": update},
                          ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     html = (SOURCE / "index.html").read_text(encoding="utf-8")
     manifest = {
-        "name": "推し手帖 · Mond 问答", "short_name": "推し手帖", "lang": "zh-CN",
+        "name": "推し手帖 · 吃瓜与日语学习", "short_name": "推し手帖", "lang": "zh-CN",
         "id": "./", "scope": "./", "start_url": "./", "display": "standalone",
         "theme_color": "#235143", "background_color": "#f5f5ef",
         "icons": [{"src": f"./icon-{size}.png", "sizes": f"{size}x{size}", "type": "image/png", "purpose": "any maskable"}
@@ -159,6 +196,8 @@ def build():
         if not path.exists() or path.read_bytes() != content:
             path.write_bytes(content)
     print(f"共 {len(posts)} 条问答，其中 {sum(post['has_member'] for post in posts)} 条有成员标签。")
+    counts = " / ".join(f"{group} {sum(row['group'] == group for row in feed)}" for group in GROUPS)
+    print(f"吃瓜流共 {len(feed)} 条（{counts}）。")
     for category in dict.fromkeys(entry["category"] for entry in vocab):
         entries = [entry for entry in vocab if entry["category"] == category]
         print(f"{category}命中 {sum(bool(entry['examples']) for entry in entries)}/{len(entries)} 个词。")

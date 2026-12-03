@@ -1,0 +1,31 @@
+{
+  "mond": [
+    {"username": "tomoko_equall", "name": "tomoko_equall", "group": "指原系"}
+  ],
+  "rss": {
+    "指原系": [
+      {"name": "イコラブ＠プレス", "url": "https://equallove-2017.blog.jp/index.rdf", "fallback_url": "https://equallove-2017.blog.jp/atom.xml"}
+    ],
+    "乃木坂46": [
+      {"name": "坂道情報通", "url": "https://sakamichijyoho46.blog.jp/index.rdf"}
+    ],
+    "櫻坂46": [
+      {"name": "櫻坂46まとめもり～", "url": "https://keyakizaka46matomemory.net/index.rdf"}
+    ],
+    "日向坂46": [
+      {"name": "日向坂46まとめもり～", "url": "https://46matome.net/index.rdf"},
+      {"name": "日向坂46まとめ速報", "url": "https://hiraganakeyaki.blog.jp/index.rdf"}
+    ],
+    "AKB48": [
+      {"name": "AKB48タイムズ", "url": "https://akb48taimuzu.livedoor.biz/index.rdf"}
+    ]
+  },
+  "girls_channel": [
+    {"keyword": "イコラブ", "group": "指原系"},
+    {"keyword": "ノイミー", "aliases": ["≠ME"], "group": "指原系"},
+    {"keyword": "乃木坂46", "group": "乃木坂46"},
+    {"keyword": "櫻坂46", "group": "櫻坂46"},
+    {"keyword": "日向坂46", "group": "日向坂46"},
+    {"keyword": "AKB48", "group": "AKB48"}
+  ]
+}

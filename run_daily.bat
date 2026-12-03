@@ -16,6 +16,8 @@ if not exist ".mond-venv\Scripts\python.exe" (
     exit /b 1
 )
 ".mond-venv\Scripts\python.exe" mond_crawler.py --graphql-only
+if errorlevel 1 echo [%DATE% %TIME%] Mond source unavailable, continuing with the existing archive.
+".mond-venv\Scripts\python.exe" feed_crawler.py
 if errorlevel 1 exit /b %ERRORLEVEL%
 ".mond-venv\Scripts\python.exe" build_site.py
 if errorlevel 1 exit /b %ERRORLEVEL%

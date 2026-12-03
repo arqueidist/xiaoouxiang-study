@@ -2,7 +2,17 @@
 
 ---
 
-### #1 | 2026-12-03 | <https://mond.how/topics/xrsh2dgji5sh7fv/slph2m7ww4988u1>
+### #1 | 2026-12-03 | <https://mond.how/topics/5vlpxck6b3kfhy4/ugiae1470z7r02p>
+
+**Q:** オキニの話、正直レポは盛れるしそもそも詳しいレポを載せてる時点で関係性薄いのでツーショや撮可の表情でわかると思います。
+
+ツーショや撮可はその子がSNSに載せる可能性が高いので、それでいいレスやいいパートでの目線をあげてるのは気に入られてるかと
+
+**A:** 後段はわかる。レポは難しいよね。外野から自分の知らない推しの応対見たら信じたくないし嘘レポって決め付けたくなるけど、ちゃんと通い続けてる人って嘘レポや盛りレポ書いて推しに疑われたり信頼関係に傷が入るようなことしなくね？
+
+---
+
+### #2 | 2026-12-03 | <https://mond.how/topics/xrsh2dgji5sh7fv/slph2m7ww4988u1>
 
 **Q:** 例の人鍵こもってブロ解必死にしてるけど、そんなことするくらいなら最初から謝罪文も出さなきゃよかったのになと思っちゃうなー
 
@@ -12,7 +22,7 @@
 
 ---
 
-### #2 | 2026-12-03 | <https://mond.how/topics/7srvfbfgd4ksi2v/3qbqjuqj8x7fhse>
+### #3 | 2026-12-03 | <https://mond.how/topics/7srvfbfgd4ksi2v/3qbqjuqj8x7fhse>
 
 **Q:** 今のノイミーで新規が関係値築くこと可能だと思いますか？
 
@@ -20,7 +30,7 @@
 
 ---
 
-### #3 | 2026-12-03 | <https://mond.how/topics/7iucnxp195flejn/u44rpwanvcjeiem>
+### #4 | 2026-12-03 | <https://mond.how/topics/7iucnxp195flejn/u44rpwanvcjeiem>
 
 **Q:** 冨田はそもそも認知されることが難しいから認知済みと認知無しで対応違う。あとは本人が思ってることとか、感じたこと率直に言うのはオキニにだけらしい。
 
@@ -28,7 +38,7 @@
 
 ---
 
-### #4 | 2026-12-03 | <https://mond.how/topics/eaf8tdmebyxkvnr/b3di5plt2j8enbm>
+### #5 | 2026-12-03 | <https://mond.how/topics/eaf8tdmebyxkvnr/b3di5plt2j8enbm>
 
 **Q:** 尾木って一生猫についてしつこいくらい言われてますけどともこさんどう思います？
 
@@ -36,7 +46,7 @@
 
 ---
 
-### #5 | 2026-12-03 | <https://mond.how/topics/vkp94emogzu08hk/70in26t75s0eju3>
+### #6 | 2026-12-03 | <https://mond.how/topics/vkp94emogzu08hk/70in26t75s0eju3>
 
 **Q:** ノイミーで、この子推してるオタク幸せそうだな〜ってメンバー誰ですか
 
@@ -44,7 +54,7 @@
 
 ---
 
-### #6 | 2026-12-03 | <https://mond.how/topics/v1n1eo6r4vuj4ns/4ylscz2pm6o18ff>
+### #7 | 2026-12-03 | <https://mond.how/topics/v1n1eo6r4vuj4ns/4ylscz2pm6o18ff>
 
 **Q:** ノイオーデ、矢野推しなのですが、矢野が入っても弱いよなあとは思います。革命が欲しいというか、どうせやるからにはそういうメンバーが欲しいです。その視点で見ると誰がいいんですかね
 
@@ -52,7 +62,7 @@
 
 ---
 
-### #7 | 2026-12-03 | <https://mond.how/topics/oxjc79996o1wgxk/3df510yt18mawqi>
+### #8 | 2026-12-03 | <https://mond.how/topics/oxjc79996o1wgxk/3df510yt18mawqi>
 
 **Q:** 🦀は爆速認知＋仲良くなると向こうからボケてくれるので通うの楽しいです。
 
@@ -62,7 +72,7 @@
 
 ---
 
-### #8 | 2026-12-03 | <https://mond.how/topics/ja1mw00hph7t5tj/fzgvvlk2td59s8r>
+### #9 | 2026-12-03 | <https://mond.how/topics/ja1mw00hph7t5tj/fzgvvlk2td59s8r>
 
 **Q:** アンコール統率とってるオタク冷笑しちゃうんですけどやっぱり感性間違ってますかね
 
@@ -70,7 +80,7 @@
 
 ---
 
-### #9 | 2026-12-03 | <https://mond.how/topics/al42w26eiyjmzhr/f52lytmj14ox29m>
+### #10 | 2026-12-03 | <https://mond.how/topics/al42w26eiyjmzhr/f52lytmj14ox29m>
 
 **Q:** どの界隈にも女侍らせてるチー牛がいると思うのですがイノジでもいますか？いたら誰とか分かりますか？
 
@@ -78,7 +88,7 @@
 
 ---
 
-### #10 | 2026-12-03 | <https://mond.how/topics/xr7bkdqaz0e9v0t/p019ae84zza9xj0>
+### #11 | 2026-12-03 | <https://mond.how/topics/xr7bkdqaz0e9v0t/p019ae84zza9xj0>
 
 **Q:** おぎはなってちゃんとしっかり悪いことは悪いってオタクに直接伝えるのに、オタクの質が悪すぎてオタクの皆真面目に受け止めないのほんとに可哀想。
 
@@ -88,7 +98,7 @@
 
 ---
 
-### #11 | 2026-12-03 | <https://mond.how/topics/sdoyim8yajd87z9/3ortn5uob9ln8cy>
+### #12 | 2026-12-03 | <https://mond.how/topics/sdoyim8yajd87z9/3ortn5uob9ln8cy>
 
 **Q:** 永田のオタクなのですがオキニはいると思いますか？ 
 
@@ -96,7 +106,7 @@
 
 ---
 
-### #12 | 2026-12-03 | <https://mond.how/topics/llq23dltvhtbkp1/wqqchoq67h2ynmw>
+### #13 | 2026-12-03 | <https://mond.how/topics/llq23dltvhtbkp1/wqqchoq67h2ynmw>
 
 **Q:** オンラインサイン会はSHOWROOMに戻して欲しいよね
 
@@ -106,7 +116,7 @@
 
 ---
 
-### #13 | 2026-12-03 | <https://mond.how/topics/nec65yd7zj17jof/0ooyhpy748fsefp>
+### #14 | 2026-12-03 | <https://mond.how/topics/nec65yd7zj17jof/0ooyhpy748fsefp>
 
 **Q:** ぶっちゃけ本当に美味しい思いしてるオタクって表には何も書かないんだよね。だから推しメンにも信頼されてより関係性が深まる好循環に入っていく。
 
@@ -114,7 +124,7 @@
 
 ---
 
-### #14 | 2026-12-03 | <https://mond.how/topics/k63rn25xd275mqn/a1nrdoad83digho>
+### #15 | 2026-12-03 | <https://mond.how/topics/k63rn25xd275mqn/a1nrdoad83digho>
 
 **Q:** わたしはknswの歌い方が好きです。ともこが百合営業寒いって言ってから一気にぎこちなくなったから、たぶんご本人が見てるので「好きな人もいますよ」が伝わるようにこれも答えてください。
 
@@ -122,7 +132,7 @@
 
 ---
 
-### #15 | 2026-12-03 | <https://mond.how/topics/9fs5i7haddc24md/z6vivqbno5vmkrw>
+### #16 | 2026-12-03 | <https://mond.how/topics/9fs5i7haddc24md/z6vivqbno5vmkrw>
 
 **Q:** 最近の新規って認知にこだわってる気がしてキモイ。現場に通ってるから認知されるのであって、認知されるために現場に通うのはただの承認欲求でしょ。
 
@@ -130,7 +140,7 @@
 
 ---
 
-### #16 | 2026-12-03 | <https://mond.how/topics/ziasnumhbh7tunf/nr93i76clwsy5wv>
+### #17 | 2026-12-03 | <https://mond.how/topics/ziasnumhbh7tunf/nr93i76clwsy5wv>
 
 **Q:** knswはまじで平等金かけてるとかあんまり関係ない超平等。認知されてるかそうじゃないかとかはあるだろうけど
 
@@ -138,7 +148,7 @@
 
 ---
 
-### #17 | 2026-12-03 | <https://mond.how/topics/f3n203hgeutrrac/wrppt63pqzd73lq>
+### #18 | 2026-12-03 | <https://mond.how/topics/f3n203hgeutrrac/wrppt63pqzd73lq>
 
 **Q:** 結構長いこと通ってるけどお話会で推しから見た目に関すること(髪型、服装など)一度も触れられたことがないのですがこれって自分が相当"アレ"だからなんですかね。ちょちょこ新規のレポが流れてくるけど割とみんな何かしら触れられてるみたいで…。
 
@@ -146,7 +156,7 @@
 
 ---
 
-### #18 | 2026-12-03 | <https://mond.how/topics/kcolaogupyz6sbo/xc94jpih30ni2hz>
+### #19 | 2026-12-03 | <https://mond.how/topics/kcolaogupyz6sbo/xc94jpih30ni2hz>
 
 **Q:** これ言っちゃダメかもだけど誰にでも可愛いって言う人に可愛いって言われていちいち舞い上がれるオタクチョロすぎません…？
 
@@ -156,7 +166,7 @@
 
 ---
 
-### #19 | 2026-12-03 | <https://mond.how/topics/ac6d16vwagvazos/1kosdpafjheiast>
+### #20 | 2026-12-03 | <https://mond.how/topics/ac6d16vwagvazos/1kosdpafjheiast>
 
 **Q:** 谷崎の男オタはなぜキモオタが多いのでしょうか？
 

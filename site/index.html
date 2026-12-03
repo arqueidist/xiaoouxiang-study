@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f5ef" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#171e1b" media="(prefers-color-scheme: dark)">
-  <meta name="description" content="≠ME 成员档案、Mond 日文问答和饭圈词汇闪卡。">
-  <title>推し手帖 · Mond 问答</title>
+  <meta name="description" content="五大阵营最新话题、Mond 日文问答和跨团饭圈词汇。">
+  <title>推し手帖 · 吃瓜与日语学习</title>
   <link rel="stylesheet" href="./styles.css">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icon-192.png">
@@ -24,30 +24,45 @@
     </header>
 
     <main>
-      <section id="profiles" role="tabpanel" aria-labelledby="tab-profiles">
-        <h1>八卦档案</h1>
+      <section id="gossip" role="tabpanel" aria-labelledby="tab-gossip">
+        <h1>吃瓜</h1>
+        <div id="feed-groups" class="choices filter-strip" role="group" aria-label="阵营"></div>
+        <div id="feed-sources" class="choices filter-strip source-strip" role="group" aria-label="来源"></div>
+        <p id="feed-status" class="reader-status" aria-live="polite"></p>
+        <div id="gossip-list" class="gossip-list"></div>
+        <button type="button" id="more-gossip" class="secondary more-gossip" hidden>加载更多</button>
+      </section>
+
+      <section id="profiles" role="tabpanel" aria-labelledby="tab-profiles" hidden>
+        <h1>档案</h1>
         <p class="intro">档案整理自粉丝讨论，含主观评价与未经证实的说法。</p>
         <div id="profile-groups" class="choices" role="group" aria-label="档案分组"></div>
         <div id="profile-cards" class="profile-grid"></div>
       </section>
 
       <section id="reader" role="tabpanel" aria-labelledby="tab-reader" hidden>
-        <h1>生肉抽考</h1>
+        <h1>学习</h1>
+        <div id="study-sources" class="choices" role="group" aria-label="学习内容">
+          <button type="button" id="study-mond" data-choice="mond" aria-pressed="true">Mond 问答</button>
+          <button type="button" id="study-saved" data-choice="saved" aria-pressed="false">我收藏的吃瓜帖</button>
+        </div>
         <form class="reader-filters card" aria-label="原帖筛选">
-          <label class="switch-row"><span>只看成员相关<small>过滤纯撕粉帖</small></span><input id="members-only" type="checkbox" role="switch" checked></label>
           <div class="member-row">
             <select id="member-filter" aria-label="按成员筛选"></select>
             <button type="button" id="random" class="primary">随机抽一条</button>
           </div>
-          <label class="switch-row"><span>仅看最近新增<small id="batch-label"></small></span><input id="new-only" type="checkbox" role="switch"></label>
+          <div id="mond-filters">
+            <label class="switch-row"><span>只看成员相关<small>过滤纯撕粉帖</small></span><input id="members-only" type="checkbox" role="switch" checked></label>
+            <label class="switch-row"><span>仅看最近新增<small id="batch-label"></small></span><input id="new-only" type="checkbox" role="switch"></label>
+          </div>
         </form>
         <p id="result-label" class="reader-status" aria-live="polite"></p>
         <div id="post-card" class="card post-card" hidden>
           <div class="post-meta" id="post-meta"></div>
           <article>
-            <h2><span class="qa">Q</span> 提问</h2>
+            <h2><span id="question-icon" class="qa">Q</span> <span id="question-label">提问</span></h2>
             <div id="question" class="original" lang="ja"></div>
-            <h2><span class="qa answer-icon">A</span> 回答</h2>
+            <h2><span id="answer-icon" class="qa answer-icon">A</span> <span id="answer-label">回答</span></h2>
             <div id="answer" class="original" lang="ja"></div>
           </article>
           <footer class="post-footer">
@@ -63,7 +78,7 @@
       </section>
 
       <section id="flashcards" role="tabpanel" aria-labelledby="tab-flashcards" hidden>
-        <h1>黑话闪卡</h1>
+        <h1>闪卡</h1>
         <div class="choices" id="vocab-groups" role="group" aria-label="词汇分类"></div>
         <p id="flash-status" class="reader-status" aria-live="polite"></p>
         <div id="flash-body">
@@ -86,9 +101,10 @@
 
   <nav class="bottom-bar" aria-label="主导航">
     <div class="tabs" role="tablist" aria-label="阅读分区">
-      <button type="button" id="tab-profiles" role="tab" aria-controls="profiles" aria-selected="true"><span class="tab-icon icon-profiles" aria-hidden="true"></span>八卦档案</button>
-      <button type="button" id="tab-reader" role="tab" aria-controls="reader" aria-selected="false" tabindex="-1"><span class="tab-icon icon-reader" aria-hidden="true"></span>生肉抽考</button>
-      <button type="button" id="tab-flashcards" role="tab" aria-controls="flashcards" aria-selected="false" tabindex="-1"><span class="tab-icon icon-flash" aria-hidden="true"></span>黑话闪卡</button>
+      <button type="button" id="tab-gossip" role="tab" aria-controls="gossip" aria-selected="true"><span class="mode-icon" aria-hidden="true">🍉</span>吃瓜</button>
+      <button type="button" id="tab-reader" role="tab" aria-controls="reader" aria-selected="false" tabindex="-1"><span class="mode-icon" aria-hidden="true">📖</span>学习</button>
+      <button type="button" id="tab-profiles" role="tab" aria-controls="profiles" aria-selected="false" tabindex="-1"><span class="mode-icon" aria-hidden="true">🗂️</span>档案</button>
+      <button type="button" id="tab-flashcards" role="tab" aria-controls="flashcards" aria-selected="false" tabindex="-1"><span class="mode-icon" aria-hidden="true">🃏</span>闪卡</button>
     </div>
   </nav>
 
