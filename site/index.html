@@ -20,6 +20,7 @@
         <div class="brand" lang="ja">推し手帖</div>
         <div class="archive-meta"><span id="update-label"></span><span id="new-count"></span></div>
       </div>
+      <button type="button" id="open-sync" class="secondary header-sync" aria-haspopup="dialog" aria-controls="sync-sheet">🔄 刷新</button>
     </header>
 
     <main>
@@ -46,8 +47,10 @@
       <section id="reader" role="tabpanel" aria-labelledby="tab-reader" hidden>
         <h1>学习</h1>
         <div id="study-sources" class="choices" role="group" aria-label="学习内容">
-          <button type="button" id="study-mond" data-choice="mond" aria-pressed="true">Mond 问答</button>
-          <button type="button" id="study-saved" data-choice="saved" aria-pressed="false">我收藏的吃瓜帖</button>
+          <button type="button" id="study-all" data-choice="all" aria-pressed="true">全部学习内容</button>
+          <button type="button" id="study-mond" data-choice="mond" aria-pressed="false">Mond 问答</button>
+          <button type="button" id="study-auto" data-choice="auto" aria-pressed="false">指原系吃瓜(自动)</button>
+          <button type="button" id="study-saved" data-choice="saved" aria-pressed="false">我收藏的他团</button>
         </div>
         <form class="reader-filters card" aria-label="原帖筛选">
           <div class="member-row">
@@ -55,8 +58,8 @@
             <button type="button" id="random" class="primary">随机抽一条</button>
           </div>
           <div id="mond-filters">
-            <label class="switch-row"><span>只看成员相关<small>过滤纯撕粉帖</small></span><input id="members-only" type="checkbox" role="switch" checked></label>
-            <label class="switch-row"><span>仅看最近新增<small id="batch-label"></small></span><input id="new-only" type="checkbox" role="switch"></label>
+            <label class="switch-row"><span>只看成员相关<small>仅筛选 Mond 问答</small></span><input id="members-only" type="checkbox" role="switch" checked></label>
+            <label class="switch-row"><span>仅看最近新增 Mond<small id="batch-label"></small></span><input id="new-only" type="checkbox" role="switch"></label>
           </div>
         </form>
         <p id="result-label" class="reader-status" aria-live="polite"></p>
@@ -118,6 +121,37 @@
     </div>
     <p id="definition-meaning"></p>
   </aside>
+
+  <dialog id="sync-sheet" class="sync-sheet card" aria-labelledby="sync-title">
+    <header class="sync-heading">
+      <h2 id="sync-title">刷新与同步</h2>
+      <button type="button" id="close-sync" class="secondary" autofocus>关闭</button>
+    </header>
+    <dl class="sync-data">
+      <div><dt>构建时间</dt><dd><time id="build-time"></time></dd></div>
+      <div><dt>Mond 问答</dt><dd id="sync-mond-count"></dd></div>
+    </dl>
+    <dl id="sync-feed-counts" class="sync-counts" aria-label="各阵营吃瓜条数"></dl>
+    <button type="button" id="dispatch-sync" class="primary">立即触发云端抓取</button>
+    <p id="sync-status" class="sync-note" role="status" aria-live="polite"></p>
+    <a id="manual-sync" href="https://github.com/arqueidist/xiaoouxiang-study/actions/workflows/daily_update.yml" target="_blank" rel="noopener noreferrer" hidden>前往 GitHub Actions 手动点运行 ↗</a>
+    <a id="sync-run-link" target="_blank" rel="noopener noreferrer" hidden>查看这次运行 ↗</a>
+    <button type="button" id="reload-latest" class="primary" hidden>重载最新页面</button>
+    <details id="token-settings" class="token-settings">
+      <summary>GitHub Token 设置</summary>
+      <p class="sync-note">为此仓库创建细粒度 Token，并授予 Actions 读写权限。Token 只保存在当前浏览器。</p>
+      <form id="token-form" autocomplete="off">
+        <label for="sync-token">GitHub Token</label>
+        <input id="sync-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <div class="token-actions">
+          <button type="submit" class="secondary">保存 Token</button>
+          <button type="button" id="remove-token" class="secondary" hidden>清除 Token</button>
+        </div>
+      </form>
+      <p id="token-status" class="sync-note" role="status"></p>
+    </details>
+    <button type="button" id="clear-sync-cache" class="secondary">强制清理缓存并重载</button>
+  </dialog>
 
   <script id="site-data" type="application/json"><!-- SITE_DATA --></script>
   <script><!-- SITE_SCRIPT --></script>

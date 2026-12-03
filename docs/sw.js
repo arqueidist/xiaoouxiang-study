@@ -1,5 +1,5 @@
 const cachePrefix = `mond-${new URL(self.registration.scope).pathname}-`;
-const version = `${cachePrefix}shell-v2-437b3454c21b`;
+const version = `${cachePrefix}shell-v2.1-27dee5e36a3e`;
 const entry = new URL("./index.html", self.registration.scope);
 const assets = ["./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
@@ -27,6 +27,10 @@ self.addEventListener("fetch", event => {
     const path = new URL(request.url).pathname;
     const scope = new URL(self.registration.scope).pathname;
     if (path === scope || path === `${scope}index.html`) {
+      if (new URL(request.url).searchParams.has("_refresh")) {
+        event.respondWith(fetch(request, { cache: "reload" }));
+        return;
+      }
       event.respondWith((async () => {
         const response = await fetch(request, { cache: "no-cache" }).catch(() => null);
         const cache = await caches.open(version).catch(() => null);

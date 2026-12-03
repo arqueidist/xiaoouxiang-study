@@ -68,10 +68,10 @@ def vocabulary_pattern(vocab):
     return pattern, lookup
 
 
-def collect_posts(posts, groups):
+def collect_posts(posts, groups, fields=("question", "answer")):
     patterns = list(member_patterns(groups))
     for post in posts:
-        original = normalize("NFKC", f"{post['question']}\n{post['answer']}")
+        original = normalize("NFKC", "\n".join(post[field] for field in fields))
         post["tags"] = [member for member, pattern in patterns if pattern.search(original)]
         post["has_member"] = bool(post["tags"])
 
@@ -177,13 +177,17 @@ def build():
     if groups is None or vocab is None:
         raise SystemExit("缺少数据文件，请检查 data/ 目录。")
     collect_posts(posts, groups)
+    collect_posts(feed, groups, ("title", "snippet"))
     prepare_feed(feed)
     collect_vocabulary(posts, feed, vocab)
-    payload = json.dumps({"posts": posts, "feed": feed, "feed_groups": GROUPS, "groups": groups, "vocab": vocab, "update": update},
+    built = datetime.now(timezone.utc).replace(microsecond=0)
+    build_time = {"iso": built.isoformat(), "label": built.astimezone(CHINA).strftime("%Y-%m-%d %H:%M:%S（北京时间）")}
+    payload = json.dumps({"posts": posts, "feed": feed, "feed_groups": GROUPS, "groups": groups, "vocab": vocab,
+                          "update": update, "build_time": build_time},
                          ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     html = (SOURCE / "index.html").read_text(encoding="utf-8")
     css = (SOURCE / "styles.css").read_text(encoding="utf-8")
-    script = (SOURCE / "app.js").read_text(encoding="utf-8")
+    script = "\n".join((SOURCE / name).read_text(encoding="utf-8") for name in ("app.js", "sync.js"))
     html = html.replace("<!-- SITE_STYLES -->", css).replace("<!-- SITE_SCRIPT -->", script).replace("<!-- SITE_DATA -->", payload)
     manifest = {
         "name": "推し手帖 · 吃瓜与日语学习", "short_name": "推し手帖", "lang": "zh-CN",

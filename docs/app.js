@@ -9,6 +9,7 @@ const feedGroups = Array.isArray(payload.feed_groups) ? payload.feed_groups : []
 const feedById = new Map(feed.map(post => [post.id, post]));
 const vocabByWord = new Map(vocab.map(term => [term.word, term]));
 const PAGE_SIZE = 16;
+const AUTO_GROUP = "指原系";
 const members = new Map(groups.flatMap(group => group.members.map(member => [member.id, member])));
 const memberCounts = new Map([...members.keys()].map(id => [id, 0]));
 for (const post of posts) {
@@ -32,7 +33,8 @@ let flipped = false;
 let feedGroup = "全部";
 let feedSource = "全部";
 let shownFeed = PAGE_SIZE;
-let studySource = "mond";
+let studySource = byId("study-all") ? "all" : "mond";
+let studyDirty = false;
 
 function readStorage(key) {
   try {
@@ -84,9 +86,27 @@ function setSource(link, source) {
   }
 }
 
+function learningUrl(post) {
+  try {
+    const url = new URL(post.url);
+    url.hash = "";
+    url.pathname = url.pathname.replace(/\/+$/, "");
+    for (const key of [...url.searchParams.keys()]) {
+      if (/^(utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key);
+    }
+    url.searchParams.sort();
+    return url.href;
+  } catch {
+    return postKey(post);
+  }
+}
+
+const mondUrls = new Set(posts.map(learningUrl));
+const automaticStudy = feed.filter(post => post.group === AUTO_GROUP && !mondUrls.has(learningUrl(post)));
+
 function showTab(id) {
   closeDefinition();
-  if (id === "reader" && studySource === "saved") filterPosts();
+  if (id === "reader" && studyDirty) filterPosts();
   for (const tab of tabs) {
     const active = tab.getAttribute("aria-controls") === id;
     byId(tab.getAttribute("aria-controls")).hidden = !active;
@@ -137,7 +157,7 @@ function feedMetadata(post) {
 
 function updateStar(control, id) {
   const saved = favorites.has(id);
-  control.textContent = saved ? "★ 已收入学习库" : "☆ 收入学习库";
+  control.textContent = saved ? "★ 已加入学习" : "⭐ 收入学习库";
   control.setAttribute("aria-pressed", saved);
 }
 
@@ -151,6 +171,7 @@ function toggleFavorite(post, control) {
     favorites.set(post.id, { ...post, highlights });
   }
   saveProgress("favorites", favorites.values());
+  studyDirty = true;
   updateStar(control, post.id);
 }
 
@@ -171,7 +192,13 @@ function gossipCard(post) {
   }
   const footer = element("footer", "post-footer");
   const star = button("", () => toggleFavorite(post, star), "secondary");
-  updateStar(star, post.id);
+  if (post.group === AUTO_GROUP) {
+    star.textContent = "✓ 已自动加入学习";
+    star.classList.add("auto-study");
+    star.disabled = true;
+  } else {
+    updateStar(star, post.id);
+  }
   const link = element("a", "", "看原帖 ↗");
   link.target = "_blank";
   link.rel = "noopener noreferrer";
@@ -267,15 +294,23 @@ memberFilter.value = "";
 
 function postKey(post) { return post.id || post.url; }
 
+function savedOtherGroups() {
+  return [...favorites.values()].map(post => feedById.get(post.id) || post)
+    .filter(post => post.group && post.group !== AUTO_GROUP && !mondUrls.has(learningUrl(post)));
+}
+
 function filterPosts() {
-  const isSaved = studySource === "saved";
+  studyDirty = false;
   setChoices(byId("study-sources"), studySource);
-  memberFilter.hidden = isSaved;
-  byId("mond-filters").hidden = isSaved;
-  filtered = isSaved ? Array.from(favorites.values()).reverse().map(post => feedById.get(post.id) || post) :
-    posts.filter(post => (!membersOnly.checked || post.has_member) &&
-      (!memberFilter.value || post.tags.includes(memberFilter.value)) &&
-      (!newOnly.checked || latestBatch.has(postKey(post))));
+  byId("mond-filters").hidden = !["all", "mond"].includes(studySource);
+  const mond = posts.filter(post => (!membersOnly.checked || post.has_member) &&
+    (!newOnly.checked || latestBatch.has(postKey(post))));
+  const saved = savedOtherGroups();
+  const sources = { all: [...mond, ...automaticStudy, ...saved], mond, auto: automaticStudy, saved };
+  const matching = sources[studySource].filter(post => !memberFilter.value || (post.tags || []).includes(memberFilter.value));
+  const dateKey = post => (post.published_at || post.created_at || "").slice(0, 19);
+  filtered = [...new Map(matching.map(post => [learningUrl(post), post])).values()]
+    .sort((a, b) => dateKey(b).localeCompare(dateKey(a)));
   history = [];
   activePost = filtered[0] || null;
   renderPost();
@@ -332,7 +367,6 @@ function updatePostProgress() {
 
 function renderPost() {
   closeDefinition();
-  const isSaved = studySource === "saved";
   byId("no-post").hidden = Boolean(activePost);
   byId("post-card").hidden = !activePost;
   byId("reader-actions").hidden = !activePost;
@@ -340,23 +374,25 @@ function renderPost() {
   byId("result-label").textContent = activePost ?
     `第 ${filtered.indexOf(activePost) + 1} 条 · 共 ${filtered.length} 条` : "共 0 条";
   if (!activePost) {
-    byId("no-post").textContent = isSaved ? "还没有收藏。去吃瓜页把想精读的帖子收入学习库。" : newOnly.checked && !latestBatch.size ?
+    byId("no-post").textContent = studySource === "saved" && !savedOtherGroups().length ?
+      "还没有收藏。可以在吃瓜页把其他阵营的帖子收入学习库。" : studySource === "mond" && newOnly.checked && !latestBatch.size ?
       "暂无增量批次。关闭「仅看最近新增」即可浏览存档。" : "没有符合筛选条件的原帖。";
     return;
   }
-  const meta = isSaved ? feedMetadata(activePost) : [element("span", "", activePost.created_at.slice(0, 10) || "日期不详")];
-  if (!isSaved) {
+  const isGossip = isFeedPost(activePost);
+  const meta = isGossip ? feedMetadata(activePost) : [element("span", "name-tag", "Mond"), element("span", "", activePost.created_at.slice(0, 10) || "日期不详")];
+  if (!isGossip) {
     for (const tag of activePost.tags) meta.push(element("span", "name-tag", members.get(tag).name));
     if (latestBatch.has(postKey(activePost))) meta.push(element("span", "name-tag", "最近新增"));
   }
   byId("post-meta").replaceChildren(...meta);
-  byId("question-icon").hidden = isSaved;
-  byId("answer-icon").hidden = isSaved;
-  byId("question-label").textContent = isSaved ? "标题" : "提问";
-  byId("answer-label").textContent = isSaved ? "摘要" : "回答";
+  byId("question-icon").hidden = isGossip;
+  byId("answer-icon").hidden = isGossip;
+  byId("question-label").textContent = isGossip ? "标题" : "提问";
+  byId("answer-label").textContent = isGossip ? "摘要" : "回答";
   const highlights = activePost.highlights || {};
-  renderOriginal(byId("question"), isSaved ? activePost.title : activePost.question, highlights[isSaved ? "title" : "question"]);
-  renderOriginal(byId("answer"), isSaved ? activePost.snippet : activePost.answer, highlights[isSaved ? "snippet" : "answer"]);
+  renderOriginal(byId("question"), isGossip ? activePost.title : activePost.question, highlights[isGossip ? "title" : "question"]);
+  renderOriginal(byId("answer"), isGossip ? activePost.snippet : activePost.answer, highlights[isGossip ? "snippet" : "answer"]);
   byId("post-link").hidden = !setSource(byId("post-link"), activePost.url);
   byId("previous").disabled = !history.length && filtered.indexOf(activePost) === 0;
   byId("next").disabled = filtered.length < 2;
@@ -482,3 +518,232 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
     .catch(error => console.warn("Service worker registration failed", error));
 }
+
+(() => {
+  const sheet = byId("sync-sheet");
+  if (!sheet) return;
+
+  const repository = "arqueidist/xiaoouxiang-study";
+  const apiBase = `https://api.github.com/repos/${repository}/actions`;
+  const workflow = "/workflows/daily_update.yml";
+  const tokenKey = "mond-notebook-github-token";
+  const interval = 10_000;
+  const tokenInput = byId("sync-token");
+  const status = byId("sync-status");
+  const dispatch = byId("dispatch-sync");
+  const manual = byId("manual-sync");
+  const runLink = byId("sync-run-link");
+  const reload = byId("reload-latest");
+  const opener = byId("open-sync");
+  let activeRun = null;
+
+  function readToken() {
+    try {
+      return localStorage.getItem(tokenKey) || "";
+    } catch {
+      return "";
+    }
+  }
+
+  function updateTokenControls() {
+    const saved = Boolean(readToken());
+    tokenInput.placeholder = saved ? "Token 已保存，可输入新的替换" : "粘贴细粒度 Token";
+    byId("remove-token").hidden = !saved;
+  }
+
+  function reloadLatest() {
+    tokenInput.value = "";
+    const url = new URL("./index.html", location.href);
+    url.searchParams.set("_refresh", String(Date.now()));
+    location.replace(url.href);
+  }
+
+  async function github(path, token, options = {}) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12_000);
+    try {
+      const response = await fetch(apiBase + path, {
+        ...options,
+        headers: {
+          Accept: "application/vnd.github+json",
+          Authorization: `Bearer ${token}`,
+          ...(options.body ? { "Content-Type": "application/json" } : {}),
+        },
+        cache: "no-store",
+        credentials: "omit",
+        redirect: "error",
+        signal: controller.signal,
+      });
+      if (!response.ok) throw Object.assign(new Error("GitHub API"), { status: response.status });
+      return response.status === 204 ? null : await response.json();
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  function finish(run, message, completed = false, fallback = false) {
+    if (activeRun !== run) return;
+    activeRun = null;
+    dispatch.disabled = false;
+    status.textContent = message;
+    manual.hidden = !fallback;
+    reload.hidden = !completed;
+  }
+
+  function rememberRun(run, id) {
+    if (!Number.isSafeInteger(id) || id < 1) return;
+    run.id = id;
+    runLink.href = `https://github.com/${repository}/actions/runs/${id}`;
+    runLink.hidden = false;
+  }
+
+  function schedule(run) {
+    setTimeout(() => poll(run), interval);
+  }
+
+  const rejected = error => [401, 403, 404].includes(error.status);
+  const tokenError = "GitHub 拒绝了请求。请检查 Token 是否有效，并确认它有此仓库的 Actions 读写权限。";
+
+  async function poll(run) {
+    if (activeRun !== run) return;
+    const token = readToken();
+    if (!token) return finish(run, "Token 已清除，可到 GitHub 查看运行。", false, true);
+    if (Date.now() - run.started > 20 * 60_000) {
+      return finish(run, "暂时无法确认完成状态，可到 GitHub 查看本次运行。", false, true);
+    }
+    try {
+      let result;
+      if (run.id) {
+        result = await github(`/runs/${run.id}`, token);
+      } else {
+        const listing = await github(`${workflow}/runs?branch=main&event=workflow_dispatch&per_page=20`, token);
+        result = (listing.workflow_runs || []).find(item => item.display_title === `Pages 同步 ${run.requestId}`);
+      }
+      if (activeRun !== run) return;
+      if (result) {
+        rememberRun(run, result.id);
+        if (result.status === "completed") {
+          if (result.conclusion === "success") return finish(run, "已完成，Pages 已部署。可以重载最新页面。", true);
+          return finish(run, result.conclusion === "cancelled" ? "本次运行已取消。" : "本次更新未成功，请查看 GitHub 运行记录。", false, true);
+        }
+      }
+      status.textContent = result && result.status === "in_progress" ? "抓取部署中…" : "排队中…";
+    } catch (error) {
+      if (rejected(error) && !(error.status === 404 && run.id && Date.now() - run.started < 60_000)) {
+        return finish(run, tokenError, false, true);
+      }
+      if (activeRun !== run) return;
+      status.textContent = "暂时无法读取进度，10 秒后会再试。";
+    }
+    schedule(run);
+  }
+
+  dispatch.addEventListener("click", async () => {
+    if (activeRun) return;
+    const token = readToken();
+    if (!token) {
+      status.textContent = "可以去 Actions 手动运行，或在下方保存此仓库的细粒度 Token。";
+      manual.hidden = false;
+      byId("token-settings").open = true;
+      return;
+    }
+    const requestId = `${Date.now().toString(36)}-${crypto.getRandomValues(new Uint32Array(1))[0].toString(36)}`;
+    const run = { requestId, id: null, started: Date.now() };
+    activeRun = run;
+    dispatch.disabled = true;
+    reload.hidden = true;
+    manual.hidden = true;
+    runLink.hidden = true;
+    status.textContent = "正在提交抓取请求…";
+    try {
+      const result = await github(`${workflow}/dispatches`, token, {
+        method: "POST",
+        body: JSON.stringify({ ref: "main", inputs: { sync_id: requestId } }),
+      });
+      if (activeRun !== run) return;
+      if (result) rememberRun(run, result.workflow_run_id);
+      status.textContent = "排队中…";
+    } catch (error) {
+      if (rejected(error)) return finish(run, tokenError, false, true);
+      if (error.status && error.status < 500) return finish(run, "GitHub 未接受抓取请求，可前往 Actions 手动运行。", false, true);
+      if (activeRun !== run) return;
+      status.textContent = "暂未收到确认，正在查询本次运行…";
+    }
+    schedule(run);
+  });
+
+  byId("token-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const value = tokenInput.value.trim();
+    if (!value || /\s/.test(value)) {
+      byId("token-status").textContent = "请粘贴完整 Token。";
+      return;
+    }
+    try {
+      localStorage.setItem(tokenKey, value);
+      tokenInput.value = "";
+      byId("token-status").textContent = "已保存在当前浏览器。";
+      updateTokenControls();
+    } catch {
+      byId("token-status").textContent = "当前浏览器无法保存 Token，可使用 GitHub Actions 手动运行。";
+    }
+  });
+
+  byId("remove-token").addEventListener("click", () => {
+    try {
+      localStorage.removeItem(tokenKey);
+      tokenInput.value = "";
+      byId("token-status").textContent = "已清除本地 Token。";
+      updateTokenControls();
+      if (activeRun) finish(activeRun, "已停止查询，可到 GitHub 查看运行。", false, true);
+    } catch {
+      byId("token-status").textContent = "当前浏览器无法清除 Token。";
+    }
+  });
+
+  byId("clear-sync-cache").addEventListener("click", async event => {
+    const control = event.currentTarget;
+    control.disabled = true;
+    status.textContent = "正在清理页面缓存…";
+    const scope = new URL("./", location.href);
+    const prefix = `mond-${scope.pathname}-`;
+    const unregister = async () => {
+      if (location.protocol === "file:" || !("serviceWorker" in navigator)) return;
+      const registrations = await navigator.serviceWorker.getRegistrations();
+      return Promise.allSettled(registrations.filter(item => item.scope === scope.href).map(item => item.unregister()));
+    };
+    const clearCaches = async () => {
+      if (!("caches" in window)) return;
+      const names = await caches.keys();
+      return Promise.allSettled(names.filter(name => name.startsWith(prefix)).map(name => caches.delete(name)));
+    };
+    await Promise.allSettled([unregister(), clearCaches()]);
+    reloadLatest();
+  });
+
+  byId("build-time").textContent = payload.build_time.label;
+  byId("build-time").dateTime = payload.build_time.iso;
+  byId("sync-mond-count").textContent = `${posts.length} 条`;
+  const counts = new Map(feedGroups.map(group => [group, 0]));
+  for (const post of feed) if (counts.has(post.group)) counts.set(post.group, counts.get(post.group) + 1);
+  for (const [name, count] of counts) {
+    const entry = element("div");
+    entry.append(element("dt", "", name), element("dd", "", `${count} 条`));
+    byId("sync-feed-counts").append(entry);
+  }
+
+  opener.addEventListener("click", () => {
+    closeDefinition();
+    updateTokenControls();
+    if (typeof sheet.showModal === "function") sheet.showModal();
+    else sheet.setAttribute("open", "");
+  });
+  byId("close-sync").addEventListener("click", () => {
+    tokenInput.value = "";
+    if (typeof sheet.close === "function") sheet.close();
+    else sheet.removeAttribute("open");
+    opener.focus();
+  });
+  sheet.addEventListener("close", () => { tokenInput.value = ""; });
+  reload.addEventListener("click", reloadLatest);
+})();

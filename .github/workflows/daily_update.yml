@@ -1,9 +1,15 @@
 name: Daily Mond update
+run-name: ${{ inputs.sync_id && format('Pages 同步 {0}', inputs.sync_id) || 'Daily Mond update' }}
 
 on:
   schedule:
     - cron: '0 0,12 * * *'
   workflow_dispatch:
+    inputs:
+      sync_id:
+        description: 'Optional ID used by Pages to track this run'
+        type: string
+        required: false
   push:
     branches: [main]
     paths:

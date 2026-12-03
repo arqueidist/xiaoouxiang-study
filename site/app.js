@@ -9,6 +9,7 @@ const feedGroups = Array.isArray(payload.feed_groups) ? payload.feed_groups : []
 const feedById = new Map(feed.map(post => [post.id, post]));
 const vocabByWord = new Map(vocab.map(term => [term.word, term]));
 const PAGE_SIZE = 16;
+const AUTO_GROUP = "指原系";
 const members = new Map(groups.flatMap(group => group.members.map(member => [member.id, member])));
 const memberCounts = new Map([...members.keys()].map(id => [id, 0]));
 for (const post of posts) {
@@ -32,7 +33,8 @@ let flipped = false;
 let feedGroup = "全部";
 let feedSource = "全部";
 let shownFeed = PAGE_SIZE;
-let studySource = "mond";
+let studySource = byId("study-all") ? "all" : "mond";
+let studyDirty = false;
 
 function readStorage(key) {
   try {
@@ -84,9 +86,27 @@ function setSource(link, source) {
   }
 }
 
+function learningUrl(post) {
+  try {
+    const url = new URL(post.url);
+    url.hash = "";
+    url.pathname = url.pathname.replace(/\/+$/, "");
+    for (const key of [...url.searchParams.keys()]) {
+      if (/^(utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key);
+    }
+    url.searchParams.sort();
+    return url.href;
+  } catch {
+    return postKey(post);
+  }
+}
+
+const mondUrls = new Set(posts.map(learningUrl));
+const automaticStudy = feed.filter(post => post.group === AUTO_GROUP && !mondUrls.has(learningUrl(post)));
+
 function showTab(id) {
   closeDefinition();
-  if (id === "reader" && studySource === "saved") filterPosts();
+  if (id === "reader" && studyDirty) filterPosts();
   for (const tab of tabs) {
     const active = tab.getAttribute("aria-controls") === id;
     byId(tab.getAttribute("aria-controls")).hidden = !active;
@@ -137,7 +157,7 @@ function feedMetadata(post) {
 
 function updateStar(control, id) {
   const saved = favorites.has(id);
-  control.textContent = saved ? "★ 已收入学习库" : "☆ 收入学习库";
+  control.textContent = saved ? "★ 已加入学习" : "⭐ 收入学习库";
   control.setAttribute("aria-pressed", saved);
 }
 
@@ -151,6 +171,7 @@ function toggleFavorite(post, control) {
     favorites.set(post.id, { ...post, highlights });
   }
   saveProgress("favorites", favorites.values());
+  studyDirty = true;
   updateStar(control, post.id);
 }
 
@@ -171,7 +192,13 @@ function gossipCard(post) {
   }
   const footer = element("footer", "post-footer");
   const star = button("", () => toggleFavorite(post, star), "secondary");
-  updateStar(star, post.id);
+  if (post.group === AUTO_GROUP) {
+    star.textContent = "✓ 已自动加入学习";
+    star.classList.add("auto-study");
+    star.disabled = true;
+  } else {
+    updateStar(star, post.id);
+  }
   const link = element("a", "", "看原帖 ↗");
   link.target = "_blank";
   link.rel = "noopener noreferrer";
@@ -267,15 +294,23 @@ memberFilter.value = "";
 
 function postKey(post) { return post.id || post.url; }
 
+function savedOtherGroups() {
+  return [...favorites.values()].map(post => feedById.get(post.id) || post)
+    .filter(post => post.group && post.group !== AUTO_GROUP && !mondUrls.has(learningUrl(post)));
+}
+
 function filterPosts() {
-  const isSaved = studySource === "saved";
+  studyDirty = false;
   setChoices(byId("study-sources"), studySource);
-  memberFilter.hidden = isSaved;
-  byId("mond-filters").hidden = isSaved;
-  filtered = isSaved ? Array.from(favorites.values()).reverse().map(post => feedById.get(post.id) || post) :
-    posts.filter(post => (!membersOnly.checked || post.has_member) &&
-      (!memberFilter.value || post.tags.includes(memberFilter.value)) &&
-      (!newOnly.checked || latestBatch.has(postKey(post))));
+  byId("mond-filters").hidden = !["all", "mond"].includes(studySource);
+  const mond = posts.filter(post => (!membersOnly.checked || post.has_member) &&
+    (!newOnly.checked || latestBatch.has(postKey(post))));
+  const saved = savedOtherGroups();
+  const sources = { all: [...mond, ...automaticStudy, ...saved], mond, auto: automaticStudy, saved };
+  const matching = sources[studySource].filter(post => !memberFilter.value || (post.tags || []).includes(memberFilter.value));
+  const dateKey = post => (post.published_at || post.created_at || "").slice(0, 19);
+  filtered = [...new Map(matching.map(post => [learningUrl(post), post])).values()]
+    .sort((a, b) => dateKey(b).localeCompare(dateKey(a)));
   history = [];
   activePost = filtered[0] || null;
   renderPost();
@@ -332,7 +367,6 @@ function updatePostProgress() {
 
 function renderPost() {
   closeDefinition();
-  const isSaved = studySource === "saved";
   byId("no-post").hidden = Boolean(activePost);
   byId("post-card").hidden = !activePost;
   byId("reader-actions").hidden = !activePost;
@@ -340,23 +374,25 @@ function renderPost() {
   byId("result-label").textContent = activePost ?
     `第 ${filtered.indexOf(activePost) + 1} 条 · 共 ${filtered.length} 条` : "共 0 条";
   if (!activePost) {
-    byId("no-post").textContent = isSaved ? "还没有收藏。去吃瓜页把想精读的帖子收入学习库。" : newOnly.checked && !latestBatch.size ?
+    byId("no-post").textContent = studySource === "saved" && !savedOtherGroups().length ?
+      "还没有收藏。可以在吃瓜页把其他阵营的帖子收入学习库。" : studySource === "mond" && newOnly.checked && !latestBatch.size ?
       "暂无增量批次。关闭「仅看最近新增」即可浏览存档。" : "没有符合筛选条件的原帖。";
     return;
   }
-  const meta = isSaved ? feedMetadata(activePost) : [element("span", "", activePost.created_at.slice(0, 10) || "日期不详")];
-  if (!isSaved) {
+  const isGossip = isFeedPost(activePost);
+  const meta = isGossip ? feedMetadata(activePost) : [element("span", "name-tag", "Mond"), element("span", "", activePost.created_at.slice(0, 10) || "日期不详")];
+  if (!isGossip) {
     for (const tag of activePost.tags) meta.push(element("span", "name-tag", members.get(tag).name));
     if (latestBatch.has(postKey(activePost))) meta.push(element("span", "name-tag", "最近新增"));
   }
   byId("post-meta").replaceChildren(...meta);
-  byId("question-icon").hidden = isSaved;
-  byId("answer-icon").hidden = isSaved;
-  byId("question-label").textContent = isSaved ? "标题" : "提问";
-  byId("answer-label").textContent = isSaved ? "摘要" : "回答";
+  byId("question-icon").hidden = isGossip;
+  byId("answer-icon").hidden = isGossip;
+  byId("question-label").textContent = isGossip ? "标题" : "提问";
+  byId("answer-label").textContent = isGossip ? "摘要" : "回答";
   const highlights = activePost.highlights || {};
-  renderOriginal(byId("question"), isSaved ? activePost.title : activePost.question, highlights[isSaved ? "title" : "question"]);
-  renderOriginal(byId("answer"), isSaved ? activePost.snippet : activePost.answer, highlights[isSaved ? "snippet" : "answer"]);
+  renderOriginal(byId("question"), isGossip ? activePost.title : activePost.question, highlights[isGossip ? "title" : "question"]);
+  renderOriginal(byId("answer"), isGossip ? activePost.snippet : activePost.answer, highlights[isGossip ? "snippet" : "answer"]);
   byId("post-link").hidden = !setSource(byId("post-link"), activePost.url);
   byId("previous").disabled = !history.length && filtered.indexOf(activePost) === 0;
   byId("next").disabled = filtered.length < 2;
