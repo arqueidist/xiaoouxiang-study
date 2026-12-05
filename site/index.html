@@ -50,7 +50,7 @@
           <button type="button" id="study-all" data-choice="all" aria-pressed="true">全部学习内容</button>
           <button type="button" id="study-mond" data-choice="mond" aria-pressed="false">Mond 问答</button>
           <button type="button" id="study-auto" data-choice="auto" aria-pressed="false">指原系吃瓜(自动)</button>
-          <button type="button" id="study-saved" data-choice="saved" aria-pressed="false">我收藏的他团</button>
+          <button type="button" id="study-saved" data-choice="saved" aria-pressed="false">我收藏的帖子</button>
         </div>
         <form class="reader-filters card" aria-label="原帖筛选">
           <div class="member-row">
@@ -61,6 +61,7 @@
             <label class="switch-row"><span>只看成员相关<small>仅筛选 Mond 问答</small></span><input id="members-only" type="checkbox" role="switch" checked></label>
             <label class="switch-row"><span>仅看最近新增 Mond<small id="batch-label"></small></span><input id="new-only" type="checkbox" role="switch"></label>
           </div>
+          <label class="switch-row unknown-switch"><span>仅看含未掌握词</span><input id="unknown-only" type="checkbox" role="switch"></label>
         </form>
         <p id="result-label" class="reader-status" aria-live="polite"></p>
         <div id="post-card" class="card post-card" hidden>
@@ -75,6 +76,7 @@
             <button type="button" id="post-progress" class="secondary" aria-pressed="false">标为已读/已掌握</button>
             <a id="post-link" target="_blank" rel="noopener noreferrer">跳转原帖</a>
           </footer>
+          <div id="reader-note"></div>
         </div>
         <div id="no-post" class="card empty" hidden></div>
         <div id="reader-actions" class="action-row" hidden>
@@ -132,6 +134,9 @@
       <div><dt>Mond 问答</dt><dd id="sync-mond-count"></dd></div>
     </dl>
     <dl id="sync-feed-counts" class="sync-counts" aria-label="各阵营吃瓜条数"></dl>
+    <button type="button" id="copy-pending" class="secondary">📋 复制近期指原系新帖（发给 AI 精读）</button>
+    <p id="copy-status" class="sync-note" role="status" aria-live="polite"></p>
+    <textarea id="copy-fallback" rows="5" aria-label="待精读新帖原文" readonly hidden></textarea>
     <button type="button" id="dispatch-sync" class="primary">立即触发云端抓取</button>
     <p id="sync-status" class="sync-note" role="status" aria-live="polite"></p>
     <a id="manual-sync" href="https://github.com/arqueidist/xiaoouxiang-study/actions/workflows/daily_update.yml" target="_blank" rel="noopener noreferrer" hidden>前往 GitHub Actions 手动点运行 ↗</a>

@@ -9,7 +9,6 @@ const feedGroups = Array.isArray(payload.feed_groups) ? payload.feed_groups : []
 const feedById = new Map(feed.map(post => [post.id, post]));
 const vocabByWord = new Map(vocab.map(term => [term.word, term]));
 const PAGE_SIZE = 16;
-const AUTO_GROUP = "指原系";
 const members = new Map(groups.flatMap(group => group.members.map(member => [member.id, member])));
 const memberCounts = new Map([...members.keys()].map(id => [id, 0]));
 for (const post of posts) {
@@ -20,6 +19,7 @@ const tabs = [...document.querySelectorAll(".tabs [role=tab]")];
 const membersOnly = byId("members-only");
 const memberFilter = byId("member-filter");
 const newOnly = byId("new-only");
+const unknownOnly = byId("unknown-only");
 const definition = byId("definition");
 
 let profileGroup = 0;
@@ -101,8 +101,23 @@ function learningUrl(post) {
   }
 }
 
-const mondUrls = new Set(posts.map(learningUrl));
-const automaticStudy = feed.filter(post => post.group === AUTO_GROUP && !mondUrls.has(learningUrl(post)));
+const automaticStudy = feed.filter(post => post.auto_study);
+const notes = new Map();
+for (const [url, note] of Object.entries(payload.notes || {})) {
+  const key = learningUrl({ url });
+  if (!notes.has(key) || note.source === "curated") notes.set(key, note);
+}
+
+function noteDetails(post) {
+  const note = notes.get(learningUrl(post));
+  if (!note) return null;
+  const details = element("details", "study-note");
+  const summary = element("summary", "", "💡 查看翻译与瓜点");
+  summary.append(element("span", "note-source", note.source === "curated" ? "✨ 精修解析" : "🤖 AI 翻译"));
+  details.append(summary, element("p", "", note.zh_summary));
+  if (note.gossip_point) details.append(element("p", "", `瓜点：${note.gossip_point}`));
+  return details;
+}
 
 function showTab(id) {
   closeDefinition();
@@ -155,9 +170,12 @@ function feedMetadata(post) {
   return meta;
 }
 
-function updateStar(control, id) {
-  const saved = favorites.has(id);
-  control.textContent = saved ? "★ 已加入学习" : "⭐ 收入学习库";
+function updateStar(control, post) {
+  const saved = favorites.has(post.id);
+  const automatic = post.auto_study && !saved;
+  control.textContent = automatic ? "✓ 已自动加入学习" : saved ? "★ 已加入学习" : "⭐ 收入学习库";
+  control.classList.toggle("auto-study", Boolean(automatic));
+  control.disabled = Boolean(automatic);
   control.setAttribute("aria-pressed", saved);
 }
 
@@ -172,7 +190,7 @@ function toggleFavorite(post, control) {
   }
   saveProgress("favorites", favorites.values());
   studyDirty = true;
-  updateStar(control, post.id);
+  updateStar(control, post);
 }
 
 function gossipCard(post) {
@@ -192,19 +210,15 @@ function gossipCard(post) {
   }
   const footer = element("footer", "post-footer");
   const star = button("", () => toggleFavorite(post, star), "secondary");
-  if (post.group === AUTO_GROUP) {
-    star.textContent = "✓ 已自动加入学习";
-    star.classList.add("auto-study");
-    star.disabled = true;
-  } else {
-    updateStar(star, post.id);
-  }
+  updateStar(star, post);
   const link = element("a", "", "看原帖 ↗");
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   footer.append(star);
   if (setSource(link, post.url)) footer.append(link);
   article.append(footer);
+  const note = noteDetails(post);
+  if (note) article.append(note);
   return article;
 }
 
@@ -262,6 +276,9 @@ if (resetFeedButton) resetFeedButton.addEventListener("click", resetFeed);
 
 function renderProfiles() {
   setChoices(byId("profile-groups"), profileGroup);
+  const now = new Date(Date.now() + 8 * 60 * 60 * 1000);
+  const today = now.toISOString().slice(0, 10);
+  const sevenDays = new Date(now.getTime() - 6 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
   const cards = groups[profileGroup].members.map(member => {
     const card = element("article", "card profile-card");
     const heading = element("div", "profile-heading");
@@ -269,8 +286,25 @@ function renderProfiles() {
     name.lang = "ja";
     heading.append(name);
     if (member.display) heading.append(element("span", "", member.display));
+    const updates = [...(member.recent_updates || [])].sort((a, b) => b.date.localeCompare(a.date));
+    if (updates.some(item => item.date >= sevenDays && item.date <= today)) {
+      heading.append(element("span", "profile-new", "NEW"));
+    }
+    card.append(heading);
+    if (member.bio) card.append(element("p", "", member.bio));
+    if (updates.length) {
+      const list = element("ul", "profile-updates");
+      for (const update of updates) {
+        const item = element("li");
+        const date = element("time", "", update.date);
+        date.dateTime = update.date;
+        item.append(date, element("p", "", update.text));
+        list.append(item);
+      }
+      card.append(element("h3", "updates-heading", "近期更新"), list);
+    }
     const related = button(`查看她的相关生肉原帖（${memberCounts.get(member.id)} 条）`, () => openMember(member.id), "secondary");
-    card.append(heading, element("p", "", member.bio), related);
+    card.append(related);
     return card;
   });
   byId("profile-cards").replaceChildren(...cards);
@@ -294,9 +328,15 @@ memberFilter.value = "";
 
 function postKey(post) { return post.id || post.url; }
 
-function savedOtherGroups() {
-  return [...favorites.values()].map(post => feedById.get(post.id) || post)
-    .filter(post => post.group && post.group !== AUTO_GROUP && !mondUrls.has(learningUrl(post)));
+function savedPosts() {
+  return [...favorites.values()].map(post => feedById.get(post.id) || post);
+}
+
+function hasUnknownVocab(post) {
+  return Object.values(post.highlights || {}).some(matches => matches.some(([, , term]) => {
+    const entry = typeof term === "string" ? vocabByWord.get(term) : vocab[term];
+    return entry && !remembered.has(entry.word);
+  }));
 }
 
 function filterPosts() {
@@ -305,9 +345,11 @@ function filterPosts() {
   byId("mond-filters").hidden = !["all", "mond"].includes(studySource);
   const mond = posts.filter(post => (!membersOnly.checked || post.has_member) &&
     (!newOnly.checked || latestBatch.has(postKey(post))));
-  const saved = savedOtherGroups();
-  const sources = { all: [...mond, ...automaticStudy, ...saved], mond, auto: automaticStudy, saved };
-  const matching = sources[studySource].filter(post => !memberFilter.value || (post.tags || []).includes(memberFilter.value));
+  const saved = savedPosts();
+  const sources = { all: [...saved, ...automaticStudy, ...mond], mond, auto: automaticStudy, saved };
+  const matching = sources[studySource].filter(post =>
+    (!memberFilter.value || (post.tags || []).includes(memberFilter.value)) &&
+    (!unknownOnly?.checked || hasUnknownVocab(post)));
   const dateKey = post => (post.published_at || post.created_at || "").slice(0, 19);
   filtered = [...new Map(matching.map(post => [learningUrl(post), post])).values()]
     .sort((a, b) => dateKey(b).localeCompare(dateKey(a)));
@@ -374,8 +416,8 @@ function renderPost() {
   byId("result-label").textContent = activePost ?
     `第 ${filtered.indexOf(activePost) + 1} 条 · 共 ${filtered.length} 条` : "共 0 条";
   if (!activePost) {
-    byId("no-post").textContent = studySource === "saved" && !savedOtherGroups().length ?
-      "还没有收藏。可以在吃瓜页把其他阵营的帖子收入学习库。" : studySource === "mond" && newOnly.checked && !latestBatch.size ?
+    byId("no-post").textContent = studySource === "saved" && !savedPosts().length ?
+      "还没有收藏。可以在吃瓜页把帖子收入学习库。" : studySource === "mond" && newOnly.checked && !latestBatch.size ?
       "暂无增量批次。关闭「仅看最近新增」即可浏览存档。" : "没有符合筛选条件的原帖。";
     return;
   }
@@ -393,6 +435,8 @@ function renderPost() {
   const highlights = activePost.highlights || {};
   renderOriginal(byId("question"), isGossip ? activePost.title : activePost.question, highlights[isGossip ? "title" : "question"]);
   renderOriginal(byId("answer"), isGossip ? activePost.snippet : activePost.answer, highlights[isGossip ? "snippet" : "answer"]);
+  const note = noteDetails(activePost);
+  byId("reader-note")?.replaceChildren(...(note ? [note] : []));
   byId("post-link").hidden = !setSource(byId("post-link"), activePost.url);
   byId("previous").disabled = !history.length && filtered.indexOf(activePost) === 0;
   byId("next").disabled = filtered.length < 2;
@@ -426,6 +470,7 @@ byId("post-progress").addEventListener("click", () => {
   updatePostProgress();
 });
 for (const input of [membersOnly, memberFilter, newOnly]) input.addEventListener("change", filterPosts);
+unknownOnly?.addEventListener("change", filterPosts);
 for (const control of byId("study-sources").children) control.addEventListener("click", () => {
   studySource = control.dataset.choice;
   filterPosts();
@@ -489,6 +534,7 @@ function advanceFlash(known) {
   if (known) remembered.add(term.word);
   else remembered.delete(term.word);
   saveProgress("vocab", remembered);
+  if (unknownOnly?.checked) studyDirty = true;
   if (!(known && vocabGroup === "未掌握")) deck.push(term);
   renderDeck();
   if (!deck.length) byId("vocab-groups").querySelector('[aria-pressed="true"]').focus();
@@ -724,6 +770,26 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
   byId("build-time").textContent = payload.build_time.label;
   byId("build-time").dateTime = payload.build_time.iso;
   byId("sync-mond-count").textContent = `${posts.length} 条`;
+  const copyPending = byId("copy-pending");
+  if (copyPending) {
+    const copyStatus = byId("copy-status");
+    const fallback = byId("copy-fallback");
+    copyPending.disabled = !payload.pending_count;
+    if (copyPending.disabled) copyStatus.textContent = "暂无待精读新帖。";
+    copyPending.addEventListener("click", async () => {
+      fallback.hidden = true;
+      try {
+        await navigator.clipboard.writeText(payload.pending_digest);
+        copyStatus.textContent = `已复制 ${payload.pending_count} 条近期指原系新帖。`;
+      } catch {
+        fallback.value = payload.pending_digest;
+        fallback.hidden = false;
+        fallback.focus();
+        fallback.select();
+        copyStatus.textContent = "无法访问剪贴板，请复制下方已选中的文本。";
+      }
+    });
+  }
   const counts = new Map(feedGroups.map(group => [group, 0]));
   for (const post of feed) if (counts.has(post.group)) counts.set(post.group, counts.get(post.group) + 1);
   for (const [name, count] of counts) {

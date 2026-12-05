@@ -16,12 +16,16 @@ on:
       - '.github/workflows/daily_update.yml'
       - 'site/**'
       - 'build_site.py'
+      - 'study_data.py'
+      - 'ai_analyzer.py'
+      - 'merge_patch.py'
       - 'feed_crawler.py'
       - 'mond_crawler.py'
       - 'requirements-ci.txt'
       - 'data/sources.json'
       - 'data/profiles.json'
       - 'data/vocab.json'
+      - 'data/ai_notes.json'
 
 permissions: {}
 
@@ -44,14 +48,26 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Update the archive and build the site
+      - name: Update the archive
         run: |
           python -m pip install -r requirements-ci.txt
           if ! python mond_crawler.py --graphql-only; then
             echo '::warning::Mond source unavailable; continuing with the existing archive.'
           fi
           python feed_crawler.py
-          python build_site.py
+      - name: Translate new Sashihara-group posts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+          OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
+        run: |
+          if ! python ai_analyzer.py; then
+            echo '::warning::AI translation unavailable; continuing with the existing notes.'
+          fi
+      - name: Build the site
+        run: python build_site.py
       - name: Commit and push updates
         run: |
           git add -- data/ docs/

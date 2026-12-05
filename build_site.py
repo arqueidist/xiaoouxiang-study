@@ -11,12 +11,12 @@ from unicodedata import normalize
 
 from feed_crawler import FEED, GROUPS, JAPAN, utc_date
 from mond_crawler import DATA, SOURCES, account_paths, atomic_write, read_json, sort_date
+from study_data import CHINA, NOTES, SASHIHARA_GROUP, UNKNOWN_DATE, notes_by_url, post_url, sashihara_posts
 
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "site"
 OUTPUT = ROOT / "docs"
-CHINA = timezone(timedelta(hours=8))
 SENTENCE = re.compile(r"[^。！？!?\n]+[。！？!?]*")
 WORD_VARIANTS = {
     "リンク": ["LINK"],
@@ -64,7 +64,7 @@ def vocabulary_pattern(vocab):
     lookup = {f"term{i}": index for i, (_, index) in enumerate(variants)}
     pattern = re.compile("|".join(
         f"(?P<term{i}>{literal_pattern(term)})" for i, (term, _) in enumerate(variants)
-    ), re.IGNORECASE)
+    ) or r"(?!)", re.IGNORECASE)
     return pattern, lookup
 
 
@@ -169,6 +169,25 @@ def prepare_feed(feed):
     feed.sort(key=lambda post: post["published_at"] if post["published_label"] else "", reverse=True)
 
 
+def pending_digest(mond, feed, notes, built):
+    pending = [post for post in sashihara_posts(mond, feed)
+               if notes.get(post_url(post["url"]), {}).get("source") != "curated"]
+    recent = [post for post in pending if built - timedelta(days=7) <= post["date"] <= built]
+    selected = (recent or pending)[:25]
+    lines = ["# 近期指原系新帖 · 待精读", ""]
+    if not selected:
+        lines.append("暂无待精读新帖。")
+    else:
+        window = "近 7 天" if recent else "近 7 天无待精读帖，以下为较早的最新帖子"
+        lines.extend([f"{len(selected)} 条 · {window}", "",
+                      "请按原帖 URL 整理精修补丁。返回 JSON 对象，包含 vocab、profiles 和 notes。", ""])
+        for number, post in enumerate(selected, 1):
+            stamp = post["date"].astimezone(CHINA).strftime("%Y-%m-%d %H:%M（北京时间）") if post["date"] != UNKNOWN_DATE else "日期不详"
+            lines.extend([f"## {number}. {post['source']} · {stamp}", "", f"原帖 URL：{post['url']}", "",
+                          post["title"], "", post["text"], ""])
+    return "\n".join(lines).rstrip() + "\n", len(selected)
+
+
 def build():
     posts, update = load_mond(read_json(SOURCES, {})["mond"])
     feed = read_json(FEED, [])
@@ -181,9 +200,21 @@ def build():
     prepare_feed(feed)
     collect_vocabulary(posts, feed, vocab)
     built = datetime.now(timezone.utc).replace(microsecond=0)
+    notes = read_json(NOTES, {})
+    indexed_notes = notes_by_url(notes)
+    for post in feed:
+        note = indexed_notes.get(post_url(post["url"])) if post["url"] else None
+        post["auto_study"] = post["group"] == SASHIHARA_GROUP and (
+            bool(post["highlights"]) or (note is not None and note["study_worthy"] is True)
+        )
+    digest, digest_count = pending_digest(read_json(account_paths("tomoko_equall").archive, []), feed, indexed_notes, built)
+    digest_path = DATA / "pending_digest.md"
+    if not digest_path.exists() or digest_path.read_text(encoding="utf-8") != digest:
+        atomic_write(digest_path, digest)
     build_time = {"iso": built.isoformat(), "label": built.astimezone(CHINA).strftime("%Y-%m-%d %H:%M:%S（北京时间）")}
     payload = json.dumps({"posts": posts, "feed": feed, "feed_groups": GROUPS, "groups": groups, "vocab": vocab,
-                          "update": update, "build_time": build_time},
+                          "update": update, "build_time": build_time, "notes": notes,
+                          "pending_digest": digest, "pending_count": digest_count},
                          ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     html = (SOURCE / "index.html").read_text(encoding="utf-8")
     css = (SOURCE / "styles.css").read_text(encoding="utf-8")

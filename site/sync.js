@@ -203,6 +203,26 @@
   byId("build-time").textContent = payload.build_time.label;
   byId("build-time").dateTime = payload.build_time.iso;
   byId("sync-mond-count").textContent = `${posts.length} 条`;
+  const copyPending = byId("copy-pending");
+  if (copyPending) {
+    const copyStatus = byId("copy-status");
+    const fallback = byId("copy-fallback");
+    copyPending.disabled = !payload.pending_count;
+    if (copyPending.disabled) copyStatus.textContent = "暂无待精读新帖。";
+    copyPending.addEventListener("click", async () => {
+      fallback.hidden = true;
+      try {
+        await navigator.clipboard.writeText(payload.pending_digest);
+        copyStatus.textContent = `已复制 ${payload.pending_count} 条近期指原系新帖。`;
+      } catch {
+        fallback.value = payload.pending_digest;
+        fallback.hidden = false;
+        fallback.focus();
+        fallback.select();
+        copyStatus.textContent = "无法访问剪贴板，请复制下方已选中的文本。";
+      }
+    });
+  }
   const counts = new Map(feedGroups.map(group => [group, 0]));
   for (const post of feed) if (counts.has(post.group)) counts.set(post.group, counts.get(post.group) + 1);
   for (const [name, count] of counts) {
