@@ -1,86 +1,604 @@
 [
-  {"word":"個撮","reading":"こさつ","meaning":"一对一拍照会","category":"饭圈黑话"},
-  {"word":"お渡し会","reading":"おわたしかい","meaning":"亲手递交会","category":"饭圈黑话"},
-  {"word":"リリイベ","reading":"りりいべ","meaning":"发售纪念活动","category":"饭圈黑话"},
-  {"word":"スペイベ","reading":"すぺいべ","meaning":"特别抽奖活动","category":"饭圈黑话"},
-  {"word":"撮可","reading":"さつか","meaning":"允许拍摄环节","category":"饭圈黑话"},
-  {"word":"全通","reading":"ぜんつう","meaning":"全勤","category":"饭圈黑话"},
-  {"word":"単推し","reading":"たんおし","meaning":"唯粉","category":"饭圈黑话"},
-  {"word":"DD","reading":"でぃーでぃー","meaning":"博爱粉","category":"饭圈黑话"},
-  {"word":"推し変","reading":"おしへん","meaning":"爬墙","category":"饭圈黑话"},
-  {"word":"降りる","reading":"おりる","meaning":"脱粉","category":"饭圈黑话"},
-  {"word":"他界","reading":"たかい","meaning":"退坑","category":"饭圈黑话"},
-  {"word":"茶の間","reading":"ちゃのま","meaning":"云追星","category":"饭圈黑话"},
-  {"word":"おまいつ","reading":"おまいつ","meaning":"现场熟脸","category":"饭圈黑话"},
-  {"word":"カメコ","reading":"かめこ","meaning":"站哥站姐","category":"饭圈黑话"},
-  {"word":"レター乞食","reading":"れたーこじき","meaning":"诱导粉丝发付费信的偶像","category":"饭圈黑话"},
-  {"word":"前世","reading":"ぜんせ","meaning":"前组合履历","category":"饭圈黑话"},
-  {"word":"公録","reading":"こうろく","meaning":"公开录制","category":"饭圈黑话"},
-  {"word":"出禁","reading":"できん","meaning":"禁止入场","category":"饭圈黑话"},
-  {"word":"エゴサ","reading":"えごさ","meaning":"搜自己名字","category":"饭圈黑话"},
-  {"word":"塩対応","reading":"しおたいおう","meaning":"冷淡对应","category":"饭圈黑话"},
-  {"word":"砂糖対応","reading":"さとうたいおう","meaning":"甜蜜对应","category":"饭圈黑话"},
-  {"word":"太オタ","reading":"ふとおた","meaning":"氪金大佬粉","category":"饭圈黑话"},
-  {"word":"弱オタ","reading":"じゃくおた","meaning":"轻度粉","category":"饭圈黑话"},
-  {"word":"オキニ","reading":"おきに","meaning":"偏爱粉","category":"饭圈黑话"},
-  {"word":"積む","reading":"つむ","meaning":"砸钱买 CD","category":"饭圈黑话"},
-  {"word":"認知","reading":"にんち","meaning":"被偶像记住","category":"饭圈黑话"},
-  {"word":"レス","reading":"れす","meaning":"饭撒","category":"饭圈黑话"},
-  {"word":"ツーショ","reading":"つーしょ","meaning":"双人合影","category":"饭圈黑话"},
-  {"word":"鍵垢","reading":"かぎあか","meaning":"锁推小号","category":"饭圈黑话"},
-  {"word":"贔屓","reading":"ひいき","meaning":"偏心优待","category":"饭圈黑话"},
-  {"word":"冷遇","reading":"れいぐう","meaning":"冷处理","category":"饭圈黑话"},
-  {"word":"序列","reading":"じょれつ","meaning":"站位顺位","category":"饭圈黑话"},
-  {"word":"歌割","reading":"うたわり","meaning":"歌词分配","category":"饭圈黑话"},
-  {"word":"口パク","reading":"くちぱく","meaning":"假唱","category":"饭圈黑话"},
-  {"word":"民度","reading":"みんど","meaning":"粉丝素质","category":"饭圈黑话"},
-  {"word":"推し甲斐","reading":"おしがい","meaning":"追星成就感","category":"饭圈黑话"},
-  {"word":"古参","reading":"こさん","meaning":"老粉","category":"饭圈黑话"},
-  {"word":"在宅","reading":"ざいたく","meaning":"线上党","category":"饭圈黑话"},
-  {"word":"リンク","reading":"りんく","meaning":"付费消息软件","category":"饭圈黑话"},
-  {"word":"対面","reading":"たいめん","meaning":"线下见面会","category":"饭圈黑话"},
-  {"word":"ゴリ押し","reading":"ごりおし","meaning":"强推","category":"饭圈黑话"},
-  {"word":"メロ営業","reading":"めろえいぎょう","meaning":"苏感撩粉营业","category":"饭圈黑话"},
-  {"word":"百合営業","reading":"ゆりえいぎょう","meaning":"百合向营业","category":"饭圈黑话"},
-  {"word":"大横転","reading":"だいおうてん","meaning":"震惊或笑到原地翻滚","category":"SNS高频词"},
-  {"word":"冷笑","reading":"れいしょう","meaning":"冷眼嘲讽","category":"SNS高频词"},
-  {"word":"ピキる","reading":"ぴきる","meaning":"瞬间破防火大","category":"SNS高频词"},
-  {"word":"お門違い","reading":"おかどちがい","meaning":"找错批评对象","category":"SNS高频词"},
-  {"word":"杓子定規","reading":"しゃくしじょうぎ","meaning":"死板教条不走心","category":"SNS高频词"},
-  {"word":"頭打ち","reading":"あたまうち","meaning":"遇到瓶颈，到天花板","category":"SNS高频词"},
-  {"word":"聖域化","reading":"せいいきか","meaning":"神圣不可侵犯化","category":"SNS高频词"},
-  {"word":"端数","reading":"はすう","meaning":"无关紧要的零头","category":"SNS高频词"},
-  {"word":"便所の落書き","reading":"べんじょのらくがき","meaning":"厕所涂鸦","category":"SNS高频词"},
-  {"word":"承認欲求","reading":"しょうにんよっきゅう","meaning":"求认可欲","category":"SNS高频词"},
-  {"word":"鼻につく","reading":"はなにつく","meaning":"做作惹人反感","category":"SNS高频词"},
-  {"word":"調子に乗る","reading":"ちょうしにのる","meaning":"得意忘形","category":"SNS高频词"},
-  {"word":"ぶち上がる","reading":"ぶちあがる","meaning":"情绪爆棚","category":"SNS高频词"},
-  {"word":"チー牛","reading":"ちーぎゅう","meaning":"土气宅男","category":"SNS高频词"},
-  {"word":"奥ゆかしい","reading":"おくゆかしい","meaning":"含蓄有修养","category":"SNS高频词"},
-  {"word":"蔑ろにする","reading":"ないがしろにする","meaning":"轻视冷落","category":"SNS高频词"},
-  {"word":"評論家気取り","reading":"ひょうろんかきどり","meaning":"自诩评论家","category":"SNS高频词"},
-  {"word":"イキる","reading":"いきる","meaning":"装腔作势，嘚瑟","category":"SNS高频词"},
-  {"word":"物申す","reading":"ものもうす","meaning":"提出批评意见","category":"SNS高频词"},
-  {"word":"当たり障りの無い","reading":"あたりさわりのない","meaning":"不痛不痒的安全牌","category":"SNS高频词"},
-  {"word":"置いといて","reading":"おいといて","meaning":"暂且不论","category":"SNS高频词"},
-  {"word":"ミーグリ","reading":"みーぐり","meaning":"坂道系线上见面会 Meet & Greet","category":"饭圈黑话"},
-  {"word":"選抜","reading":"せんばつ","meaning":"单曲选拔成员","category":"饭圈黑话"},
-  {"word":"アンダー","reading":"あんだー","meaning":"乃木坂非选拔组 Under","category":"饭圈黑话"},
-  {"word":"ひらがな","reading":"ひらがな","meaning":"日向坂非选拔组，ひなた坂46","category":"饭圈黑话"},
-  {"word":"BACKS","reading":"ばっくす","meaning":"櫻坂非选拔组","category":"饭圈黑话"},
-  {"word":"おひさま","reading":"おひさま","meaning":"日向坂46粉丝官方称呼","category":"饭圈黑话"},
-  {"word":"福神","reading":"ふくじん","meaning":"乃木坂前排核心选拔成员","category":"饭圈黑话"},
-  {"word":"卒コン","reading":"そつこん","meaning":"毕业演唱会","category":"饭圈黑话"},
-  {"word":"表題曲","reading":"ひょうだいきょく","meaning":"单曲主打歌","category":"饭圈黑话"},
-  {"word":"カップリング","reading":"かっぷりんぐ","meaning":"单曲收录的搭配曲，C/W 曲","category":"饭圈黑话"},
-  {"word":"干され","reading":"ほされ","meaning":"被运营冷落，缺乏资源","category":"饭圈黑话"},
-  {"word":"推され","reading":"おされ","meaning":"被运营力捧，资源好","category":"饭圈黑话"},
-  {"word":"選抜落ち","reading":"せんばつおち","meaning":"落选单曲选拔","category":"饭圈黑话"},
-  {"word":"センター","reading":"せんたー","meaning":"站位中心，C 位","category":"饭圈黑话"},
-  {"word":"メッセ","reading":"めっせ","meaning":"坂道系付费消息软件 Talk / Message","category":"饭圈黑话"},
-  {"word":"握手会","reading":"あくしゅかい","meaning":"线下握手会","category":"饭圈黑话"},
-  {"word":"全握 / 個握","reading":"ぜんあく・こあく","meaning":"全国握手会和个别握手会","category":"饭圈黑话"},
-  {"word":"冠番組","reading":"かんむりばんぐみ","meaning":"组合专属冠名综艺","category":"饭圈黑话"},
-  {"word":"文春","reading":"ぶんしゅん","meaning":"《周刊文春》或被该刊拍到绯闻","category":"SNS高频词"},
-  {"word":"匂わせ","reading":"におわせ","meaning":"暗戳戳秀恩爱或泄密","category":"SNS高频词"}
+  {
+    "word": "個撮",
+    "reading": "こさつ",
+    "meaning": "一对一拍照会",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "お渡し会",
+    "reading": "おわたしかい",
+    "meaning": "亲手递交会",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "リリイベ",
+    "reading": "りりいべ",
+    "meaning": "发售纪念活动",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "スペイベ",
+    "reading": "すぺいべ",
+    "meaning": "特别抽奖活动",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "撮可",
+    "reading": "さつか",
+    "meaning": "允许拍摄环节",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "全通",
+    "reading": "ぜんつう",
+    "meaning": "全勤",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "単推し",
+    "reading": "たんおし",
+    "meaning": "唯粉",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "DD",
+    "reading": "でぃーでぃー",
+    "meaning": "博爱粉",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "推し変",
+    "reading": "おしへん",
+    "meaning": "爬墙",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "降りる",
+    "reading": "おりる",
+    "meaning": "脱粉",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "他界",
+    "reading": "たかい",
+    "meaning": "退坑",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "茶の間",
+    "reading": "ちゃのま",
+    "meaning": "云追星",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "おまいつ",
+    "reading": "おまいつ",
+    "meaning": "现场熟脸",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "カメコ",
+    "reading": "かめこ",
+    "meaning": "站哥站姐",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "レター乞食",
+    "reading": "れたーこじき",
+    "meaning": "诱导粉丝发付费信的偶像",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "前世",
+    "reading": "ぜんせ",
+    "meaning": "前组合履历",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "公録",
+    "reading": "こうろく",
+    "meaning": "公开录制",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "出禁",
+    "reading": "できん",
+    "meaning": "禁止入场",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "エゴサ",
+    "reading": "えごさ",
+    "meaning": "搜自己名字",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "塩対応",
+    "reading": "しおたいおう",
+    "meaning": "冷淡对应",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "砂糖対応",
+    "reading": "さとうたいおう",
+    "meaning": "甜蜜对应",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "太オタ",
+    "reading": "ふとおた",
+    "meaning": "氪金大佬粉",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "弱オタ",
+    "reading": "じゃくおた",
+    "meaning": "轻度粉",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "オキニ",
+    "reading": "おきに",
+    "meaning": "偏爱粉",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "積む",
+    "reading": "つむ",
+    "meaning": "砸钱买 CD",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "認知",
+    "reading": "にんち",
+    "meaning": "被偶像记住",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "レス",
+    "reading": "れす",
+    "meaning": "饭撒",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "ツーショ",
+    "reading": "つーしょ",
+    "meaning": "双人合影",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "鍵垢",
+    "reading": "かぎあか",
+    "meaning": "锁推小号",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "贔屓",
+    "reading": "ひいき",
+    "meaning": "偏心优待",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "冷遇",
+    "reading": "れいぐう",
+    "meaning": "冷处理",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "序列",
+    "reading": "じょれつ",
+    "meaning": "站位顺位",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "歌割",
+    "reading": "うたわり",
+    "meaning": "歌词分配",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "口パク",
+    "reading": "くちぱく",
+    "meaning": "假唱",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "民度",
+    "reading": "みんど",
+    "meaning": "粉丝素质",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "推し甲斐",
+    "reading": "おしがい",
+    "meaning": "追星成就感",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "古参",
+    "reading": "こさん",
+    "meaning": "老粉",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "在宅",
+    "reading": "ざいたく",
+    "meaning": "线上党",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "リンク",
+    "reading": "りんく",
+    "meaning": "付费消息软件",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "対面",
+    "reading": "たいめん",
+    "meaning": "线下见面会",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "ゴリ押し",
+    "reading": "ごりおし",
+    "meaning": "强推",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "メロ営業",
+    "reading": "めろえいぎょう",
+    "meaning": "苏感撩粉营业",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "百合営業",
+    "reading": "ゆりえいぎょう",
+    "meaning": "百合向营业",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "大横転",
+    "reading": "だいおうてん",
+    "meaning": "震惊或笑到原地翻滚",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "冷笑",
+    "reading": "れいしょう",
+    "meaning": "冷眼嘲讽",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "ピキる",
+    "reading": "ぴきる",
+    "meaning": "瞬间破防火大",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "お門違い",
+    "reading": "おかどちがい",
+    "meaning": "找错批评对象",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "杓子定規",
+    "reading": "しゃくしじょうぎ",
+    "meaning": "死板教条不走心",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "頭打ち",
+    "reading": "あたまうち",
+    "meaning": "遇到瓶颈，到天花板",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "聖域化",
+    "reading": "せいいきか",
+    "meaning": "神圣不可侵犯化",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "端数",
+    "reading": "はすう",
+    "meaning": "无关紧要的零头",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "便所の落書き",
+    "reading": "べんじょのらくがき",
+    "meaning": "厕所涂鸦",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "承認欲求",
+    "reading": "しょうにんよっきゅう",
+    "meaning": "求认可欲",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "鼻につく",
+    "reading": "はなにつく",
+    "meaning": "做作惹人反感",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "調子に乗る",
+    "reading": "ちょうしにのる",
+    "meaning": "得意忘形",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "ぶち上がる",
+    "reading": "ぶちあがる",
+    "meaning": "情绪爆棚",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "チー牛",
+    "reading": "ちーぎゅう",
+    "meaning": "土气宅男",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "奥ゆかしい",
+    "reading": "おくゆかしい",
+    "meaning": "含蓄有修养",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "蔑ろにする",
+    "reading": "ないがしろにする",
+    "meaning": "轻视冷落",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "評論家気取り",
+    "reading": "ひょうろんかきどり",
+    "meaning": "自诩评论家",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "イキる",
+    "reading": "いきる",
+    "meaning": "装腔作势，嘚瑟",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "物申す",
+    "reading": "ものもうす",
+    "meaning": "提出批评意见",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "当たり障りの無い",
+    "reading": "あたりさわりのない",
+    "meaning": "不痛不痒的安全牌",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "置いといて",
+    "reading": "おいといて",
+    "meaning": "暂且不论",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "ミーグリ",
+    "reading": "みーぐり",
+    "meaning": "坂道系线上见面会 Meet & Greet",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "選抜",
+    "reading": "せんばつ",
+    "meaning": "单曲选拔成员",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "アンダー",
+    "reading": "あんだー",
+    "meaning": "乃木坂非选拔组 Under",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "ひらがな",
+    "reading": "ひらがな",
+    "meaning": "日向坂非选拔组，ひなた坂46",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "BACKS",
+    "reading": "ばっくす",
+    "meaning": "櫻坂非选拔组",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "おひさま",
+    "reading": "おひさま",
+    "meaning": "日向坂46粉丝官方称呼",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "福神",
+    "reading": "ふくじん",
+    "meaning": "乃木坂前排核心选拔成员",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "卒コン",
+    "reading": "そつこん",
+    "meaning": "毕业演唱会",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "表題曲",
+    "reading": "ひょうだいきょく",
+    "meaning": "单曲主打歌",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "カップリング",
+    "reading": "かっぷりんぐ",
+    "meaning": "单曲收录的搭配曲，C/W 曲",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "干され",
+    "reading": "ほされ",
+    "meaning": "被运营冷落，缺乏资源",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "推され",
+    "reading": "おされ",
+    "meaning": "被运营力捧，资源好",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "選抜落ち",
+    "reading": "せんばつおち",
+    "meaning": "落选单曲选拔",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "センター",
+    "reading": "せんたー",
+    "meaning": "站位中心，C 位",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "メッセ",
+    "reading": "めっせ",
+    "meaning": "坂道系付费消息软件 Talk / Message",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "握手会",
+    "reading": "あくしゅかい",
+    "meaning": "线下握手会",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "全握 / 個握",
+    "reading": "ぜんあく・こあく",
+    "meaning": "全国握手会和个别握手会",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "冠番組",
+    "reading": "かんむりばんぐみ",
+    "meaning": "组合专属冠名综艺",
+    "category": "饭圈黑话"
+  },
+  {
+    "word": "文春",
+    "reading": "ぶんしゅん",
+    "meaning": "《周刊文春》或被该刊拍到绯闻",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "匂わせ",
+    "reading": "におわせ",
+    "meaning": "暗戳戳秀恩爱或泄密",
+    "category": "SNS高频词"
+  },
+  {
+    "word": "一目瞭然",
+    "reading": "いちもくりょうぜん",
+    "meaning": "一目了然、一眼就能看出来",
+    "category": "SNS高频词",
+    "added_at": "2026-12-05"
+  },
+  {
+    "word": "美味しい思いをする",
+    "reading": "おいしいおもいをする",
+    "meaning": "占到便宜、获得甜头/优待",
+    "category": "SNS高频词",
+    "added_at": "2026-12-05"
+  },
+  {
+    "word": "折り返す",
+    "reading": "おりかえす",
+    "meaning": "（见面会/握手会）排完一轮后重新折返排队",
+    "category": "饭圈黑话",
+    "added_at": "2026-12-05"
+  },
+  {
+    "word": "心当たり",
+    "reading": "こころあたり",
+    "meaning": "心里有数、有头绪、有印象",
+    "category": "SNS高频词",
+    "added_at": "2026-12-05"
+  },
+  {
+    "word": "地下落ち",
+    "reading": "ちかおち",
+    "meaning": "从主流偶像圈退坑转向地下偶像圈",
+    "category": "饭圈黑话",
+    "added_at": "2026-12-05"
+  },
+  {
+    "word": "転々とする",
+    "reading": "てんてんとする",
+    "meaning": "辗转于各处、频繁更换（组合/场所）",
+    "category": "SNS高频词",
+    "added_at": "2026-12-05"
+  },
+  {
+    "word": "振り替え",
+    "reading": "ふりかえ",
+    "meaning": "（因延期或调整）将见面会券改期/转移到其他场次",
+    "category": "饭圈黑话",
+    "added_at": "2026-12-05"
+  },
+  {
+    "word": "捌ける",
+    "reading": "さばける",
+    "meaning": "（票券或排队人数）消化掉、处理完",
+    "category": "饭圈黑话",
+    "added_at": "2026-12-05"
+  },
+  {
+    "word": "デレデレ",
+    "reading": "でれでれ",
+    "meaning": "（见到喜欢的人或可爱女生时）眉开眼笑、宠溺犯花痴的样子",
+    "category": "SNS高频词",
+    "added_at": "2026-12-05"
+  },
+  {
+    "word": "あっさり",
+    "reading": "あっさり",
+    "meaning": "简短干脆、清淡不粘腻",
+    "category": "SNS高频词",
+    "added_at": "2026-12-05"
+  },
+  {
+    "word": "滲み出る",
+    "reading": "にじみでる",
+    "meaning": "（感情、温柔等）自然流露出来、渗透出来",
+    "category": "SNS高频词",
+    "added_at": "2026-12-05"
+  },
+  {
+    "word": "マウント",
+    "reading": "まうんと",
+    "meaning": "暗暗炫耀、秀优越感、压人一头",
+    "category": "SNS高频词",
+    "added_at": "2026-12-05"
+  },
+  {
+    "word": "モゾモゾ",
+    "reading": "もぞもぞ",
+    "meaning": "（小动作）扭动、蹭来蹭去调整姿势",
+    "category": "SNS高频词",
+    "added_at": "2026-12-05"
+  },
+  {
+    "word": "解像度低い",
+    "reading": "かいぞうどひくい",
+    "meaning": "理解肤浅、看问题停留在表面（字面意：分辨率低）",
+    "category": "SNS高频词",
+    "added_at": "2026-12-05"
+  }
 ]
