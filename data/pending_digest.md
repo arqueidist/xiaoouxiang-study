@@ -4,7 +4,27 @@
 
 请按固定四步顺序分析（先讲瓜 → 再拆词 → 更新成员档案 → 最后给标准格式 patch.json，包含 vocab、profiles 和 notes，按原帖 URL 索引）。
 
-## 1. Mond · tomoko_equall · 2026-12-07 12:32（北京时间）
+## 1. Mond · tomoko_equall · 2026-12-07 13:39（北京时间）
+
+原帖 URL：https://mond.how/topics/qg516kg1f5lrmxq/212czyhhabu07yd
+
+いまだにオーディションが...って言ってる人って結構自己中心的じゃないですか?
+
+自分はノイミーメンバーがオーディションの話を聞かされて悔しい思いをし、どれだけの覚悟を持って今の判断になった分からないんですかね。
+
+ライブパフォーマンスや番組での発言などを聞いてると応援したい気持ちがより高まった派のファンなのでいつまでも否定し続けなくてもいいんじゃないかと思います。
+
+自己中っていうかアイドルもグループも見えてないんだろうね。愛がないね。鍵パカでまだ文句言ってるオタク100％認知ないかもう嫌われてる無敵の人だと思う。
+
+## 2. Mond · tomoko_equall · 2026-12-07 13:36（北京时间）
+
+原帖 URL：https://mond.how/topics/ta4xvsbrbbe3e9o/4424wgt4gg5ckuy
+
+ど新規なのでわからないので聞きたいんですけど、新規向けじゃないイベントってなんなのでしょうか？揚げ足取るようで不快に感じたらごめんなさい
+
+ツーショ会は作業、手元に残る(一方的な)思い出を作りに行く場所で自分を知って貰うような場所じゃあまりないよーってこと。だからそこで認知貰おうとか意気込んで行くには不向き。
+
+## 3. Mond · tomoko_equall · 2026-12-07 12:32（北京时间）
 
 原帖 URL：https://mond.how/topics/rl3e6u0ikv75lr3/ey3la4y47s9843e
 
@@ -20,7 +40,7 @@
 
 冷たいこと言うつもりは無いけど自分のしたいようにするといいよwwwwオタクする中で気の合う人だけでいいやとか推しに見られるだけでいいやとかなる訳で誰かに言われて絞るものでもない！w
 
-## 2. Mond · tomoko_equall · 2026-12-07 12:27（北京时间）
+## 4. Mond · tomoko_equall · 2026-12-07 12:27（北京时间）
 
 原帖 URL：https://mond.how/topics/4igl28d2r8lhc6y/4joax4jd50y6oad
 
@@ -33,7 +53,7 @@ https://x.com/frynq8/status/2129758745538498652?a=QcRGZYIm6HRI2IfnqFw&s=46
 
 現場に通ってない金も落としてないファンですらない奴がする""応援""って何？笑笑笑 いったいお前らが何を受け入れるつもりなのか聞いてみたい笑笑笑
 
-## 3. Mond · tomoko_equall · 2026-12-07 11:59（北京时间）
+## 5. Mond · tomoko_equall · 2026-12-07 11:59（北京时间）
 
 原帖 URL：https://mond.how/topics/r70qr8furlvfzid/zcygnoxqkyiva2f
 
@@ -41,7 +61,7 @@ https://x.com/frynq8/status/2129758745538498652?a=QcRGZYIm6HRI2IfnqFw&s=46
 
 そんな価値観、推し方もあるんだねぇ。
 
-## 4. Mond · tomoko_equall · 2026-12-07 11:58（北京时间）
+## 6. Mond · tomoko_equall · 2026-12-07 11:58（北京时间）
 
 原帖 URL：https://mond.how/topics/q6fhmoywk5q4sf5/sonz7tv47y3jkih
 
@@ -53,7 +73,7 @@ knswがあんなに言ってもやめなかったのに
 
 しゃぼんってほんとの統合失調(漆黒とかと同じ)っぽいからどこまでいじっていいか分からないw
 
-## 5. Mond · tomoko_equall · 2026-12-07 11:02（北京时间）
+## 7. Mond · tomoko_equall · 2026-12-07 11:02（北京时间）
 
 原帖 URL：https://mond.how/topics/68xvqyc1540rlc2/0e9hu8fbcnot0au
 
@@ -61,7 +81,7 @@ knswがあんなに言ってもやめなかったのに
 
 同担から注目浴びたくないめっちゃわかる 同担と絡むメリットないしフォローされたらブロ解してる
 
-## 6. Mond · tomoko_equall · 2026-12-07 11:00（北京时间）
+## 8. Mond · tomoko_equall · 2026-12-07 11:00（北京时间）
 
 原帖 URL：https://mond.how/topics/jyygyslogkr53ii/14o705rcspxgj9v
 
@@ -69,7 +89,7 @@ knswがあんなに言ってもやめなかったのに
 
 それって強いのか、、、？笑
 
-## 7. Mond · tomoko_equall · 2026-12-07 10:56（北京时间）
+## 9. Mond · tomoko_equall · 2026-12-07 10:56（北京时间）
 
 原帖 URL：https://mond.how/topics/vrs2f9uzv3pb7xe/4cz5j69swrb4u2c
 
@@ -79,7 +99,7 @@ knswがあんなに言ってもやめなかったのに
 
 本当に効いてたらこんなコメント投げる余裕ないから大丈夫だよ(^ ^)wwwwキモいのなんていくらでもいるじゃんwwwww
 
-## 8. Mond · tomoko_equall · 2026-12-07 10:54（北京时间）
+## 10. Mond · tomoko_equall · 2026-12-07 10:54（北京时间）
 
 原帖 URL：https://mond.how/topics/k36rri1eynn88op/mnc3yzx1gicdzyl
 
@@ -87,7 +107,7 @@ knswがあんなに言ってもやめなかったのに
 
 はい。現実社会はそうなのになぜオタクはアイドルは違う、全員平等だと思うのか不思議でたまりません。見た目で優劣は付けられるしオタクに強い弱いはあります。
 
-## 9. Mond · tomoko_equall · 2026-12-07 10:51（北京时间）
+## 11. Mond · tomoko_equall · 2026-12-07 10:51（北京时间）
 
 原帖 URL：https://mond.how/topics/l5jqurjwss3wfff/lxa76hm2epmn5s0
 
@@ -99,7 +119,7 @@ knswがあんなに言ってもやめなかったのに
 
 認知されたくない派の考え全く分からないんだよねーw全部できないしない奴の言い訳にしか聞こえないし、コミュ障だったり人として向き合うのが怖い苦手ならここのオタク向いてないと思うよ！
 
-## 10. Mond · tomoko_equall · 2026-12-07 10:47（北京时间）
+## 12. Mond · tomoko_equall · 2026-12-07 10:47（北京时间）
 
 原帖 URL：https://mond.how/topics/xyg7ydejqhnfh4a/ax3qd16kaphd6kb
 
@@ -111,7 +131,7 @@ knswがあんなに言ってもやめなかったのに
 
 自分が気合いそうと思う人だけフォローすればいいんじゃね。絡む価値すらない奴沢山いるしね。オタ垢のメリットは情報が集まりやすいのとアイドル側から貴方が目に付きやすいことくらいかなー。
 
-## 11. Mond · tomoko_equall · 2026-12-07 10:42（北京时间）
+## 13. Mond · tomoko_equall · 2026-12-07 10:42（北京时间）
 
 原帖 URL：https://mond.how/topics/hnmtd0q8uouax9l/ts35siv398mmero
 
@@ -119,7 +139,7 @@ knswがあんなに言ってもやめなかったのに
 
 どの子も共通だけどそもそもツーショ会もサイン会もそういう性質のイベントじゃないから変に期待しすぎてもメンバーも可哀想だわw(オタク側だけの)思い出作りに行く新規向けイベントだよ
 
-## 12. Mond · tomoko_equall · 2026-12-07 10:39（北京时间）
+## 14. Mond · tomoko_equall · 2026-12-07 10:39（北京时间）
 
 原帖 URL：https://mond.how/topics/uctzrcu5k81ea69/mfft3oqlludc52k
 
@@ -127,7 +147,7 @@ knswがあんなに言ってもやめなかったのに
 
 有名オタク(笑)って言葉嫌いなんだよね有名オタクってなんだよwでも似たようなのはあるかも。この人と仲良いって推しに思われたくない奴。そこ繋がってるんだって思われると話も筒抜けになると思われそうで嫌だ。
 
-## 13. Mond · tomoko_equall · 2026-12-07 10:35（北京时间）
+## 15. Mond · tomoko_equall · 2026-12-07 10:35（北京时间）
 
 原帖 URL：https://mond.how/topics/vygmna6hcj2dzq2/gyv20xpn6san8y8
 
@@ -135,7 +155,7 @@ knswがあんなに言ってもやめなかったのに
 
 大信田
 
-## 14. Mond · tomoko_equall · 2026-12-07 10:33（北京时间）
+## 16. Mond · tomoko_equall · 2026-12-07 10:33（北京时间）
 
 原帖 URL：https://mond.how/topics/vqixmdt5ip0ah4j/3vk47uqworsegem
 
@@ -143,7 +163,7 @@ knswがあんなに言ってもやめなかったのに
 
 なんともwイノジ界隈(アイドル)知らないんだろうなとしかw演者全然SNS見てるし口軽くて何でも載せるオタクは演者側の言葉にブレーキかかるよ(信用されない)。本当に特別扱いされてる子(書けないようなことまで何でも話して貰える子)みんな小規模の鍵かレポ載せない子だし、信じたくない奴ってそういう世界があるのを知らないだけだと思うw
 
-## 15. Mond · tomoko_equall · 2026-12-07 03:39（北京时间）
+## 17. Mond · tomoko_equall · 2026-12-07 03:39（北京时间）
 
 原帖 URL：https://mond.how/topics/dee0cgja67xhsbr/z05c3r2spsopgl3
 
@@ -151,7 +171,7 @@ knswがあんなに言ってもやめなかったのに
 
 認知諦めるとか全然そんなことないよ。印象に残るかだから回数も期間も必要だけど1シングル通えば十分貰えるよ。ただ高1(本当か知らないけど)なんてお金も時間も限られてるし認知にこだわらない方が楽しいよ
 
-## 16. Mond · tomoko_equall · 2026-12-07 01:37（北京时间）
+## 18. Mond · tomoko_equall · 2026-12-07 01:37（北京时间）
 
 原帖 URL：https://mond.how/topics/wfsw40n67rmpvl6/ymlq85vx9agjmgg
 
@@ -161,7 +181,7 @@ knswがあんなに言ってもやめなかったのに
 
 ライブの見方なんて周りに迷惑かけなければ自由だし振りコピできてるできてない古参だ新規だそんな程度の低い言い争い興味ないんだよね コールもアンコール論争もそんなくだらないことどうだっていい
 
-## 17. Mond · tomoko_equall · 2026-12-07 01:05（北京时间）
+## 19. Mond · tomoko_equall · 2026-12-07 01:05（北京时间）
 
 原帖 URL：https://mond.how/topics/lucta1hs5ef1lvj/tdh8xtuyce0sbuh
 
@@ -173,7 +193,7 @@ knswがあんなに言ってもやめなかったのに
 
 mondで顔も知らない奴の回答参考にするくらいならちゃんと現場に通ってるのが分かる熱量のあるオタクの意見の方が参考になるよ
 
-## 18. Mond · tomoko_equall · 2026-12-07 00:39（北京时间）
+## 20. Mond · tomoko_equall · 2026-12-07 00:39（北京时间）
 
 原帖 URL：https://mond.how/topics/pvytirp4pw17yll/sr5ej0x6mzq95hl
 
@@ -181,7 +201,7 @@ mondで顔も知らない奴の回答参考にするくらいならちゃんと�
 
 なんでー？自分だけが推しの良さ分かっていれば良くない？大好きな推し一人占めできていいじゃん。
 
-## 19. Mond · tomoko_equall · 2026-12-07 00:38（北京时间）
+## 21. Mond · tomoko_equall · 2026-12-07 00:38（北京时间）
 
 原帖 URL：https://mond.how/topics/tq0vay8icxo4gt2/yvnu4wylq43v7un
 
@@ -189,7 +209,7 @@ mondで顔も知らない奴の回答参考にするくらいならちゃんと�
 
 私は本心グループが大きくなって欲しいともこれ以上推しが人気になって欲しいとも一瞬も思ったことないよ(^ ^)
 
-## 20. Mond · tomoko_equall · 2026-12-07 00:36（北京时间）
+## 22. Mond · tomoko_equall · 2026-12-07 00:36（北京时间）
 
 原帖 URL：https://mond.how/topics/bli49g6i4upm4so/zj4jk0y6hopql2e
 
@@ -197,7 +217,7 @@ mondで顔も知らない奴の回答参考にするくらいならちゃんと�
 
 鈴木の方がより幅広いファン層に好かれてるってことじゃないの？どっちが上とか下とかじゃなくてね
 
-## 21. Mond · tomoko_equall · 2026-12-07 00:28（北京时间）
+## 23. Mond · tomoko_equall · 2026-12-07 00:28（北京时间）
 
 原帖 URL：https://mond.how/topics/z93fz8zel75089e/ri6jr83quu1y21k
 
@@ -217,7 +237,7 @@ mondで顔も知らない奴の回答参考にするくらいならちゃんと�
 
 自分はもう必要ないなーいなくなってもなんとも無いんだろうなーって思い悩む気持ち分からなくもないけどオタクって推しのためにするわけじゃなくて自分のためにするものだよ好きだからするし楽しいからする
 
-## 22. Mond · tomoko_equall · 2026-12-07 00:25（北京时间）
+## 24. Mond · tomoko_equall · 2026-12-07 00:25（北京时间）
 
 原帖 URL：https://mond.how/topics/cp6ezl4tbd02vl9/cu9sowwhi51fj1p
 
@@ -225,7 +245,7 @@ mondで顔も知らない奴の回答参考にするくらいならちゃんと�
 
 これよくここで言われてるけどそうなんだ。良い表情してるオタク覗きたいから名前教えてください(^ ^)
 
-## 23. Mond · tomoko_equall · 2026-12-07 00:23（北京时间）
+## 25. Mond · tomoko_equall · 2026-12-07 00:23（北京时间）
 
 原帖 URL：https://mond.how/topics/hsoeub2y38b4ho6/rda4bkaobt703n7
 
@@ -236,19 +256,3 @@ mondで顔も知らない奴の回答参考にするくらいならちゃんと�
 私が嫌いなのはケイトって人です。
 
 これ書かれた側気持ち良いだろうな 嫉妬されてるってことじゃん。
-
-## 24. Mond · tomoko_equall · 2026-12-07 00:22（北京时间）
-
-原帖 URL：https://mond.how/topics/c4d6z9nspna0xe0/8h78d4o6dwujkvh
-
-ノイミーまでに他のアイドル推してた時期ありますか？
-
-イコもジョイも見てるくらいだけど推してるとは言えないから何も言う権利ない(^ ^)でもキモいオタクはいつまで経ってもキモいなーと思う
-
-## 25. Mond · tomoko_equall · 2026-12-07 00:18（北京时间）
-
-原帖 URL：https://mond.how/topics/umgfcyr1r33a07o/t3c8ujc00mukqk2
-
-鈴木ビジュアルはほんとに好きなのに、喋る時の声がわざとらしくて無理です。
-
-外向けだよねー。無理とまではいかないけど、使ってるなーって思うよね。
