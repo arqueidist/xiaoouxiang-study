@@ -1,4 +1,5 @@
 {
+  "enable_non_mond_feeds": false,
   "mond": [
     {"username": "tomoko_equall", "name": "tomoko_equall", "group": "指原系"}
   ],

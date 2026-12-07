@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f5ef" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#171e1b" media="(prefers-color-scheme: dark)">
-  <meta name="description" content="五大阵营最新话题、Mond 日文问答和跨团饭圈词汇。">
+  <meta name="description" content="Mond 日文问答精读、成员档案与饭圈词汇学习手帖。">
   <title>推し手帖 · 吃瓜与日语学习</title>
   <style><!-- SITE_STYLES --></style>
   <link rel="manifest" href="./manifest.json">
@@ -49,7 +49,7 @@
         <div id="study-sources" class="choices" role="group" aria-label="学习内容">
           <button type="button" id="study-all" data-choice="all" aria-pressed="true">全部学习内容</button>
           <button type="button" id="study-mond" data-choice="mond" aria-pressed="false">Mond 问答</button>
-          <button type="button" id="study-auto" data-choice="auto" aria-pressed="false">指原系吃瓜(自动)</button>
+          <button type="button" id="study-auto" data-choice="auto" aria-pressed="false">精选学习(自动)</button>
           <button type="button" id="study-saved" data-choice="saved" aria-pressed="false">我收藏的帖子</button>
         </div>
         <form class="reader-filters card" aria-label="原帖筛选">
@@ -134,9 +134,22 @@
       <div><dt>Mond 问答</dt><dd id="sync-mond-count"></dd></div>
     </dl>
     <dl id="sync-feed-counts" class="sync-counts" aria-label="各阵营吃瓜条数"></dl>
-    <button type="button" id="copy-pending" class="secondary">📋 复制近期指原系新帖（发给 AI 精读）</button>
-    <p id="copy-status" class="sync-note" role="status" aria-live="polite"></p>
-    <textarea id="copy-fallback" rows="5" aria-label="待精读新帖原文" readonly hidden></textarea>
+    <details id="export-panel" class="export-panel">
+      <summary id="export-summary">📋 选帖导出（发给 AI 精读）</summary>
+      <div id="export-controls" class="export-controls">
+        <div class="export-toolbar" role="group" aria-label="快捷勾选">
+          <button type="button" id="export-select-all" class="secondary export-chip">全选</button>
+          <button type="button" id="export-select-members" class="secondary export-chip">仅含成员</button>
+          <button type="button" id="export-select-recent" class="secondary export-chip">近 7 天</button>
+          <button type="button" id="export-clear" class="secondary export-chip">清空</button>
+          <span id="export-selected-count" class="export-count" aria-live="polite"></span>
+        </div>
+        <div id="export-list" class="export-list" role="group" aria-label="待精读新帖列表"></div>
+      </div>
+      <button type="button" id="copy-pending" class="primary">📋 复制已选帖子</button>
+      <p id="copy-status" class="sync-note" role="status" aria-live="polite"></p>
+      <textarea id="copy-fallback" rows="5" aria-label="已选待精读新帖原文" readonly hidden></textarea>
+    </details>
     <button type="button" id="dispatch-sync" class="primary">立即触发云端抓取</button>
     <p id="sync-status" class="sync-note" role="status" aria-live="polite"></p>
     <a id="manual-sync" href="https://github.com/arqueidist/xiaoouxiang-study/actions/workflows/daily_update.yml" target="_blank" rel="noopener noreferrer" hidden>前往 GitHub Actions 手动点运行 ↗</a>

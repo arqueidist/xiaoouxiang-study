@@ -2,7 +2,7 @@
 
 25 条 · 近 7 天
 
-请按原帖 URL 整理精修补丁。返回 JSON 对象，包含 vocab、profiles 和 notes。
+请按固定四步顺序分析（先讲瓜 → 再拆词 → 更新成员档案 → 最后给标准格式 patch.json，包含 vocab、profiles 和 notes，按原帖 URL 索引）。
 
 ## 1. Mond · tomoko_equall · 2026-12-07 03:39（北京时间）
 
@@ -156,23 +156,7 @@ mondで顔も知らない奴の回答参考にするくらいならちゃんと�
 
 周りからの印象とかどうでもいいよー。自分宛って分かりやすいしいいんじゃない？私は自分から言うのダサいからお願いしたことないけど周りにはいるよ。今からだとメンバーから負荷に思われないか心配だけどね
 
-## 17. ガルちゃん · ノイミー · 2026-12-06 22:34（北京时间）
-
-原帖 URL：https://girlschannel.net/topics/6356338/
-
-【JO1 INI DXTEEN KO1KEYZ】LAPONEグループを語ろう Part13【ME:I IS:SUE】
-
-JO1、INI、DXTEEN、KO1KEYZ、ME:I、IS:SUE LAPONEのオタクしてる人話しましょう！ ！誹謗中傷禁止！ ・アンチはスルー&通報 ・グループの比較❌ ・ファントピが立たないグループのファントピとして使ってください
-
-## 18. イコラブ＠プレス · 2026-12-06 14:52（北京时间）
-
-原帖 URL：https://equallove-2017.blog.jp/archives/40975286.html
-
-[ニアジョイ] 『IKONOIJOY Puzzle No.1決定戦』 開催決定！ アンバサダー、市原愛弓・小澤愛実・髙橋舞の3名の就任
-
-続きを読む
-
-## 19. Mond · tomoko_equall · 2026-12-06 14:44（北京时间）
+## 17. Mond · tomoko_equall · 2026-12-06 14:44（北京时间）
 
 原帖 URL：https://mond.how/topics/g0tsksogm0vn42p/v0icttkrg3erdxv
 
@@ -180,7 +164,7 @@ JO1、INI、DXTEEN、KO1KEYZ、ME:I、IS:SUE LAPONEのオタクしてる人話�
 
 私も運だと思うwだからレスがあるないで病まないかな
 
-## 20. Mond · tomoko_equall · 2026-12-06 14:41（北京时间）
+## 18. Mond · tomoko_equall · 2026-12-06 14:41（北京时间）
 
 原帖 URL：https://mond.how/topics/471jqrp1hjd465h/omi3wvigngnieyf
 
@@ -188,7 +172,7 @@ JO1、INI、DXTEEN、KO1KEYZ、ME:I、IS:SUE LAPONEのオタクしてる人話�
 
 オタクが原因で降りる奴はその程度の元から必要のない自称ファンです(^ ^)こういう奴ら大体自分は必要と勘違いしてるんだけど代わりはいくらでもいるし他人のせいにしてどの現場行っても同じ目に遭って下さい♫
 
-## 21. Mond · tomoko_equall · 2026-12-06 14:36（北京时间）
+## 19. Mond · tomoko_equall · 2026-12-06 14:36（北京时间）
 
 原帖 URL：https://mond.how/topics/63m6y4ivl9vbggg/xgerfqodv2hgd9c
 
@@ -196,7 +180,7 @@ JO1、INI、DXTEEN、KO1KEYZ、ME:I、IS:SUE LAPONEのオタクしてる人話�
 
 「ツイートしてる層は余裕のない視野の狭い方たち」←これは言い過ぎだけど私も鍵だけど言いたくなる派なんだよね だからこそ表に出さず自分の心の中だけで完結できる人たち尊敬するwww
 
-## 22. Mond · tomoko_equall · 2026-12-06 14:32（北京时间）
+## 20. Mond · tomoko_equall · 2026-12-06 14:32（北京时间）
 
 原帖 URL：https://mond.how/topics/ox1jy4bgkg5oh70/b386zqbhl2z8l7t
 
@@ -204,26 +188,42 @@ JO1、INI、DXTEEN、KO1KEYZ、ME:I、IS:SUE LAPONEのオタクしてる人話�
 
 他のメンバーもこういうのあったら知りたい(^ ^)
 
-## 23. イコラブ＠プレス · 2026-12-06 14:25（北京时间）
+## 21. Mond · tomoko_equall · 2026-12-06 00:42（北京时间）
 
-原帖 URL：https://equallove-2017.blog.jp/archives/40975230.html
+原帖 URL：https://mond.how/topics/nhatibvj215v10y/bmhz7i4d7bxvwqn
 
-[イコラブ] 本日(12月6日) FM NACK5『＝LOVE 大場花菜の「はなまる！」』放送
+なかじ垢消し逃亡しててワロタ。垢消し逃亡するくらいなら推しをアイコンにして過激な発言すんなよな笑笑笑
 
-続きを読む
+ほんとだwwwwwwwwwwww
 
-## 24. イコラブ＠プレス · 2026-12-06 14:05（北京时间）
+## 22. Mond · tomoko_equall · 2026-12-06 00:02（北京时间）
 
-原帖 URL：https://equallove-2017.blog.jp/archives/40975229.html
+原帖 URL：https://mond.how/topics/fjmw6n1s3ye5xlf/whn93vn2qwc23jx
 
-[ニアジョイ] 本日(12月6日) MBSラジオ「アッパレやってまーす！～日曜日です～」江角怜音が出演！！
+オキニかわかんないけど専用レスみたいのあるよ。どこにいてもそれ返してくれたら顔が見えなくてもいるのは伝わったなって思う。
 
-続きを読む
+わかるwww同担なら尚更わかるよね。今あの人に向けてレスしたんだろうなみたいな。
 
-## 25. イコラブ＠プレス · 2026-12-06 13:45（北京时间）
+## 23. Mond · tomoko_equall · 2026-12-05 23:59（北京时间）
 
-原帖 URL：https://equallove-2017.blog.jp/archives/40975226.html
+原帖 URL：https://mond.how/topics/3malk2rysmyjgl4/ataojs7fcwccswl
 
-[ノイミー] 本日(12月6日) MBSラジオ「イマドキッキャンパスナイト」谷崎早耶 出演
+冨田蟹沢はSNSいい方で目立つオタクいなくないですか？ツーショもあまり伸びてるイメージがないです。
 
-続きを読む
+SNSバズるとかは知らないけど個撮写真とかこの子との楽しそうだなとか冨田も蟹沢も全然あるけどね、どっちも女の子だけど。
+
+## 24. Mond · tomoko_equall · 2026-12-05 23:22（北京时间）
+
+原帖 URL：https://mond.how/topics/5j51dxeps0zetsu/rlyrrzq5mym1tsc
+
+聞いたことないくらいの神対応気になりすぎるwwww神エピmond見たいす
+
+大体書くと特定されるからこんなところに書かないよ
+
+## 25. Mond · tomoko_equall · 2026-12-05 23:19（北京时间）
+
+原帖 URL：https://mond.how/topics/279o3vzh7tu7vx6/yfovijs3deqvbe4
+
+どうしても好きになれないメンバーがいるんですけどどうすればいいんですかね😭推しのことが大好きでグループ全体好きでいたいんですけどどうしても、、、
+
+無理に好きになる必要ないんじゃない？グループ全員を好きでいたいって気持ちは良いことじゃん。それで好きになれないメンバーネガキャンし始めたらキモいけど。

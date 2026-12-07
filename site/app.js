@@ -6,6 +6,10 @@ const { posts, groups, vocab, update } = payload;
 const isFeedPost = post => post && typeof post.id === "string" && typeof post.title === "string" && typeof post.url === "string";
 const feed = Array.isArray(payload.feed) ? payload.feed.filter(isFeedPost) : [];
 const feedGroups = Array.isArray(payload.feed_groups) ? payload.feed_groups : [];
+const nonMondEnabled = Boolean(payload.enable_non_mond_feeds);
+const availableFeedGroups = [...new Set(feed.map(post => post.group).filter(Boolean))];
+const availableFeedSources = [...new Set(feed.map(post => post.source_type).filter(Boolean))];
+const defaultFeedSource = availableFeedSources.includes("Mond") ? "Mond" : "全部";
 const feedById = new Map(feed.map(post => [post.id, post]));
 const vocabByWord = new Map(vocab.map(term => [term.word, term]));
 const PAGE_SIZE = 16;
@@ -31,7 +35,7 @@ let vocabGroup = "全部";
 let deck = [];
 let flipped = false;
 let feedGroup = "全部";
-let feedSource = "全部";
+let feedSource = defaultFeedSource;
 let shownFeed = PAGE_SIZE;
 let studySource = byId("study-all") ? "all" : "mond";
 let studyDirty = false;
@@ -230,7 +234,7 @@ function renderGossip(append = false) {
   if (append) list.append(...matches.slice(shownFeed - PAGE_SIZE, shownFeed).map(gossipCard));
   else list.replaceChildren(...matches.slice(0, shownFeed).map(gossipCard));
   const message = feed.length ? "当前阵营和来源组合没有话题。" : "吃瓜流暂时没有可用话题，请稍后刷新。";
-  const allSources = feedGroup === "全部" && feedSource === "全部";
+  const allSources = feedGroup === "全部" && feedSource === defaultFeedSource;
   if (byId("feed-empty")) {
     byId("feed-empty").hidden = Boolean(matches.length);
     byId("feed-empty-message").textContent = message;
@@ -241,11 +245,17 @@ function renderGossip(append = false) {
     if (!allSources) empty.append(button("重置筛选", resetFeed, "secondary"));
     list.append(empty);
   }
-  byId("feed-status").textContent = `${matches.length} 条话题 · 按发布时间排序`;
+  const unitLabel = !nonMondEnabled && defaultFeedSource === "Mond" ? "条 Mond 问答" : "条话题";
+  byId("feed-status").textContent = `${matches.length} ${unitLabel} · 按发布时间排序`;
   byId("more-gossip").hidden = matches.length <= shownFeed;
   setChoices(byId("feed-groups"), feedGroup);
   setChoices(byId("feed-sources"), feedSource);
 }
+
+const showGroupStrip = nonMondEnabled || availableFeedGroups.length > 1;
+const showSourceStrip = nonMondEnabled || availableFeedSources.length > 1;
+byId("feed-groups").hidden = !showGroupStrip;
+byId("feed-sources").hidden = !showSourceStrip;
 
 for (const [id, options] of [["feed-groups", ["全部", ...feedGroups]], ["feed-sources", ["全部", "まとめ", "ガルちゃん", "Mond"]]]) {
   for (const choice of options) {
@@ -266,10 +276,12 @@ byId("more-gossip").addEventListener("click", () => {
 });
 function resetFeed() {
   feedGroup = "全部";
-  feedSource = "全部";
+  feedSource = defaultFeedSource;
   shownFeed = PAGE_SIZE;
   renderGossip();
-  byId("feed-groups").firstElementChild.focus();
+  if (!byId("feed-groups").hidden && byId("feed-groups").firstElementChild) {
+    byId("feed-groups").firstElementChild.focus();
+  }
 }
 const resetFeedButton = byId("reset-feed");
 if (resetFeedButton) resetFeedButton.addEventListener("click", resetFeed);

@@ -277,16 +277,21 @@ def collect(config, previous, fetcher):
         latest = max(post["published_at"] for post in posts)
         LOG.info("%s · %s：%s 条，最新 %s", group, name, len(posts), latest)
 
-    for group, feeds in config["rss"].items():
-        for source in feeds:
-            attempt(group, "まとめ", source["name"],
-                    lambda: rss_source(group, source, fetcher))
-    for source in config["girls_channel"]:
-        keyword = source["keyword"]
-        attempt(source["group"], "ガルちゃん", f"ガルちゃん · {keyword}",
-                lambda: girls_source(source, fetcher))
-    for account in config["mond"]:
-        attempt(account["group"], "Mond", account.get("name", account["username"]), lambda: mond_posts(account))
+    enable_non_mond = bool(config.get("enable_non_mond_feeds", False))
+    if enable_non_mond:
+        for group, feeds in config.get("rss", {}).items():
+            for source in feeds:
+                attempt(group, "まとめ", source["name"],
+                        lambda group=group, source=source: rss_source(group, source, fetcher))
+        for source in config.get("girls_channel", []):
+            keyword = source["keyword"]
+            attempt(source["group"], "ガルちゃん", f"ガルちゃん · {keyword}",
+                    lambda source=source: girls_source(source, fetcher))
+    else:
+        LOG.info("已关闭非 Mond 源（enable_non_mond_feeds=false），仅合并 Mond 存档。")
+    for account in config.get("mond", []):
+        attempt(account["group"], "Mond", account.get("name", account["username"]),
+                lambda account=account: mond_posts(account))
 
     if previous and not fresh:
         LOG.warning("本轮没有来源返回帖子，保留整个上次快照（%s 条）", len(previous))
@@ -306,7 +311,8 @@ def collect(config, previous, fetcher):
             output.append(post)
             counts[group] += 1
     output.sort(key=order, reverse=True)
-    enrich_girls((post for post in output if post["url"] not in protected), previous, fetcher)
+    if enable_non_mond:
+        enrich_girls((post for post in output if post["url"] not in protected), previous, fetcher)
     return output
 
 

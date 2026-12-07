@@ -169,28 +169,50 @@ def prepare_feed(feed):
     feed.sort(key=lambda post: post["published_at"] if post["published_label"] else "", reverse=True)
 
 
-def pending_digest(mond, feed, notes, built):
+def pending_digest(mond, feed, notes, built, tag_names_by_url=None, limit=30):
     pending = [post for post in sashihara_posts(mond, feed)
                if notes.get(post_url(post["url"]), {}).get("source") != "curated"]
     recent = [post for post in pending if built - timedelta(days=7) <= post["date"] <= built]
     selected = (recent or pending)[:25]
+    items = []
+    for post in pending[:limit]:
+        key = post_url(post["url"])
+        is_recent = built - timedelta(days=7) <= post["date"] <= built
+        date_short = post["date"].astimezone(CHINA).strftime("%Y-%m-%d %H:%M") if post["date"] != UNKNOWN_DATE else "日期不详"
+        date_full = f"{date_short}（北京时间）" if post["date"] != UNKNOWN_DATE else "日期不详"
+        note = notes.get(key)
+        items.append({
+            "url": post["url"],
+            "source": post["source"],
+            "date_label": date_short,
+            "date_full": date_full,
+            "is_recent": is_recent,
+            "has_api_note": bool(note and note.get("source") == "api"),
+            "tags": (tag_names_by_url or {}).get(key, []),
+            "title": post["title"],
+            "text": post["text"],
+        })
     lines = ["# 近期指原系新帖 · 待精读", ""]
     if not selected:
         lines.append("暂无待精读新帖。")
     else:
         window = "近 7 天" if recent else "近 7 天无待精读帖，以下为较早的最新帖子"
         lines.extend([f"{len(selected)} 条 · {window}", "",
-                      "请按原帖 URL 整理精修补丁。返回 JSON 对象，包含 vocab、profiles 和 notes。", ""])
+                      "请按固定四步顺序分析（先讲瓜 → 再拆词 → 更新成员档案 → 最后给标准格式 patch.json，包含 vocab、profiles 和 notes，按原帖 URL 索引）。", ""])
         for number, post in enumerate(selected, 1):
             stamp = post["date"].astimezone(CHINA).strftime("%Y-%m-%d %H:%M（北京时间）") if post["date"] != UNKNOWN_DATE else "日期不详"
             lines.extend([f"## {number}. {post['source']} · {stamp}", "", f"原帖 URL：{post['url']}", "",
                           post["title"], "", post["text"], ""])
-    return "\n".join(lines).rstrip() + "\n", len(selected)
+    return "\n".join(lines).rstrip() + "\n", len(selected), items
 
 
 def build():
-    posts, update = load_mond(read_json(SOURCES, {})["mond"])
+    sources = read_json(SOURCES, {})
+    enable_non_mond = bool(sources.get("enable_non_mond_feeds", False))
+    posts, update = load_mond(sources.get("mond", []))
     feed = read_json(FEED, [])
+    if not enable_non_mond:
+        feed = [post for post in feed if post.get("source_type") == "Mond"]
     groups = read_json(DATA / "profiles.json", None)
     vocab = read_json(DATA / "vocab.json", None)
     if groups is None or vocab is None:
@@ -202,19 +224,31 @@ def build():
     built = datetime.now(timezone.utc).replace(microsecond=0)
     notes = read_json(NOTES, {})
     indexed_notes = notes_by_url(notes)
+    member_names = {member["id"]: member["name"] for group in groups for member in group["members"]}
+    tag_names_by_url = {}
+    for row in (*feed, *posts):
+        if row.get("url"):
+            tag_names_by_url[post_url(row["url"])] = [member_names[tag] for tag in row.get("tags", []) if tag in member_names]
     for post in feed:
         note = indexed_notes.get(post_url(post["url"])) if post["url"] else None
-        post["auto_study"] = post["group"] == SASHIHARA_GROUP and (
-            bool(post["highlights"]) or (note is not None and note["study_worthy"] is True)
-        )
-    digest, digest_count = pending_digest(read_json(account_paths("tomoko_equall").archive, []), feed, indexed_notes, built)
+        if note is not None and note.get("source") == "curated":
+            post["auto_study"] = post["group"] == SASHIHARA_GROUP and (note["study_worthy"] is True)
+        else:
+            post["auto_study"] = post["group"] == SASHIHARA_GROUP and (
+                bool(post["highlights"]) or (note is not None and note["study_worthy"] is True)
+            )
+    digest, digest_count, pending_items = pending_digest(
+        posts, feed if enable_non_mond else [], indexed_notes, built, tag_names_by_url
+    )
     digest_path = DATA / "pending_digest.md"
     if not digest_path.exists() or digest_path.read_text(encoding="utf-8") != digest:
         atomic_write(digest_path, digest)
     build_time = {"iso": built.isoformat(), "label": built.astimezone(CHINA).strftime("%Y-%m-%d %H:%M:%S（北京时间）")}
-    payload = json.dumps({"posts": posts, "feed": feed, "feed_groups": GROUPS, "groups": groups, "vocab": vocab,
+    active_groups = GROUPS if enable_non_mond else tuple(dict.fromkeys(post["group"] for post in feed))
+    payload = json.dumps({"posts": posts, "feed": feed, "feed_groups": active_groups, "groups": groups, "vocab": vocab,
                           "update": update, "build_time": build_time, "notes": notes,
-                          "pending_digest": digest, "pending_count": digest_count},
+                          "enable_non_mond_feeds": enable_non_mond,
+                          "pending_items": pending_items, "pending_count": len(pending_items)},
                          ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     html = (SOURCE / "index.html").read_text(encoding="utf-8")
     css = (SOURCE / "styles.css").read_text(encoding="utf-8")

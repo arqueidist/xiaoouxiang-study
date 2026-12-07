@@ -6,6 +6,10 @@ const { posts, groups, vocab, update } = payload;
 const isFeedPost = post => post && typeof post.id === "string" && typeof post.title === "string" && typeof post.url === "string";
 const feed = Array.isArray(payload.feed) ? payload.feed.filter(isFeedPost) : [];
 const feedGroups = Array.isArray(payload.feed_groups) ? payload.feed_groups : [];
+const nonMondEnabled = Boolean(payload.enable_non_mond_feeds);
+const availableFeedGroups = [...new Set(feed.map(post => post.group).filter(Boolean))];
+const availableFeedSources = [...new Set(feed.map(post => post.source_type).filter(Boolean))];
+const defaultFeedSource = availableFeedSources.includes("Mond") ? "Mond" : "全部";
 const feedById = new Map(feed.map(post => [post.id, post]));
 const vocabByWord = new Map(vocab.map(term => [term.word, term]));
 const PAGE_SIZE = 16;
@@ -31,7 +35,7 @@ let vocabGroup = "全部";
 let deck = [];
 let flipped = false;
 let feedGroup = "全部";
-let feedSource = "全部";
+let feedSource = defaultFeedSource;
 let shownFeed = PAGE_SIZE;
 let studySource = byId("study-all") ? "all" : "mond";
 let studyDirty = false;
@@ -230,7 +234,7 @@ function renderGossip(append = false) {
   if (append) list.append(...matches.slice(shownFeed - PAGE_SIZE, shownFeed).map(gossipCard));
   else list.replaceChildren(...matches.slice(0, shownFeed).map(gossipCard));
   const message = feed.length ? "当前阵营和来源组合没有话题。" : "吃瓜流暂时没有可用话题，请稍后刷新。";
-  const allSources = feedGroup === "全部" && feedSource === "全部";
+  const allSources = feedGroup === "全部" && feedSource === defaultFeedSource;
   if (byId("feed-empty")) {
     byId("feed-empty").hidden = Boolean(matches.length);
     byId("feed-empty-message").textContent = message;
@@ -241,11 +245,17 @@ function renderGossip(append = false) {
     if (!allSources) empty.append(button("重置筛选", resetFeed, "secondary"));
     list.append(empty);
   }
-  byId("feed-status").textContent = `${matches.length} 条话题 · 按发布时间排序`;
+  const unitLabel = !nonMondEnabled && defaultFeedSource === "Mond" ? "条 Mond 问答" : "条话题";
+  byId("feed-status").textContent = `${matches.length} ${unitLabel} · 按发布时间排序`;
   byId("more-gossip").hidden = matches.length <= shownFeed;
   setChoices(byId("feed-groups"), feedGroup);
   setChoices(byId("feed-sources"), feedSource);
 }
+
+const showGroupStrip = nonMondEnabled || availableFeedGroups.length > 1;
+const showSourceStrip = nonMondEnabled || availableFeedSources.length > 1;
+byId("feed-groups").hidden = !showGroupStrip;
+byId("feed-sources").hidden = !showSourceStrip;
 
 for (const [id, options] of [["feed-groups", ["全部", ...feedGroups]], ["feed-sources", ["全部", "まとめ", "ガルちゃん", "Mond"]]]) {
   for (const choice of options) {
@@ -266,10 +276,12 @@ byId("more-gossip").addEventListener("click", () => {
 });
 function resetFeed() {
   feedGroup = "全部";
-  feedSource = "全部";
+  feedSource = defaultFeedSource;
   shownFeed = PAGE_SIZE;
   renderGossip();
-  byId("feed-groups").firstElementChild.focus();
+  if (!byId("feed-groups").hidden && byId("feed-groups").firstElementChild) {
+    byId("feed-groups").firstElementChild.focus();
+  }
 }
 const resetFeedButton = byId("reset-feed");
 if (resetFeedButton) resetFeedButton.addEventListener("click", resetFeed);
@@ -770,32 +782,159 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
   byId("build-time").textContent = payload.build_time.label;
   byId("build-time").dateTime = payload.build_time.iso;
   byId("sync-mond-count").textContent = `${posts.length} 条`;
+  const pendingItems = Array.isArray(payload.pending_items) ? payload.pending_items : [];
   const copyPending = byId("copy-pending");
   if (copyPending) {
     const copyStatus = byId("copy-status");
     const fallback = byId("copy-fallback");
-    copyPending.disabled = !payload.pending_count;
-    if (copyPending.disabled) copyStatus.textContent = "暂无待精读新帖。";
-    copyPending.addEventListener("click", async () => {
-      fallback.hidden = true;
-      try {
-        await navigator.clipboard.writeText(payload.pending_digest);
-        copyStatus.textContent = `已复制 ${payload.pending_count} 条近期指原系新帖。`;
-      } catch {
-        fallback.value = payload.pending_digest;
-        fallback.hidden = false;
-        fallback.focus();
-        fallback.select();
-        copyStatus.textContent = "无法访问剪贴板，请复制下方已选中的文本。";
+    const exportSummary = byId("export-summary");
+    const exportControls = byId("export-controls");
+    const exportList = byId("export-list");
+    const selectedCount = byId("export-selected-count");
+    const selectAllButton = byId("export-select-all");
+    const selectMembersButton = byId("export-select-members");
+    const selectRecentButton = byId("export-select-recent");
+    const clearButton = byId("export-clear");
+
+    const formatSelectedDigest = selected => {
+      const lines = [
+        `# 近期 Mond 新帖 · 待精读（已选 ${selected.length} 条）`,
+        "",
+        "请按固定四步顺序分析（先讲瓜 → 再拆词 → 更新成员档案 → 最后给标准格式 patch.json，包含 vocab、profiles 和 notes，按原帖 URL 索引）。",
+        "",
+      ];
+      for (const [index, item] of selected.entries()) {
+        lines.push(
+          `## ${index + 1}. ${item.source} · ${item.date_full}`,
+          "",
+          `原帖 URL：${item.url}`,
+          "",
+          item.title,
+          "",
+          item.text,
+          ""
+        );
       }
-    });
+      return `${lines.join("\n").trimEnd()}\n`;
+    };
+
+    if (exportSummary) {
+      exportSummary.textContent = pendingItems.length
+        ? `📋 选帖导出（待精读 ${pendingItems.length} 条）`
+        : "📋 选帖导出（暂无待精读新帖）";
+    }
+
+    if (!pendingItems.length) {
+      if (exportControls) exportControls.hidden = true;
+      copyPending.disabled = true;
+      copyStatus.textContent = "暂无待精读新帖。";
+    } else if (exportList) {
+      const recentItems = pendingItems.filter(item => item.is_recent);
+      const initial = (recentItems.length ? recentItems : pendingItems.slice(0, 10)).slice(0, 25);
+      const selectedUrls = new Set(initial.map(item => item.url));
+      const checkboxes = new Map();
+
+      const updateSelectionUi = () => {
+        const count = selectedUrls.size;
+        if (selectedCount) selectedCount.textContent = `已选 ${count} / ${pendingItems.length} 条`;
+        copyPending.textContent = `📋 复制已选帖子（${count} 条）`;
+        copyPending.disabled = count === 0;
+        for (const [url, input] of checkboxes) input.checked = selectedUrls.has(url);
+      };
+
+      const applySelection = items => {
+        selectedUrls.clear();
+        for (const item of items) selectedUrls.add(item.url);
+        fallback.hidden = true;
+        copyStatus.textContent = "";
+        updateSelectionUi();
+      };
+
+      const memberItems = pendingItems.filter(item => Array.isArray(item.tags) && item.tags.length > 0);
+      if (selectMembersButton) selectMembersButton.disabled = !memberItems.length;
+      if (selectRecentButton) selectRecentButton.hidden = !recentItems.length;
+
+      for (const item of pendingItems) {
+        const row = element("label", "export-item");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.addEventListener("change", () => {
+          if (input.checked) selectedUrls.add(item.url);
+          else selectedUrls.delete(item.url);
+          fallback.hidden = true;
+          copyStatus.textContent = "";
+          updateSelectionUi();
+        });
+        checkboxes.set(item.url, input);
+
+        const body = element("span", "export-item-body");
+        const meta = element("span", "export-meta");
+        meta.append(element("span", "export-date", item.date_label));
+        if (item.is_recent) meta.append(element("span", "export-badge export-badge-recent", "近7天"));
+        if (item.has_api_note) meta.append(element("span", "export-badge", "已AI初译"));
+        for (const name of (item.tags || []).slice(0, 3)) {
+          meta.append(element("span", "export-badge export-badge-member", name));
+        }
+        const preview = element("span", "export-preview", item.title || item.text || "");
+        preview.lang = "ja";
+        body.append(meta, preview);
+        row.append(input, body);
+        exportList.append(row);
+      }
+
+      selectAllButton?.addEventListener("click", () => applySelection(pendingItems));
+      selectMembersButton?.addEventListener("click", () => applySelection(memberItems));
+      selectRecentButton?.addEventListener("click", () => applySelection(recentItems));
+      clearButton?.addEventListener("click", () => applySelection([]));
+
+      updateSelectionUi();
+
+      copyPending.addEventListener("click", async () => {
+        const chosen = pendingItems.filter(item => selectedUrls.has(item.url));
+        if (!chosen.length) return;
+        const text = formatSelectedDigest(chosen);
+        fallback.hidden = true;
+        try {
+          await navigator.clipboard.writeText(text);
+          copyStatus.textContent = `已复制 ${chosen.length} 条选中帖子，可直接粘贴发给 AI 精读。`;
+        } catch {
+          fallback.value = text;
+          fallback.hidden = false;
+          fallback.focus();
+          fallback.select();
+          copyStatus.textContent = "无法访问剪贴板，请复制下方已选中的文本。";
+        }
+      });
+    } else {
+      copyPending.disabled = !payload.pending_count;
+      if (copyPending.disabled) copyStatus.textContent = "暂无待精读新帖。";
+      copyPending.addEventListener("click", async () => {
+        fallback.hidden = true;
+        const text = payload.pending_digest || formatSelectedDigest(pendingItems);
+        try {
+          await navigator.clipboard.writeText(text);
+          copyStatus.textContent = `已复制 ${payload.pending_count} 条近期新帖。`;
+        } catch {
+          fallback.value = text;
+          fallback.hidden = false;
+          fallback.focus();
+          fallback.select();
+          copyStatus.textContent = "无法访问剪贴板，请复制下方已选中的文本。";
+        }
+      });
+    }
   }
-  const counts = new Map(feedGroups.map(group => [group, 0]));
-  for (const post of feed) if (counts.has(post.group)) counts.set(post.group, counts.get(post.group) + 1);
-  for (const [name, count] of counts) {
-    const entry = element("div");
-    entry.append(element("dt", "", name), element("dd", "", `${count} 条`));
-    byId("sync-feed-counts").append(entry);
+  const feedCountsEl = byId("sync-feed-counts");
+  if (!nonMondEnabled && availableFeedGroups.length <= 1) {
+    feedCountsEl.hidden = true;
+  } else {
+    const counts = new Map(feedGroups.map(group => [group, 0]));
+    for (const post of feed) if (counts.has(post.group)) counts.set(post.group, counts.get(post.group) + 1);
+    for (const [name, count] of counts) {
+      const entry = element("div");
+      entry.append(element("dt", "", name), element("dd", "", `${count} 条`));
+      feedCountsEl.append(entry);
+    }
   }
 
   opener.addEventListener("click", () => {
