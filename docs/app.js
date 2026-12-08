@@ -683,9 +683,25 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
     location.replace(url.href);
   }
 
+  async function clearSiteCaches() {
+    const scope = new URL("./", location.href);
+    const prefix = `mond-${scope.pathname}-`;
+    const unregister = async () => {
+      if (location.protocol === "file:" || !("serviceWorker" in navigator)) return;
+      const registrations = await navigator.serviceWorker.getRegistrations();
+      return Promise.allSettled(registrations.filter(item => item.scope === scope.href).map(item => item.unregister()));
+    };
+    const clearCaches = async () => {
+      if (!("caches" in window)) return;
+      const names = await caches.keys();
+      return Promise.allSettled(names.filter(name => name.startsWith(prefix)).map(name => caches.delete(name)));
+    };
+    await Promise.allSettled([unregister(), clearCaches()]);
+  }
+
   async function github(path, token, options = {}) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 12_000);
+    const timeout = setTimeout(() => controller.abort(), 25_000);
     try {
       const response = await fetch(apiBase + path, {
         ...options,
@@ -699,7 +715,11 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
         redirect: "error",
         signal: controller.signal,
       });
-      if (!response.ok) throw Object.assign(new Error("GitHub API"), { status: response.status });
+      if (!response.ok) {
+        let detail = "";
+        try { detail = (await response.json())?.message || ""; } catch {}
+        throw Object.assign(new Error(detail || "GitHub API"), { status: response.status, detail });
+      }
       return response.status === 204 ? null : await response.json();
     } finally {
       clearTimeout(timeout);
@@ -830,19 +850,7 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
     const control = event.currentTarget;
     control.disabled = true;
     status.textContent = "正在清理页面缓存…";
-    const scope = new URL("./", location.href);
-    const prefix = `mond-${scope.pathname}-`;
-    const unregister = async () => {
-      if (location.protocol === "file:" || !("serviceWorker" in navigator)) return;
-      const registrations = await navigator.serviceWorker.getRegistrations();
-      return Promise.allSettled(registrations.filter(item => item.scope === scope.href).map(item => item.unregister()));
-    };
-    const clearCaches = async () => {
-      if (!("caches" in window)) return;
-      const names = await caches.keys();
-      return Promise.allSettled(names.filter(name => name.startsWith(prefix)).map(name => caches.delete(name)));
-    };
-    await Promise.allSettled([unregister(), clearCaches()]);
+    await clearSiteCaches();
     reloadLatest();
   });
 
@@ -999,19 +1007,43 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
     if(cloudBusy || !parsedPatch) return; const token=readToken(); if(!token){importStatus.textContent="请到下方设置 Actions 读写 Token；也可先点「仅在本机立即生效」。";return;}
     const compact=JSON.stringify(parsedPatch); if(compact.length>55000){importStatus.textContent="超出 GitHub Actions 单次输入上限，请点「下载 patch.json」或分批导入。";return;}
     const requestId=Date.now().toString(36)+Math.random().toString(36).slice(2,10), patch=parsedPatch;
+    const cloudBtn=byId("import-apply-cloud");
     try { patchBridge.add(patch); } catch(e){importStatus.textContent=e.message;return;}
-    cloudBusy=true; importStatus.textContent="已暂存本机，正在触发云端导入…"; importRunLink.hidden=true;
+    cloudBusy=true; cloudBtn.disabled=true; importStatus.textContent="已暂存本机，正在提交云端导入…";
+    importRunLink.href=`https://github.com/${repository}/actions/workflows/import_patch.yml`; importRunLink.hidden=false;
+    const start=Date.now(); let runId=null;
     try {
-      await github("/workflows/import_patch.yml/dispatches",token,{method:"POST",body:JSON.stringify({ref:"main",inputs:{patch_json:compact,sync_id:requestId}})});
-      const start=Date.now(); let run=null;
-      while(Date.now()-start<20*60_000){await new Promise(resolve=>setTimeout(resolve,interval));
-        if(run?.id) run=await github(`/runs/${run.id}`,token); else {const listing=await github("/workflows/import_patch.yml/runs?branch=main&event=workflow_dispatch&per_page=100",token);run=(listing.workflow_runs || []).find(r=>r.display_title===`补丁导入 ${requestId}`);}
-        if(!run) continue; importRunLink.href=`https://github.com/${repository}/actions/runs/${run.id}`;importRunLink.hidden=false;
-        if(run.status==="completed"){if(run.conclusion==="success"){importStatus.textContent="云端导入和部署成功，正在重载并对账…"; reloadLatest();}else importStatus.textContent=`云端运行结束：${run.conclusion}；补丁仍保存在本机。`; return;}
-        importStatus.textContent="云端导入中："+run.status;
+      try {
+        const res=await github("/workflows/import_patch.yml/dispatches",token,{method:"POST",body:JSON.stringify({ref:"main",inputs:{patch_json:compact,sync_id:requestId}})});
+        if(res && Number.isSafeInteger(res.workflow_run_id) && res.workflow_run_id>0){runId=res.workflow_run_id; importRunLink.href=`https://github.com/${repository}/actions/runs/${runId}`;}
+        importStatus.textContent="已提交云端，排队中…";
+      } catch(e){
+        if(rejected(e)){importStatus.textContent=tokenError+" 补丁仍保存在本机。"; return;}
+        if(e.status && e.status<500){importStatus.textContent=`GitHub 未接受补丁请求（HTTP ${e.status}${e.detail ? "："+e.detail : ""}）。补丁仍保存在本机。`; return;}
+        importStatus.textContent="暂未收到提交确认，正在查询云端是否已开始运行…";
       }
-      importStatus.textContent="等待云端超时，请查看运行；补丁仍保存在本机。";
-    } catch(e){importStatus.textContent=(rejected(e)?tokenError:"云端请求失败，请稍后重试或查看 GitHub Actions。")+" 补丁仍保存在本机。";} finally {cloudBusy=false;}
+      while(Date.now()-start<20*60_000){
+        await new Promise(resolve=>setTimeout(resolve,interval));
+        const currentToken=readToken(); if(!currentToken){importStatus.textContent="Token 已清除，可到 GitHub 查看运行。补丁仍保存在本机。"; return;}
+        let run=null;
+        try {
+          if(runId) run=await github(`/runs/${runId}`,currentToken);
+          else {const listing=await github("/workflows/import_patch.yml/runs?branch=main&event=workflow_dispatch&per_page=20",currentToken); run=(listing.workflow_runs || []).find(r=>r.display_title===`补丁导入 ${requestId}`);}
+        } catch(e){
+          if(rejected(e) && !(e.status===404 && runId && Date.now()-start<60_000)){importStatus.textContent=tokenError+" 补丁仍保存在本机。"; return;}
+          importStatus.textContent="网络波动，暂时无法读取进度，10 秒后自动重试…（云端可能仍在运行）";
+          continue;
+        }
+        if(!run){importStatus.textContent="云端排队中，10 秒后继续查询…"; continue;}
+        runId=run.id; importRunLink.href=`https://github.com/${repository}/actions/runs/${run.id}`; importRunLink.hidden=false;
+        if(run.status==="completed"){
+          if(run.conclusion==="success"){importStatus.textContent="云端导入和部署成功，正在清缓存并重载…"; await clearSiteCaches(); reloadLatest(); return;}
+          importStatus.textContent=`云端运行结束（${run.conclusion || "未知"}），请点击下方链接查看；补丁仍保存在本机。`; return;
+        }
+        importStatus.textContent=run.status==="in_progress" ? "云端合并与部署中…" : `云端排队中（${run.status}）…`;
+      }
+      importStatus.textContent="等待云端超时，请点击下方链接查看运行状态；补丁仍保存在本机。";
+    } finally {cloudBusy=false; cloudBtn.disabled=!parsedPatch;}
   });
 
   opener.addEventListener("click", () => {
@@ -1027,5 +1059,5 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
     opener.focus();
   });
   sheet.addEventListener("close", () => { tokenInput.value = ""; });
-  reload.addEventListener("click", reloadLatest);
+  reload.addEventListener("click", async () => { await clearSiteCaches(); reloadLatest(); });
 })();
