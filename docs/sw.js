@@ -1,5 +1,5 @@
 const cachePrefix = `mond-${new URL(self.registration.scope).pathname}-`;
-const version = `${cachePrefix}shell-v2.1-6e8e3ee6c3b0`;
+const version = `${cachePrefix}shell-v2.1-237c39f9da43`;
 const entry = new URL("./index.html", self.registration.scope);
 const assets = ["./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
