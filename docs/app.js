@@ -61,8 +61,9 @@ const feed = Array.isArray(payload.feed) ? payload.feed.filter(post => isFeedPos
 const feedGroups = Array.isArray(payload.feed_groups) ? payload.feed_groups : [];
 const nonMondEnabled = false;
 const availableFeedGroups = [...new Set(feed.map(post => post.group).filter(Boolean))];
-const availableFeedSources = [...new Set(feed.map(post => post.source_type).filter(Boolean))];
-const defaultFeedSource = availableFeedSources.includes("Mond") ? "Mond" : "全部";
+const availableMondAccounts = [...new Set([
+  ...(payload.mond_accounts || []), ...feed.map(post => post.source_name)
+].filter(Boolean))];
 const feedById = new Map(feed.map(post => [post.id, post]));
 const vocabByWord = new Map(vocab.map(term => [term.word, term]));
 const PAGE_SIZE = 16;
@@ -88,7 +89,7 @@ let vocabGroup = "全部";
 let deck = [];
 let flipped = false;
 let feedGroup = "全部";
-let feedSource = defaultFeedSource;
+let feedSource = "全部";
 let shownFeed = PAGE_SIZE;
 let studySource = byId("study-all") ? "all" : "mond";
 let studyDirty = false;
@@ -226,7 +227,7 @@ function feedMetadata(post) {
   if (labelTime) time.dateTime = post.published_at;
   const meta = [element("span", "name-tag", post.group), element("span", "name-tag", post.source_type)];
   const label = (post.source_name || "").replace(/^ガルちゃん · /, "");
-  if (label && label !== post.group) meta.push(element("span", "", label));
+  if (label && label !== post.group) meta.push(element("span", "mond-source", label));
   meta.push(time);
   if (Number.isInteger(post.comment_count)) meta.push(element("span", "", `${post.comment_count} 条评论`));
   return meta;
@@ -260,6 +261,9 @@ function gossipCard(post) {
   const article = element("article", "card gossip-card");
   const meta = element("div", "post-meta");
   meta.append(...feedMetadata(post));
+  for (const keyword of (post.matched_keywords || []).slice(0, 2)) {
+    meta.append(element("span", "keyword-badge", `命中：${keyword}`));
+  }
   const title = element("h2");
   title.lang = "ja";
   renderOriginal(title, post.title, highlights.title);
@@ -287,12 +291,12 @@ function gossipCard(post) {
 function renderGossip(append = false) {
   closeDefinition();
   const matches = feed.filter(post => (feedGroup === "全部" || post.group === feedGroup) &&
-    (feedSource === "全部" || post.source_type === feedSource));
+    (feedSource === "全部" || post.source_name === feedSource));
   const list = byId("gossip-list");
   if (append) list.append(...matches.slice(shownFeed - PAGE_SIZE, shownFeed).map(gossipCard));
   else list.replaceChildren(...matches.slice(0, shownFeed).map(gossipCard));
   const message = feed.length ? "当前阵营和来源组合没有话题。" : "吃瓜流暂时没有可用话题，请稍后刷新。";
-  const allSources = feedGroup === "全部" && feedSource === defaultFeedSource;
+  const allSources = feedGroup === "全部" && feedSource === "全部";
   if (byId("feed-empty")) {
     byId("feed-empty").hidden = Boolean(matches.length);
     byId("feed-empty-message").textContent = message;
@@ -303,21 +307,19 @@ function renderGossip(append = false) {
     if (!allSources) empty.append(button("重置筛选", resetFeed, "secondary"));
     list.append(empty);
   }
-  const unitLabel = !nonMondEnabled && defaultFeedSource === "Mond" ? "条 Mond 问答" : "条话题";
-  byId("feed-status").textContent = `${matches.length} ${unitLabel} · 按发布时间排序`;
+  byId("feed-status").textContent = `${matches.length} 条 Mond 问答 · 按发布时间排序`;
   byId("more-gossip").hidden = matches.length <= shownFeed;
   setChoices(byId("feed-groups"), feedGroup);
   setChoices(byId("feed-sources"), feedSource);
 }
 
 const showGroupStrip = false;
-const showSourceStrip = false;
 byId("feed-groups").hidden = !showGroupStrip;
-byId("feed-sources").hidden = !showSourceStrip;
+byId("feed-sources").hidden = availableMondAccounts.length <= 1;
 
-for (const [id, options] of [["feed-groups", ["全部", ...feedGroups]], ["feed-sources", ["全部", "まとめ", "ガルちゃん", "Mond"]]]) {
+for (const [id, options] of [["feed-groups", ["全部", ...feedGroups]], ["feed-sources", ["全部", ...availableMondAccounts]]]) {
   for (const choice of options) {
-    const label = choice === "AKB48" ? choice : choice.replace(/46$/, "");
+    const label = id === "feed-groups" && choice !== "AKB48" ? choice.replace(/46$/, "") : choice;
     const control = button(label, () => {
       if (id === "feed-groups") feedGroup = choice;
       else feedSource = choice;
@@ -334,11 +336,13 @@ byId("more-gossip").addEventListener("click", () => {
 });
 function resetFeed() {
   feedGroup = "全部";
-  feedSource = defaultFeedSource;
+  feedSource = "全部";
   shownFeed = PAGE_SIZE;
   renderGossip();
   if (!byId("feed-groups").hidden && byId("feed-groups").firstElementChild) {
     byId("feed-groups").firstElementChild.focus();
+  } else if (!byId("feed-sources").hidden) {
+    byId("feed-sources").firstElementChild?.focus();
   }
 }
 const resetFeedButton = byId("reset-feed");
@@ -487,7 +491,11 @@ function renderPost() {
     return;
   }
   const isGossip = isFeedPost(activePost);
-  const meta = isGossip ? feedMetadata(activePost) : [element("span", "name-tag", "Mond"), element("span", "", activePost.created_at.slice(0, 10) || "日期不详")];
+  const meta = isGossip ? feedMetadata(activePost) : [
+    element("span", "name-tag", "Mond"),
+    element("span", "mond-source", activePost.source_name || "tomoko_equall"),
+    element("span", "", activePost.created_at.slice(0, 10) || "日期不详")
+  ];
   if (!isGossip) {
     for (const tag of activePost.tags) meta.push(element("span", "name-tag", members.get(tag).name));
     if (latestBatch.has(postKey(activePost))) meta.push(element("span", "name-tag", "最近新增"));
@@ -861,9 +869,16 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
   const copyPending = byId("copy-pending");
   if (copyPending) {
     const range = byId("export-range"), from = byId("export-date-from"), to = byId("export-date-to");
+    const source = byId("export-source");
     const list = byId("export-list"), fallback = byId("copy-fallback"), status = byId("copy-status");
     const selected = new Set();
     const postByUrl = new Map(posts.map(post => [post.url, post]));
+    const sourceName = item => item.source_name || item.source?.replace(/^Mond · /, "") || "tomoko_equall";
+    if (source) {
+      const accounts = [...new Set([...availableMondAccounts, ...pendingItems.map(sourceName)])];
+      byId("export-source-filter").hidden = accounts.length <= 1;
+      source.append(...accounts.map(account => new Option(account, account)));
+    }
     let visible = [];
     const fullText = item => {
       const post = postByUrl.get(item.url);
@@ -888,8 +903,9 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
     };
     const render = () => {
       byId("export-custom-dates").hidden = range.value !== "custom";
-      visible = pendingItems.filter(item => patchBridge.notes.get(patchBridge.url(item.url))?.source !== "curated").filter(inRange);
-      byId("export-summary").textContent = `📋 选帖导出（待精读 ${pendingItems.filter(item => patchBridge.notes.get(patchBridge.url(item.url))?.source !== "curated").length} 条）`;
+      const uncurated = pendingItems.filter(item => patchBridge.notes.get(patchBridge.url(item.url))?.source !== "curated");
+      visible = uncurated.filter(item => inRange(item) && (!source?.value || sourceName(item) === source.value));
+      byId("export-summary").textContent = `📋 选帖导出（待精读 ${uncurated.length} 条）`;
       selected.clear();
       list.replaceChildren();
       for (const item of visible) {
@@ -898,6 +914,13 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
         input.addEventListener("change", () => { if (input.checked) selected.add(item.url); else selected.delete(item.url); fallback.hidden = true; status.textContent = ""; refreshStatus(); });
         const body = element("span", "export-item-body"), meta = element("span", "export-meta");
         meta.append(element("span", "export-date", item.date_label));
+        const account = sourceName(item);
+        if (account !== "tomoko_equall") {
+          meta.append(element("span", "export-badge mond-source", account));
+          if (item.matched_keywords?.length) {
+            meta.append(element("span", "keyword-badge", `命中：${item.matched_keywords[0]}`));
+          }
+        }
         if (item.is_recent) meta.append(element("span", "export-badge export-badge-recent", "近7天"));
         if (item.has_api_note) meta.append(element("span", "export-badge", "已 AI 初译"));
         for (const name of (item.tags || []).slice(0, 3)) meta.append(element("span", "export-badge export-badge-member", name));
@@ -914,7 +937,7 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
     };
     byId("export-summary").textContent = `📋 选帖导出（待精读 ${pendingItems.length} 条）`;
     if (!pendingItems.some(inRange)) range.value = "all";
-    [range, from, to].forEach(control => control.addEventListener("change", render));
+    [range, from, to, source].forEach(control => control?.addEventListener("change", render));
     [20, 50, 100].forEach(n => byId(`export-select-${n}`).addEventListener("click", () => choose(visible.slice(0, n))));
     byId("export-select-all").addEventListener("click", () => choose(visible));
     byId("export-select-members").addEventListener("click", () => choose(visible.filter(item => item.tags?.length)));

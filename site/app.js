@@ -61,8 +61,9 @@ const feed = Array.isArray(payload.feed) ? payload.feed.filter(post => isFeedPos
 const feedGroups = Array.isArray(payload.feed_groups) ? payload.feed_groups : [];
 const nonMondEnabled = false;
 const availableFeedGroups = [...new Set(feed.map(post => post.group).filter(Boolean))];
-const availableFeedSources = [...new Set(feed.map(post => post.source_type).filter(Boolean))];
-const defaultFeedSource = availableFeedSources.includes("Mond") ? "Mond" : "全部";
+const availableMondAccounts = [...new Set([
+  ...(payload.mond_accounts || []), ...feed.map(post => post.source_name)
+].filter(Boolean))];
 const feedById = new Map(feed.map(post => [post.id, post]));
 const vocabByWord = new Map(vocab.map(term => [term.word, term]));
 const PAGE_SIZE = 16;
@@ -88,7 +89,7 @@ let vocabGroup = "全部";
 let deck = [];
 let flipped = false;
 let feedGroup = "全部";
-let feedSource = defaultFeedSource;
+let feedSource = "全部";
 let shownFeed = PAGE_SIZE;
 let studySource = byId("study-all") ? "all" : "mond";
 let studyDirty = false;
@@ -226,7 +227,7 @@ function feedMetadata(post) {
   if (labelTime) time.dateTime = post.published_at;
   const meta = [element("span", "name-tag", post.group), element("span", "name-tag", post.source_type)];
   const label = (post.source_name || "").replace(/^ガルちゃん · /, "");
-  if (label && label !== post.group) meta.push(element("span", "", label));
+  if (label && label !== post.group) meta.push(element("span", "mond-source", label));
   meta.push(time);
   if (Number.isInteger(post.comment_count)) meta.push(element("span", "", `${post.comment_count} 条评论`));
   return meta;
@@ -260,6 +261,9 @@ function gossipCard(post) {
   const article = element("article", "card gossip-card");
   const meta = element("div", "post-meta");
   meta.append(...feedMetadata(post));
+  for (const keyword of (post.matched_keywords || []).slice(0, 2)) {
+    meta.append(element("span", "keyword-badge", `命中：${keyword}`));
+  }
   const title = element("h2");
   title.lang = "ja";
   renderOriginal(title, post.title, highlights.title);
@@ -287,12 +291,12 @@ function gossipCard(post) {
 function renderGossip(append = false) {
   closeDefinition();
   const matches = feed.filter(post => (feedGroup === "全部" || post.group === feedGroup) &&
-    (feedSource === "全部" || post.source_type === feedSource));
+    (feedSource === "全部" || post.source_name === feedSource));
   const list = byId("gossip-list");
   if (append) list.append(...matches.slice(shownFeed - PAGE_SIZE, shownFeed).map(gossipCard));
   else list.replaceChildren(...matches.slice(0, shownFeed).map(gossipCard));
   const message = feed.length ? "当前阵营和来源组合没有话题。" : "吃瓜流暂时没有可用话题，请稍后刷新。";
-  const allSources = feedGroup === "全部" && feedSource === defaultFeedSource;
+  const allSources = feedGroup === "全部" && feedSource === "全部";
   if (byId("feed-empty")) {
     byId("feed-empty").hidden = Boolean(matches.length);
     byId("feed-empty-message").textContent = message;
@@ -303,21 +307,19 @@ function renderGossip(append = false) {
     if (!allSources) empty.append(button("重置筛选", resetFeed, "secondary"));
     list.append(empty);
   }
-  const unitLabel = !nonMondEnabled && defaultFeedSource === "Mond" ? "条 Mond 问答" : "条话题";
-  byId("feed-status").textContent = `${matches.length} ${unitLabel} · 按发布时间排序`;
+  byId("feed-status").textContent = `${matches.length} 条 Mond 问答 · 按发布时间排序`;
   byId("more-gossip").hidden = matches.length <= shownFeed;
   setChoices(byId("feed-groups"), feedGroup);
   setChoices(byId("feed-sources"), feedSource);
 }
 
 const showGroupStrip = false;
-const showSourceStrip = false;
 byId("feed-groups").hidden = !showGroupStrip;
-byId("feed-sources").hidden = !showSourceStrip;
+byId("feed-sources").hidden = availableMondAccounts.length <= 1;
 
-for (const [id, options] of [["feed-groups", ["全部", ...feedGroups]], ["feed-sources", ["全部", "まとめ", "ガルちゃん", "Mond"]]]) {
+for (const [id, options] of [["feed-groups", ["全部", ...feedGroups]], ["feed-sources", ["全部", ...availableMondAccounts]]]) {
   for (const choice of options) {
-    const label = choice === "AKB48" ? choice : choice.replace(/46$/, "");
+    const label = id === "feed-groups" && choice !== "AKB48" ? choice.replace(/46$/, "") : choice;
     const control = button(label, () => {
       if (id === "feed-groups") feedGroup = choice;
       else feedSource = choice;
@@ -334,11 +336,13 @@ byId("more-gossip").addEventListener("click", () => {
 });
 function resetFeed() {
   feedGroup = "全部";
-  feedSource = defaultFeedSource;
+  feedSource = "全部";
   shownFeed = PAGE_SIZE;
   renderGossip();
   if (!byId("feed-groups").hidden && byId("feed-groups").firstElementChild) {
     byId("feed-groups").firstElementChild.focus();
+  } else if (!byId("feed-sources").hidden) {
+    byId("feed-sources").firstElementChild?.focus();
   }
 }
 const resetFeedButton = byId("reset-feed");
@@ -487,7 +491,11 @@ function renderPost() {
     return;
   }
   const isGossip = isFeedPost(activePost);
-  const meta = isGossip ? feedMetadata(activePost) : [element("span", "name-tag", "Mond"), element("span", "", activePost.created_at.slice(0, 10) || "日期不详")];
+  const meta = isGossip ? feedMetadata(activePost) : [
+    element("span", "name-tag", "Mond"),
+    element("span", "mond-source", activePost.source_name || "tomoko_equall"),
+    element("span", "", activePost.created_at.slice(0, 10) || "日期不详")
+  ];
   if (!isGossip) {
     for (const tag of activePost.tags) meta.push(element("span", "name-tag", members.get(tag).name));
     if (latestBatch.has(postKey(activePost))) meta.push(element("span", "name-tag", "最近新增"));

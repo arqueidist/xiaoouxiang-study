@@ -130,6 +130,8 @@ select { width: 100%; }
 .reader-status { margin: .85rem .2rem .6rem; font-size: .875rem; color: var(--muted); }
 .post-card { padding: clamp(.9rem, 4vw, 1.45rem); }
 .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; color: var(--muted); font-size: .8rem; }
+.mond-source { color: var(--primary); font-weight: 650; overflow-wrap: anywhere; }
+.keyword-badge { padding: .08rem .42rem; border-radius: 1rem; background: var(--soft); color: var(--muted); font-size: .72rem; }
 .name-tag { padding: .12rem .5rem; background: var(--soft); border-radius: 1rem; }
 .post-card h2 { margin: 1rem 0 .45rem; font-size: .9rem; color: var(--muted); }
 .qa { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; margin-right: .25rem; background: var(--soft); color: var(--primary); border-radius: .45rem; }
@@ -192,6 +194,8 @@ blockquote { margin: 0; }
 .export-panel summary { cursor: pointer; padding: .35rem 0; font-weight: 650; }
 .export-panel[open] { display: grid; gap: .55rem; }
 .export-controls { display: grid; gap: .5rem; }
+.export-filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+.export-filters label { display: grid; gap: .25rem; min-width: 0; font-size: .82rem; }
 .export-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
 .export-chip { min-height: 36px; padding: .28rem .65rem; font-size: .82rem; border-radius: 1.4rem; }
 .export-count { margin-inline-start: auto; font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums; }

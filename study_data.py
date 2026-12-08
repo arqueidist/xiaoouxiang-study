@@ -48,14 +48,22 @@ def sashihara_posts(mond, feed):
     rows = {}
     for post in mond:
         if post.get("url"):
-            rows[post_url(post["url"])] = {
-                "url": post["url"], "source": "Mond · tomoko_equall", "date": sort_date(post),
+            key = post_url(post["url"])
+            source_name = post.get("source_name") or "tomoko_equall"
+            rows[key] = {
+                "url": post["url"], "source": f"Mond · {source_name}", "source_name": source_name, "date": sort_date(post),
                 "title": post["question"], "text": post["answer"],
             }
+            if post.get("matched_keywords"):
+                rows[key]["matched_keywords"] = post["matched_keywords"]
     for post in feed:
         if post.get("source_type") == "Mond" and post.get("group") == SASHIHARA_GROUP and post.get("url"):
-            rows.setdefault(post_url(post["url"]), {
-                "url": post["url"], "source": post["source_name"], "date": feed_date(post),
-                "title": post["title"], "text": post["snippet"],
-            })
+            key = post_url(post["url"])
+            if key not in rows:
+                rows[key] = {
+                    "url": post["url"], "source": post["source_name"], "source_name": post["source_name"],
+                    "date": feed_date(post), "title": post["title"], "text": post["snippet"],
+                }
+                if post.get("matched_keywords"):
+                    rows[key]["matched_keywords"] = post["matched_keywords"]
     return sorted(rows.values(), key=lambda row: row["date"], reverse=True)

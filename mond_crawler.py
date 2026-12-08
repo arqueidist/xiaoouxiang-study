@@ -19,6 +19,8 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
+from sashihara_filter import match_sashihara
+
 
 ORIGIN = "https://mond.how"
 GRAPHQL = "https://mond-hasura-7b6dhlwlea-an.a.run.app/v1/graphql"
@@ -27,6 +29,8 @@ DATA = Path(__file__).resolve().parent / "data"
 SOURCES = DATA / "sources.json"
 PAGE_SIZE = 25
 EXISTING_LIMIT = 5
+SEEN_LIMIT = 200
+POST_FILTERS = {"sashihara": match_sashihara}
 TOPIC_PATH = re.compile(r"/(?:(?:[a-z]{2})/)?topics/([a-z0-9]+)/([a-z0-9]+)(?:/.*)?", re.I)
 DETAIL_LINK = 'a[href*="/topics/"]:not([href$="/follow-up"])'
 MORE_TEXT = re.compile(r"^(もっと見る|続きを読む|すべて表示|Read more|Show more|See more)$", re.I)
@@ -77,6 +81,7 @@ class AccountPaths:
 def account_paths(username):
     if not re.fullmatch(r"[A-Za-z0-9_]+", username):
         raise ValueError(f"无效 Mond 用户名：{username}")
+    username = username.lower()
     stem = f"mond_{username}"
     prefix = "" if username == "tomoko_equall" else f"{stem}_"
     return AccountPaths(DATA / f"{stem}.json", DATA / f".{stem}.checkpoint.json", DATA / f"{prefix}update.json",
@@ -119,6 +124,9 @@ def topic_parts(url):
 
 def normalize(post):
     result = {key: str(post.get(key) or "") for key in ("id", "url", "question", "answer", "created_at")}
+    matched = post.get("matched_keywords")
+    if isinstance(matched, list) and matched and all(isinstance(term, str) for term in matched):
+        result["matched_keywords"] = matched
     parts = topic_parts(result["url"])
     if parts:
         topic_id, comment_id = parts.groups()
@@ -151,6 +159,8 @@ class Archive:
         if previous.get("url"):
             self.by_url.pop(previous["url"], None)
         merged = {field: value or previous.get(field, "") for field, value in post.items()}
+        if previous.get("matched_keywords") and "matched_keywords" not in merged:
+            merged["matched_keywords"] = previous["matched_keywords"]
         self.posts[key] = merged
         if merged["url"]:
             self.by_url[merged["url"]] = key
@@ -207,21 +217,23 @@ def archive_lock(archive):
 
 
 class Run:
-    def __init__(self, full, paths, recent=None):
+    def __init__(self, full, paths, recent=None, post_filter=None):
         self.paths = paths
         self.recent = recent
+        self.post_filter = post_filter
         self.archive = Archive(read_json(paths.archive, []))
+        self.seen_ids = read_json(paths.update, {}).get("seen_ids", [])[:SEEN_LIMIT] if post_filter else []
         self.state = read_json(paths.checkpoint, None)
         if self.state:
             self.replay()
             if recent != self.state.get("recent"):
                 self.state.update(full=full, recent=recent, scanned=0, cursor=None, streak=0)
             if full and not self.state["full"]:
-                self.state.update(full=True, cursor=None, streak=0)
+                self.state.update(full=True, cursor=None, streak=0, scanned=0)
         else:
             self.state = {"full": full, "cursor": None, "streak": 0, "new": [], "pending": [], "recent": recent, "scanned": 0}
         self.new = set(self.state["new"])
-        self.existing = self.archive.posts.keys() - self.new
+        self.existing = (self.archive.posts.keys() - self.new) | set(self.seen_ids)
 
     def replay(self):
         for post in self.state["pending"]:
@@ -230,26 +242,39 @@ class Run:
             save_json(self.paths.archive, self.archive.ordered())
 
     def save_batch(self, posts, cursor):
+        if self.stopped():
+            return 0
         accepted = []
         new_keys = set()
         streak = self.state["streak"]
+        scanned = self.state.get("scanned", 0)
+        scanned_ids = []
         for post in posts:
             key = post["id"] or post["url"]
-            if key in self.existing:
-                streak += 1
-            else:
-                streak = 0
-                new_keys.add(key)
-            accepted.append(post)
-            if self.recent is None and not self.state["full"] and streak >= EXISTING_LIMIT:
+            is_existing = key in self.existing
+            streak = streak + 1 if is_existing else 0
+            scanned_ids.append(key)
+            matched = self.post_filter(post) if self.post_filter else None
+            if self.post_filter is None or matched:
+                accepted.append({**post, "matched_keywords": matched} if matched else post)
+                if key not in self.archive.posts:
+                    new_keys.add(key)
+            if self.recent is not None:
+                if scanned + len(scanned_ids) >= self.recent:
+                    break
+            elif not self.state["full"] and streak >= EXISTING_LIMIT:
                 break
+        if self.post_filter:
+            seen = self.state.get("seen_ids", [])
+            # A restarted scan runs from the top again, ahead of the earlier scan's tail.
+            self.state["seen_ids"] = list(dict.fromkeys(seen[:scanned] + scanned_ids + seen[scanned:]))[:SEEN_LIMIT]
         # Record the batch before publishing the archive so either file can be recovered.
         self.state.update(cursor=cursor, streak=streak, new=sorted(self.new | new_keys), pending=accepted,
-                          scanned=self.state.get("scanned", 0) + len(accepted))
+                          scanned=scanned + len(scanned_ids))
         save_json(self.paths.checkpoint, self.state)
         self.new.update(new_keys)
         self.replay()
-        return len(accepted)
+        return len(scanned_ids)
 
     def stopped(self):
         return (self.state.get("scanned", 0) >= self.recent if self.recent is not None
@@ -268,6 +293,8 @@ class Run:
             update.update(updated_at=now, new_count=len(new))
             if new:
                 update.update(latest_batch_at=now, latest_batch_ids=[post["id"] or post["url"] for post in new])
+            if self.post_filter:
+                update["seen_ids"] = list(dict.fromkeys(self.state.get("seen_ids", []) + self.seen_ids))[:SEEN_LIMIT]
             save_json(self.paths.update, update)
         return len(posts), len(new)
 
@@ -428,7 +455,7 @@ def api_posts(rows, requests, run, graphql_only=False):
 def from_api(run, requests, graphql_only=False):
     if run.stopped():
         return "已达到扫描上限" if run.recent is not None else "连续 5 条已存在，增量抓取结束"
-    users = requests.graphql("GetUsersByUsername", AUTHOR_QUERY, {"username": requests.username}).get("user")
+    users = requests.graphql("GetUsersByUsername", AUTHOR_QUERY, {"username": requests.username.lower()}).get("user")
     if not users or len(users) != 1 or not users[0].get("id"):
         raise SourceError("GraphQL 未返回唯一的作者 ID。")
     author = users[0]["id"]
@@ -454,7 +481,7 @@ def from_api(run, requests, graphql_only=False):
         if cursor == next_cursor or not all(next_cursor):
             raise SourceError("GraphQL 未提供有效的下一页游标。")
         saved = run.save_batch(api_posts(rows, requests, run, graphql_only), next_cursor)
-        print(f"GraphQL 批次已保存 {saved} 条，存档共 {len(run.archive.posts)} 条", flush=True)
+        print(f"GraphQL 批次已扫描 {saved} 条，存档共 {len(run.archive.posts)} 条", flush=True)
     return "已达到扫描上限" if run.recent is not None else "连续 5 条已存在，增量抓取结束"
 
 
@@ -519,18 +546,16 @@ def from_browser(run, requests):
         while True:
             browser_expand(listing, requests, browser_error)
             urls = listing.locator(DETAIL_LINK).evaluate_all("links => links.map(link => link.href)")
-            batch = []
+            batch = {}
             for url in urls:
                 parts = topic_parts(url)
                 if parts and parts[2] not in seen:
-                    seen.add(parts[2])
-                    batch.append(browser_detail(detail, url, requests, browser_error))
-                    if run.recent is not None and len(batch) >= run.recent - run.state.get("scanned", 0):
-                        break
+                    batch.setdefault(parts[2], url)
             if batch:
-                run.save_batch(batch, None)
+                scanned = run.save_batch((browser_detail(detail, url, requests, browser_error) for url in batch.values()), None)
+                seen.update(batch)
                 stalls = 0
-                print(f"Playwright 批次已保存，存档共 {len(run.archive.posts)} 条", flush=True)
+                print(f"Playwright 批次已扫描 {scanned} 条，存档共 {len(run.archive.posts)} 条", flush=True)
             else:
                 stalls += 1
             if run.stopped():
@@ -551,10 +576,13 @@ def from_browser(run, requests):
             listing.wait_for_timeout(2000)
 
 
-def crawl_account(username, args):
+def crawl_account(account, args):
+    username = account["username"]
     paths = account_paths(username)
+    filter_name = account.get("filter")
+    post_filter = POST_FILTERS[filter_name] if filter_name else None
     with archive_lock(paths.archive):
-        run = Run(args.full, paths, args.recent)
+        run = Run(args.full, paths, args.recent, post_filter)
         requests = Requests(username)
         complete = False
         try:
@@ -588,19 +616,27 @@ def main():
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--full", action="store_true", help="抓到列表末尾，忽略连续 5 条已存在的停止条件")
     scope.add_argument("--recent", type=positive_integer, help="扫描最近 N 条问答")
+    parser.add_argument("--account", help="仅抓取指定的 Mond 账号，用户名不区分大小写")
     parser.add_argument("--graphql-only", action="store_true", help="只请求 GraphQL，保存公开可见的正文，不使用浏览器或详情页")
     args = parser.parse_args()
-    accounts = list(dict.fromkeys(account["username"] for account in read_json(SOURCES, {})["mond"]))
+    accounts = {}
+    for account in read_json(SOURCES, {})["mond"]:
+        accounts.setdefault(account["username"].lower(), account)
+    if args.account is not None:
+        selected = accounts.get(args.account.lower())
+        if selected is None:
+            parser.error(f"未配置 Mond 账号：{args.account}")
+        accounts = {args.account.lower(): selected}
     failed = 0
-    for username in accounts:
+    for account in accounts.values():
         try:
-            crawl_account(username, args)
+            crawl_account(account, args)
         except KeyboardInterrupt:
             print("抓取已中断，保留进度供下次续传。", file=sys.stderr)
             return 130
         except Exception as error:
             failed += 1
-            print(f"{username}：抓取未完成，跳过（{error}）", file=sys.stderr, flush=True)
+            print(f"{account['username']}：抓取未完成，跳过（{error}）", file=sys.stderr, flush=True)
     return int(bool(accounts) and failed == len(accounts))
 
 

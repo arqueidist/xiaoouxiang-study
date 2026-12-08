@@ -137,12 +137,18 @@
     <details id="export-panel" class="export-panel">
       <summary id="export-summary">📋 选帖导出（发给 AI 精读）</summary>
       <div id="export-controls" class="export-controls">
-        <label for="export-range">时间范围</label>
-        <select id="export-range">
-          <option value="3">近 3 天</option><option value="7" selected>近 7 天</option>
-          <option value="14">近 14 天</option><option value="30">近 30 天</option>
-          <option value="all">全部待精读</option><option value="custom">自定义日期</option>
-        </select>
+        <div class="export-filters">
+          <label>时间范围
+            <select id="export-range">
+              <option value="3">近 3 天</option><option value="7" selected>近 7 天</option>
+              <option value="14">近 14 天</option><option value="30">近 30 天</option>
+              <option value="all">全部待精读</option><option value="custom">自定义日期</option>
+            </select>
+          </label>
+          <label id="export-source-filter" hidden>账号来源
+            <select id="export-source"><option value="">全部来源</option></select>
+          </label>
+        </div>
         <div id="export-custom-dates" class="export-dates" hidden>
           <label>开始日期 <input type="date" id="export-date-from"></label>
           <label>结束日期 <input type="date" id="export-date-to"></label>

@@ -54,9 +54,11 @@ def mond_posts(account):
         question, answer = (" ".join(post[key].split()) for key in ("question", "answer"))
         if not question and not answer:
             continue
+        metadata = {"matched_keywords": post["matched_keywords"]} if post.get("matched_keywords") else {}
         try:
             yield record(account["group"], "Mond", account.get("name", account["username"]),
-                         shorten(question or answer, 120), answer if question else "", post["url"], post["created_at"], timezone.utc)
+                         shorten(question or answer, 120), answer if question else "", post["url"], post["created_at"],
+                         timezone.utc, **metadata)
         except (ValueError, TypeError) as error:
             LOG.warning("Mond · %s：跳过无效条目（%s）", account["username"], error)
 
@@ -72,9 +74,10 @@ def main():
         counts = Counter()
         output = []
         for post in sorted(unique.values(), key=lambda row: (row["published_at"], row["id"]), reverse=True):
-            if counts[post["group"]] < GROUP_LIMIT:
+            slot = (post["group"], post["source_name"])
+            if counts[slot] < GROUP_LIMIT:
                 output.append(post)
-                counts[post["group"]] += 1
+                counts[slot] += 1
         if not FEED.exists() or output != read_json(FEED, []):
             save_json(FEED, output)
     LOG.info("合并后 %s 条 Mond 问答", len(output))

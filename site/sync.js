@@ -215,9 +215,16 @@
   const copyPending = byId("copy-pending");
   if (copyPending) {
     const range = byId("export-range"), from = byId("export-date-from"), to = byId("export-date-to");
+    const source = byId("export-source");
     const list = byId("export-list"), fallback = byId("copy-fallback"), status = byId("copy-status");
     const selected = new Set();
     const postByUrl = new Map(posts.map(post => [post.url, post]));
+    const sourceName = item => item.source_name || item.source?.replace(/^Mond · /, "") || "tomoko_equall";
+    if (source) {
+      const accounts = [...new Set([...availableMondAccounts, ...pendingItems.map(sourceName)])];
+      byId("export-source-filter").hidden = accounts.length <= 1;
+      source.append(...accounts.map(account => new Option(account, account)));
+    }
     let visible = [];
     const fullText = item => {
       const post = postByUrl.get(item.url);
@@ -242,8 +249,9 @@
     };
     const render = () => {
       byId("export-custom-dates").hidden = range.value !== "custom";
-      visible = pendingItems.filter(item => patchBridge.notes.get(patchBridge.url(item.url))?.source !== "curated").filter(inRange);
-      byId("export-summary").textContent = `📋 选帖导出（待精读 ${pendingItems.filter(item => patchBridge.notes.get(patchBridge.url(item.url))?.source !== "curated").length} 条）`;
+      const uncurated = pendingItems.filter(item => patchBridge.notes.get(patchBridge.url(item.url))?.source !== "curated");
+      visible = uncurated.filter(item => inRange(item) && (!source?.value || sourceName(item) === source.value));
+      byId("export-summary").textContent = `📋 选帖导出（待精读 ${uncurated.length} 条）`;
       selected.clear();
       list.replaceChildren();
       for (const item of visible) {
@@ -252,6 +260,13 @@
         input.addEventListener("change", () => { if (input.checked) selected.add(item.url); else selected.delete(item.url); fallback.hidden = true; status.textContent = ""; refreshStatus(); });
         const body = element("span", "export-item-body"), meta = element("span", "export-meta");
         meta.append(element("span", "export-date", item.date_label));
+        const account = sourceName(item);
+        if (account !== "tomoko_equall") {
+          meta.append(element("span", "export-badge mond-source", account));
+          if (item.matched_keywords?.length) {
+            meta.append(element("span", "keyword-badge", `命中：${item.matched_keywords[0]}`));
+          }
+        }
         if (item.is_recent) meta.append(element("span", "export-badge export-badge-recent", "近7天"));
         if (item.has_api_note) meta.append(element("span", "export-badge", "已 AI 初译"));
         for (const name of (item.tags || []).slice(0, 3)) meta.append(element("span", "export-badge export-badge-member", name));
@@ -268,7 +283,7 @@
     };
     byId("export-summary").textContent = `📋 选帖导出（待精读 ${pendingItems.length} 条）`;
     if (!pendingItems.some(inRange)) range.value = "all";
-    [range, from, to].forEach(control => control.addEventListener("change", render));
+    [range, from, to, source].forEach(control => control?.addEventListener("change", render));
     [20, 50, 100].forEach(n => byId(`export-select-${n}`).addEventListener("click", () => choose(visible.slice(0, n))));
     byId("export-select-all").addEventListener("click", () => choose(visible));
     byId("export-select-members").addEventListener("click", () => choose(visible.filter(item => item.tags?.length)));

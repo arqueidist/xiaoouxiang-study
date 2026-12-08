@@ -30,6 +30,7 @@ on:
       - 'merge_patch.py'
       - 'feed_crawler.py'
       - 'mond_crawler.py'
+      - 'sashihara_filter.py'
       - 'requirements-ci.txt'
       - 'data/sources.json'
       - 'data/profiles.json'

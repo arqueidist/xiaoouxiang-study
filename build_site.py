@@ -116,11 +116,16 @@ def local_day(stamp):
 def load_mond(accounts):
     archive = {}
     individual = []
-    for username in dict.fromkeys(account["username"] for account in accounts):
+    loaded = set()
+    for account in accounts:
+        username = account["username"]
+        if username.lower() in loaded:
+            continue
+        loaded.add(username.lower())
         paths = account_paths(username)
         for post in read_json(paths.archive, []):
             key = post["url"] or post["id"]
-            archive.setdefault(key, post)
+            archive.setdefault(key, {**post, "source_name": account.get("name", username)})
         update = read_json(paths.update, {})
         if update:
             individual.append(update)
@@ -181,9 +186,10 @@ def pending_digest(mond, feed, notes, built, tag_names_by_url=None, limit=300):
         date_short = post["date"].astimezone(CHINA).strftime("%Y-%m-%d %H:%M") if post["date"] != UNKNOWN_DATE else "日期不详"
         date_full = f"{date_short}（北京时间）" if post["date"] != UNKNOWN_DATE else "日期不详"
         note = notes.get(key)
-        items.append({
+        item = {
             "url": post["url"],
             "source": post["source"],
+            "source_name": post["source_name"],
             "date_label": date_short,
             "date_full": date_full,
             "date_day": post["date"].astimezone(CHINA).date().isoformat() if post["date"] != UNKNOWN_DATE else "",
@@ -192,7 +198,10 @@ def pending_digest(mond, feed, notes, built, tag_names_by_url=None, limit=300):
             "has_api_note": bool(note and note.get("source") == "api"),
             "tags": (tag_names_by_url or {}).get(key, []),
             "title": post["title"],
-        })
+        }
+        if post.get("matched_keywords"):
+            item["matched_keywords"] = post["matched_keywords"]
+        items.append(item)
     lines = ["# 近期指原系新帖 · 待精读", ""]
     if not selected:
         lines.append("暂无待精读新帖。")
@@ -210,7 +219,9 @@ def pending_digest(mond, feed, notes, built, tag_names_by_url=None, limit=300):
 def build():
     sources = read_json(SOURCES, {})
     enable_non_mond = False
-    posts, update = load_mond(sources.get("mond", []))
+    accounts = sources.get("mond", [])
+    posts, update = load_mond(accounts)
+    mond_accounts = list(dict.fromkeys(account.get("name", account["username"]) for account in accounts))
     feed = read_json(FEED, [])
     feed = [post for post in feed if post.get("source_type") == "Mond"]
     groups = read_json(DATA / "profiles.json", None)
@@ -247,6 +258,7 @@ def build():
     active_groups = GROUPS if enable_non_mond else tuple(dict.fromkeys(post["group"] for post in feed))
     payload = json.dumps({"posts": posts, "feed": feed, "feed_groups": active_groups, "groups": groups, "vocab": vocab,
                           "update": update, "build_time": build_time, "notes": notes,
+                          "mond_accounts": mond_accounts,
                           "enable_non_mond_feeds": enable_non_mond,
                           "pending_items": pending_items, "pending_count": len(pending_items)},
                          ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
