@@ -218,3 +218,11 @@ blockquote { margin: 0; }
 .export-dates label { display: flex; align-items: center; gap: .3rem; }
 .export-chip { min-height: 2.5rem; padding: .4rem .65rem; }
 #export-range, #sync-crawl-scope { max-width: 100%; min-height: 2.5rem; }
+
+.import-heading, .import-actions { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.import-heading { justify-content: space-between; }
+#import-input { width: 100%; box-sizing: border-box; margin: .7rem 0; }
+.import-actions { margin: .7rem 0; }
+.import-file { display: inline-block; cursor: pointer; padding: .5rem .8rem; border: 1px solid currentColor; border-radius: .6rem; }
+.import-file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+#import-preview, #import-local-bar { padding: .7rem; border: 1px solid #ddd; border-radius: .6rem; margin: .7rem 0; }

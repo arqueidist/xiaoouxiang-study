@@ -38,7 +38,7 @@
       </section>
 
       <section id="profiles" role="tabpanel" aria-labelledby="tab-profiles" hidden>
-        <h1>档案</h1>
+        <div class="import-heading"><h1>档案</h1><button type="button" id="open-import-from-profiles" class="secondary">📥 导入补丁</button></div>
         <p class="intro">档案整理自粉丝讨论，含主观评价与未经证实的说法。</p>
         <div id="profile-groups" class="choices" role="group" aria-label="档案分组"></div>
         <div id="profile-cards" class="profile-grid"></div>
@@ -161,6 +161,15 @@
       <button type="button" id="copy-pending" class="primary">📋 复制已选帖子</button>
       <p id="copy-status" class="sync-note" role="status" aria-live="polite"></p>
       <textarea id="copy-fallback" rows="5" aria-label="已选待精读新帖原文" readonly hidden></textarea>
+    </details>
+    <details id="import-panel" class="export-panel">
+      <summary id="import-summary">📥 导入 Gemini 分析补丁（patch.json）</summary>
+      <textarea id="import-input" rows="6" placeholder="可直接粘贴 Gemini 的整段回复（会自动提取 JSON 补丁），或点下方选择 .json 文件"></textarea>
+      <div class="import-actions"><label class="secondary import-file">选择 .json 文件<input type="file" id="import-file" accept=".json,application/json,text/plain"></label><button type="button" id="import-parse" class="secondary">解析并预览</button><button type="button" id="import-clear" class="secondary">清空</button></div>
+      <div id="import-preview" hidden></div>
+      <div class="import-actions"><button type="button" id="import-apply-local" class="secondary" disabled>仅在本机立即生效</button><button type="button" id="import-apply-cloud" class="primary" disabled>导入云端并重新部署</button><button type="button" id="import-download" class="secondary" disabled>下载 patch.json</button></div>
+      <div id="import-local-bar" hidden><p id="import-local-count"></p><div class="import-actions"><button type="button" id="import-export-local" class="secondary">导出本机补丁</button><button type="button" id="import-clear-local" class="secondary">清除本机临时补丁</button></div></div>
+      <p id="import-status" class="sync-note" role="status" aria-live="polite"></p><a id="import-run-link" target="_blank" rel="noopener noreferrer" hidden>查看这次导入运行 ↗</a>
     </details>
     <label for="sync-crawl-scope">云端抓取范围</label>
     <select id="sync-crawl-scope">

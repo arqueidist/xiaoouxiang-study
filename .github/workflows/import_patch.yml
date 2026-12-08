@@ -1,0 +1,73 @@
+﻿name: Import Gemini patch
+run-name: ${{ inputs.sync_id && format('补丁导入 {0}', inputs.sync_id) || 'Import Gemini patch' }}
+on:
+  workflow_dispatch:
+    inputs:
+      patch_json:
+        required: true
+        type: string
+        description: 'Patch JSON payload from Gemini'
+      sync_id:
+        required: false
+        type: string
+        description: 'Optional ID used by Pages to track this run'
+permissions: {}
+concurrency:
+  group: mond-daily-pages
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Merge, build and push
+        env:
+          PATCH_JSON: ${{ inputs.patch_json }}
+        run: |
+          set -e
+          python -m pip install -r requirements-ci.txt
+          python -c 'import os, pathlib; pathlib.Path("/tmp/gemini_patch.json").write_text(os.environ["PATCH_JSON"], encoding="utf-8")'
+          trap 'rm -f /tmp/gemini_patch.json' EXIT
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 0 1 2; do
+            python merge_patch.py /tmp/gemini_patch.json
+            git add -- data/ docs/
+            if git diff --cached --quiet; then
+              break
+            fi
+            git commit -m 'Import Gemini analysis patch'
+            if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then
+              break
+            fi
+            if [ "$attempt" -eq 2 ]; then
+              exit 1
+            fi
+            git fetch origin
+            git reset --hard "origin/$GITHUB_REF_NAME"
+          done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+  deploy:
+    needs: import
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -2,7 +2,60 @@
 
 const byId = id => document.getElementById(id);
 const payload = JSON.parse(byId("site-data").textContent);
-const { posts, groups, vocab, update } = payload;
+const { posts, update } = payload;
+const baseData = JSON.parse(JSON.stringify({groups:payload.groups,vocab:payload.vocab,notes:payload.notes || {},feed:payload.feed || []}));
+const groups = [], vocab = [], localKey = "mond-notebook-local-patches";
+let localPatches = [];
+try { const saved = JSON.parse(localStorage.getItem(localKey) || "[]"); if (Array.isArray(saved)) localPatches = saved; } catch {}
+const memberKey = value => value.normalize("NFKC").toLowerCase().replace(/ß/g,"ss").replace(/ς/g,"σ");
+function patchUrl(value) {
+  const url = new URL(value);
+  if (!["http:","https:"].includes(url.protocol) || url.username || url.password || /\s/.test(value)) throw Error("无效原帖 URL：" + value);
+  url.hash=""; url.pathname=url.pathname.replace(/\/+$/,"") || "/";
+  for (const key of [...url.searchParams.keys()]) if (/^(utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key);
+  const pairs=[...url.searchParams.entries()].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]<b[1]?-1:a[1]>b[1]?1:0);
+  url.search=new URLSearchParams(pairs).toString(); return url.href;
+}
+function findMember(group,name) {
+  const key=memberKey(name), members=group?.members || [];
+  let found=members.filter(m=>memberKey(m.name)===key);
+  if (!found.length) found=members.filter(m=>(m.aliases || []).some(a=>memberKey(a)===key));
+  if (found.length>1) throw Error(`成员名称有歧义，请改用全名：${group.name} / ${name}`);
+  return found[0];
+}
+function mergeOverlay(target,patch) {
+  for (const item of patch.vocab || []) if (!target.vocab.some(v=>v.word===item.word.trim())) target.vocab.push({word:item.word.trim(),reading:item.reading.trim(),meaning:item.meaning.trim(),category:item.category.trim(),added_at:new Date().toISOString().slice(0,10)});
+  for (const item of patch.profiles || []) {
+    const groupName=item.group.trim(), name=item.name.trim(); let group=target.groups.find(g=>g.name===groupName);
+    if (!group) { group={name:groupName,members:[]}; target.groups.push(group); }
+    let member=findMember(group,name);
+    if (!member) { member={id:`${groupName}/${name}`,name,aliases:[],bio:item.bio || "",recent_updates:[]}; group.members.push(member); }
+    member.aliases=[...new Set([...(member.aliases || []),...(item.aliases || []).map(a=>a.trim())])]; member.recent_updates ||= [];
+    const u={date:item.update.date.trim(),text:item.update.text.trim()};
+    if (!member.recent_updates.some(x=>x.date===u.date && x.text===u.text)) member.recent_updates.push(u);
+  }
+  for (const [url,note] of Object.entries(patch.notes || {})) {
+    const key=patchUrl(url); for (const old of Object.keys(target.notes)) if (patchUrl(old)===key) delete target.notes[old];
+    target.notes[url]={zh_summary:note.zh_summary,gossip_point:note.gossip_point,study_worthy:note.study_worthy,source:"curated"};
+  }
+}
+function remainingPatch(patch) {
+  const remain={vocab:[],profiles:[],notes:{}};
+  remain.vocab=(patch.vocab || []).filter(v=>!baseData.vocab.some(x=>x.word===v.word.trim()));
+  remain.profiles=(patch.profiles || []).filter(p=>{const g=baseData.groups.find(x=>x.name===p.group.trim()),m=findMember(g,p.name.trim()); return !m || !(m.recent_updates || []).some(u=>u.date===p.update.date.trim() && u.text===p.update.text.trim()) || (p.aliases || []).some(a=>!(m.aliases || []).includes(a.trim()));});
+  for (const [url,n] of Object.entries(patch.notes || {})) {const existing=Object.entries(baseData.notes).find(([u,v])=>patchUrl(u)===patchUrl(url) && v.source==="curated"); if (!existing || ["zh_summary","gossip_point","study_worthy"].some(k=>existing[1][k]!==n[k])) remain.notes[url]=n;}
+  return remain;
+}
+function saveLocal() { if(localPatches.length) localStorage.setItem(localKey,JSON.stringify(localPatches)); else localStorage.removeItem(localKey); }
+try {
+  // A later local note supersedes an earlier one, even after the later note reaches the static build.
+  const laterNotes=new Set();
+  for(let i=localPatches.length-1;i>=0;i--){const p=localPatches[i]; if(!p.notes) continue; for(const url of Object.keys(p.notes)){const key=patchUrl(url); if(laterNotes.has(key)) delete p.notes[url]; else laterNotes.add(key);}}
+  localPatches=localPatches.map(remainingPatch).filter(p=>p.vocab.length || p.profiles.length || Object.keys(p.notes).length); saveLocal();
+} catch {}
+const initialData=JSON.parse(JSON.stringify(baseData)); for(const patch of localPatches) mergeOverlay(initialData,patch);
+groups.push(...initialData.groups); vocab.push(...initialData.vocab);
+
 const isFeedPost = post => post && typeof post.id === "string" && typeof post.title === "string" && typeof post.url === "string";
 const feed = Array.isArray(payload.feed) ? payload.feed.filter(post => isFeedPost(post) && post.source_type === "Mond") : [];
 const feedGroups = Array.isArray(payload.feed_groups) ? payload.feed_groups : [];
@@ -105,13 +158,18 @@ function learningUrl(post) {
   }
 }
 
-const automaticStudy = feed.filter(post => post.auto_study);
+const automaticStudy = [];
 const notes = new Map();
-for (const [url, note] of Object.entries(payload.notes || {})) {
+for (const [url, note] of Object.entries(initialData.notes || {})) {
   const key = learningUrl({ url });
   if (!notes.has(key) || note.source === "curated") notes.set(key, note);
 }
 
+function refreshStudyFlags() {
+  for (const post of feed) { const note=notes.get(learningUrl(post)); if (note?.source === "curated") post.auto_study=post.group === "指原系" && note.study_worthy === true; }
+  automaticStudy.splice(0,automaticStudy.length,...feed.filter(post=>post.auto_study));
+}
+refreshStudyFlags();
 function noteDetails(post) {
   const note = notes.get(learningUrl(post));
   if (!note) return null;
@@ -323,20 +381,15 @@ function renderProfiles() {
 }
 
 const groupLabels = ["≠ME 现役", "选秀候选生", "姐妹团"];
-for (const [index, group] of groups.entries()) {
-  const choice = button(groupLabels[index] || group.name, () => {
-    profileGroup = index;
-    renderProfiles();
-  });
-  choice.dataset.choice = index;
-  byId("profile-groups").append(choice);
-  const options = document.createElement("optgroup");
-  options.label = group.name;
-  for (const member of group.members) options.append(new Option(member.name, member.id));
-  memberFilter.append(options);
+function rebuildProfileControls() {
+  const previous=memberFilter.value; byId("profile-groups").replaceChildren(); memberFilter.replaceChildren(new Option("全部成员", ""));
+  for (const [index,group] of groups.entries()) {
+    const choice=button(groupLabels[index] || group.name,()=>{profileGroup=index;renderProfiles();}); choice.dataset.choice=index; byId("profile-groups").append(choice);
+    const options=document.createElement("optgroup"); options.label=group.name; for(const member of group.members) options.append(new Option(member.name,member.id)); memberFilter.append(options);
+  }
+  memberFilter.value=previous;
 }
-memberFilter.prepend(new Option("全部成员", ""));
-memberFilter.value = "";
+rebuildProfileControls();
 
 function postKey(post) { return post.id || post.url; }
 
@@ -552,11 +605,11 @@ function advanceFlash(known) {
   if (!deck.length) byId("vocab-groups").querySelector('[aria-pressed="true"]').focus();
 }
 
-for (const group of ["全部", ...new Set(vocab.map(term => term.category)), "未掌握"]) {
-  const choice = button(group, () => selectVocabGroup(group));
-  choice.dataset.choice = group;
-  byId("vocab-groups").append(choice);
+function rebuildVocabControls() {
+  byId("vocab-groups").replaceChildren();
+  for(const group of ["全部",...new Set(vocab.map(term=>term.category)),"未掌握"]) {const choice=button(group,()=>selectVocabGroup(group)); choice.dataset.choice=group; byId("vocab-groups").append(choice);}
 }
+rebuildVocabControls();
 byId("flash-card").addEventListener("click", () => {
   flipped = !flipped;
   renderFlashSide();
@@ -571,6 +624,20 @@ renderProfiles();
 renderGossip();
 filterPosts();
 selectVocabGroup("全部");
+
+const patchBridge={
+  get patches(){return localPatches;}, groups,vocab,notes,feed,posts,url:patchUrl,findMember,
+  add(patch){localPatches.push(patch); try{saveLocal();}catch(e){localPatches.pop(); throw Error("无法保存本机补丁，请检查浏览器存储权限或空间");} this.refresh();},
+  clear(){localPatches=[]; saveLocal(); this.refresh();},
+  refresh(){
+    const next=JSON.parse(JSON.stringify(baseData)); for(const patch of localPatches) mergeOverlay(next,patch);
+    groups.splice(0,groups.length,...next.groups); vocab.splice(0,vocab.length,...next.vocab); vocabByWord.clear(); vocab.forEach(v=>vocabByWord.set(v.word,v));
+    members.clear(); memberCounts.clear(); for(const g of groups) for(const m of g.members){members.set(m.id,m); memberCounts.set(m.id,0);} for(const p of posts) for(const tag of p.tags) if(memberCounts.has(tag)) memberCounts.set(tag,memberCounts.get(tag)+1);
+    notes.clear(); for(const [url,n] of Object.entries(next.notes)){const key=learningUrl({url}); if(!notes.has(key) || n.source==="curated") notes.set(key,n);}
+    for(const post of feed){const original=baseData.feed.find(p=>p.id===post.id); if(original) post.auto_study=original.auto_study;} refreshStudyFlags();
+    profileGroup=Math.min(profileGroup,groups.length-1); rebuildProfileControls(); rebuildVocabControls(); renderProfiles(); renderGossip(); filterPosts(); selectVocabGroup(vocabGroup); document.dispatchEvent(new Event("mond-patches-changed"));
+  }
+};
 
 if (location.protocol !== "file:" && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
