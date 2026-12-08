@@ -137,10 +137,22 @@
     <details id="export-panel" class="export-panel">
       <summary id="export-summary">📋 选帖导出（发给 AI 精读）</summary>
       <div id="export-controls" class="export-controls">
+        <label for="export-range">时间范围</label>
+        <select id="export-range">
+          <option value="3">近 3 天</option><option value="7" selected>近 7 天</option>
+          <option value="14">近 14 天</option><option value="30">近 30 天</option>
+          <option value="all">全部待精读</option><option value="custom">自定义日期</option>
+        </select>
+        <div id="export-custom-dates" class="export-dates" hidden>
+          <label>开始日期 <input type="date" id="export-date-from"></label>
+          <label>结束日期 <input type="date" id="export-date-to"></label>
+        </div>
         <div class="export-toolbar" role="group" aria-label="快捷勾选">
-          <button type="button" id="export-select-all" class="secondary export-chip">全选</button>
+          <button type="button" id="export-select-20" class="secondary export-chip">最新 20 条</button>
+          <button type="button" id="export-select-50" class="secondary export-chip">最新 50 条</button>
+          <button type="button" id="export-select-100" class="secondary export-chip">最新 100 条</button>
+          <button type="button" id="export-select-all" class="secondary export-chip">当前范围全选</button>
           <button type="button" id="export-select-members" class="secondary export-chip">仅含成员</button>
-          <button type="button" id="export-select-recent" class="secondary export-chip">近 7 天</button>
           <button type="button" id="export-clear" class="secondary export-chip">清空</button>
           <span id="export-selected-count" class="export-count" aria-live="polite"></span>
         </div>
@@ -150,6 +162,13 @@
       <p id="copy-status" class="sync-note" role="status" aria-live="polite"></p>
       <textarea id="copy-fallback" rows="5" aria-label="已选待精读新帖原文" readonly hidden></textarea>
     </details>
+    <label for="sync-crawl-scope">云端抓取范围</label>
+    <select id="sync-crawl-scope">
+      <option value="incremental">常规增量（仅抓最新）</option>
+      <option value="recent_50">补抓最近 50 条</option>
+      <option value="recent_150">补抓最近 150 条</option>
+      <option value="full">全量补抓</option>
+    </select>
     <button type="button" id="dispatch-sync" class="primary">立即触发云端抓取</button>
     <p id="sync-status" class="sync-note" role="status" aria-live="polite"></p>
     <a id="manual-sync" href="https://github.com/arqueidist/xiaoouxiang-study/actions/workflows/daily_update.yml" target="_blank" rel="noopener noreferrer" hidden>前往 GitHub Actions 手动点运行 ↗</a>

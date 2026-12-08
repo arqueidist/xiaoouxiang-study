@@ -4,9 +4,9 @@ const byId = id => document.getElementById(id);
 const payload = JSON.parse(byId("site-data").textContent);
 const { posts, groups, vocab, update } = payload;
 const isFeedPost = post => post && typeof post.id === "string" && typeof post.title === "string" && typeof post.url === "string";
-const feed = Array.isArray(payload.feed) ? payload.feed.filter(isFeedPost) : [];
+const feed = Array.isArray(payload.feed) ? payload.feed.filter(post => isFeedPost(post) && post.source_type === "Mond") : [];
 const feedGroups = Array.isArray(payload.feed_groups) ? payload.feed_groups : [];
-const nonMondEnabled = Boolean(payload.enable_non_mond_feeds);
+const nonMondEnabled = false;
 const availableFeedGroups = [...new Set(feed.map(post => post.group).filter(Boolean))];
 const availableFeedSources = [...new Set(feed.map(post => post.source_type).filter(Boolean))];
 const defaultFeedSource = availableFeedSources.includes("Mond") ? "Mond" : "全部";
@@ -252,8 +252,8 @@ function renderGossip(append = false) {
   setChoices(byId("feed-sources"), feedSource);
 }
 
-const showGroupStrip = nonMondEnabled || availableFeedGroups.length > 1;
-const showSourceStrip = nonMondEnabled || availableFeedSources.length > 1;
+const showGroupStrip = false;
+const showSourceStrip = false;
 byId("feed-groups").hidden = !showGroupStrip;
 byId("feed-sources").hidden = !showSourceStrip;
 

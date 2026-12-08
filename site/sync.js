@@ -137,7 +137,7 @@
     try {
       const result = await github(`${workflow}/dispatches`, token, {
         method: "POST",
-        body: JSON.stringify({ ref: "main", inputs: { sync_id: requestId } }),
+        body: JSON.stringify({ ref: "main", inputs: { sync_id: requestId, crawl_scope: byId("sync-crawl-scope").value } }),
       });
       if (activeRun !== run) return;
       if (result) rememberRun(run, result.workflow_run_id);
@@ -206,144 +206,73 @@
   const pendingItems = Array.isArray(payload.pending_items) ? payload.pending_items : [];
   const copyPending = byId("copy-pending");
   if (copyPending) {
-    const copyStatus = byId("copy-status");
-    const fallback = byId("copy-fallback");
-    const exportSummary = byId("export-summary");
-    const exportControls = byId("export-controls");
-    const exportList = byId("export-list");
-    const selectedCount = byId("export-selected-count");
-    const selectAllButton = byId("export-select-all");
-    const selectMembersButton = byId("export-select-members");
-    const selectRecentButton = byId("export-select-recent");
-    const clearButton = byId("export-clear");
-
-    const formatSelectedDigest = selected => {
-      const lines = [
-        `# 近期 Mond 新帖 · 待精读（已选 ${selected.length} 条）`,
-        "",
-        "请按固定四步顺序分析（先讲瓜 → 再拆词 → 更新成员档案 → 最后给标准格式 patch.json，包含 vocab、profiles 和 notes，按原帖 URL 索引）。",
-        "",
-      ];
-      for (const [index, item] of selected.entries()) {
-        lines.push(
-          `## ${index + 1}. ${item.source} · ${item.date_full}`,
-          "",
-          `原帖 URL：${item.url}`,
-          "",
-          item.title,
-          "",
-          item.text,
-          ""
-        );
-      }
+    const range = byId("export-range"), from = byId("export-date-from"), to = byId("export-date-to");
+    const list = byId("export-list"), fallback = byId("copy-fallback"), status = byId("copy-status");
+    const selected = new Set();
+    const postByUrl = new Map(posts.map(post => [post.url, post]));
+    let visible = [];
+    const fullText = item => {
+      const post = postByUrl.get(item.url);
+      return [post?.question || item.title || "", post?.answer || item.text || ""];
+    };
+    const format = items => {
+      const lines = [`# 近期 Mond 新帖 · 待精读（已选 ${items.length} 条）`, "",
+        "请按固定四步顺序分析（先讲瓜 → 再拆词 → 更新成员档案 → 最后给标准格式 patch.json，包含 vocab、profiles 和 notes，按原帖 URL 索引）。", ""];
+      items.forEach((item, i) => lines.push(`## ${i + 1}. ${item.source} · ${item.date_full}`, "", `原帖 URL：${item.url}`, "", ...fullText(item).flatMap(text => [text, ""])));
       return `${lines.join("\n").trimEnd()}\n`;
     };
-
-    if (exportSummary) {
-      exportSummary.textContent = pendingItems.length
-        ? `📋 选帖导出（待精读 ${pendingItems.length} 条）`
-        : "📋 选帖导出（暂无待精读新帖）";
-    }
-
-    if (!pendingItems.length) {
-      if (exportControls) exportControls.hidden = true;
-      copyPending.disabled = true;
-      copyStatus.textContent = "暂无待精读新帖。";
-    } else if (exportList) {
-      const recentItems = pendingItems.filter(item => item.is_recent);
-      const initial = (recentItems.length ? recentItems : pendingItems.slice(0, 10)).slice(0, 25);
-      const selectedUrls = new Set(initial.map(item => item.url));
-      const checkboxes = new Map();
-
-      const updateSelectionUi = () => {
-        const count = selectedUrls.size;
-        if (selectedCount) selectedCount.textContent = `已选 ${count} / ${pendingItems.length} 条`;
-        copyPending.textContent = `📋 复制已选帖子（${count} 条）`;
-        copyPending.disabled = count === 0;
-        for (const [url, input] of checkboxes) input.checked = selectedUrls.has(url);
-      };
-
-      const applySelection = items => {
-        selectedUrls.clear();
-        for (const item of items) selectedUrls.add(item.url);
-        fallback.hidden = true;
-        copyStatus.textContent = "";
-        updateSelectionUi();
-      };
-
-      const memberItems = pendingItems.filter(item => Array.isArray(item.tags) && item.tags.length > 0);
-      if (selectMembersButton) selectMembersButton.disabled = !memberItems.length;
-      if (selectRecentButton) selectRecentButton.hidden = !recentItems.length;
-
-      for (const item of pendingItems) {
-        const row = element("label", "export-item");
-        const input = document.createElement("input");
+    const refreshStatus = () => {
+      const chosen = visible.filter(item => selected.has(item.url));
+      byId("export-selected-count").textContent = `已选 ${chosen.length} / 当前范围 ${visible.length} 条（约 ${chosen.length ? format(chosen).length : 0} 字）`;
+      copyPending.disabled = !chosen.length;
+      copyPending.textContent = `📋 复制已选帖子（${chosen.length} 条）`;
+    };
+    const inRange = item => {
+      if (range.value === "all") return true;
+      if (range.value === "custom") return Boolean(item.date_day) && (!from.value || item.date_day >= from.value) && (!to.value || item.date_day <= to.value);
+      return item.date_ts != null && item.date_ts >= Date.now() - Number(range.value) * 86400000 && item.date_ts <= Date.now();
+    };
+    const render = () => {
+      byId("export-custom-dates").hidden = range.value !== "custom";
+      visible = pendingItems.filter(inRange);
+      selected.clear();
+      list.replaceChildren();
+      for (const item of visible) {
+        const row = element("label", "export-item"), input = document.createElement("input");
         input.type = "checkbox";
-        input.addEventListener("change", () => {
-          if (input.checked) selectedUrls.add(item.url);
-          else selectedUrls.delete(item.url);
-          fallback.hidden = true;
-          copyStatus.textContent = "";
-          updateSelectionUi();
-        });
-        checkboxes.set(item.url, input);
-
-        const body = element("span", "export-item-body");
-        const meta = element("span", "export-meta");
+        input.addEventListener("change", () => { if (input.checked) selected.add(item.url); else selected.delete(item.url); fallback.hidden = true; status.textContent = ""; refreshStatus(); });
+        const body = element("span", "export-item-body"), meta = element("span", "export-meta");
         meta.append(element("span", "export-date", item.date_label));
         if (item.is_recent) meta.append(element("span", "export-badge export-badge-recent", "近7天"));
-        if (item.has_api_note) meta.append(element("span", "export-badge", "已AI初译"));
-        for (const name of (item.tags || []).slice(0, 3)) {
-          meta.append(element("span", "export-badge export-badge-member", name));
-        }
-        const preview = element("span", "export-preview", item.title || item.text || "");
-        preview.lang = "ja";
-        body.append(meta, preview);
-        row.append(input, body);
-        exportList.append(row);
+        if (item.has_api_note) meta.append(element("span", "export-badge", "已 AI 初译"));
+        for (const name of (item.tags || []).slice(0, 3)) meta.append(element("span", "export-badge export-badge-member", name));
+        const preview = element("span", "export-preview", item.title || ""); preview.lang = "ja";
+        body.append(meta, preview); row.append(input, body); list.append(row);
+        input.dataset.url = item.url;
       }
-
-      selectAllButton?.addEventListener("click", () => applySelection(pendingItems));
-      selectMembersButton?.addEventListener("click", () => applySelection(memberItems));
-      selectRecentButton?.addEventListener("click", () => applySelection(recentItems));
-      clearButton?.addEventListener("click", () => applySelection([]));
-
-      updateSelectionUi();
-
-      copyPending.addEventListener("click", async () => {
-        const chosen = pendingItems.filter(item => selectedUrls.has(item.url));
-        if (!chosen.length) return;
-        const text = formatSelectedDigest(chosen);
-        fallback.hidden = true;
-        try {
-          await navigator.clipboard.writeText(text);
-          copyStatus.textContent = `已复制 ${chosen.length} 条选中帖子，可直接粘贴发给 AI 精读。`;
-        } catch {
-          fallback.value = text;
-          fallback.hidden = false;
-          fallback.focus();
-          fallback.select();
-          copyStatus.textContent = "无法访问剪贴板，请复制下方已选中的文本。";
-        }
-      });
-    } else {
-      copyPending.disabled = !payload.pending_count;
-      if (copyPending.disabled) copyStatus.textContent = "暂无待精读新帖。";
-      copyPending.addEventListener("click", async () => {
-        fallback.hidden = true;
-        const text = payload.pending_digest || formatSelectedDigest(pendingItems);
-        try {
-          await navigator.clipboard.writeText(text);
-          copyStatus.textContent = `已复制 ${payload.pending_count} 条近期新帖。`;
-        } catch {
-          fallback.value = text;
-          fallback.hidden = false;
-          fallback.focus();
-          fallback.select();
-          copyStatus.textContent = "无法访问剪贴板，请复制下方已选中的文本。";
-        }
-      });
-    }
+      fallback.hidden = true; status.textContent = ""; refreshStatus();
+    };
+    const choose = items => {
+      selected.clear(); items.forEach(item => selected.add(item.url));
+      list.querySelectorAll("input[type=checkbox]").forEach(input => { input.checked = selected.has(input.dataset.url); });
+      fallback.hidden = true; status.textContent = ""; refreshStatus();
+    };
+    byId("export-summary").textContent = `📋 选帖导出（待精读 ${pendingItems.length} 条）`;
+    if (!pendingItems.some(inRange)) range.value = "all";
+    [range, from, to].forEach(control => control.addEventListener("change", render));
+    [20, 50, 100].forEach(n => byId(`export-select-${n}`).addEventListener("click", () => choose(visible.slice(0, n))));
+    byId("export-select-all").addEventListener("click", () => choose(visible));
+    byId("export-select-members").addEventListener("click", () => choose(visible.filter(item => item.tags?.length)));
+    byId("export-clear").addEventListener("click", () => choose([]));
+    render();
+    choose(visible.slice(0, 20));
+    copyPending.addEventListener("click", async () => {
+      const chosen = visible.filter(item => selected.has(item.url));
+      if (!chosen.length) return;
+      const text = format(chosen); fallback.hidden = true;
+      try { await navigator.clipboard.writeText(text); status.textContent = `已复制 ${chosen.length} 条选中帖子，可直接粘贴给 AI 精读。`; }
+      catch { fallback.value = text; fallback.hidden = false; fallback.focus(); fallback.select(); status.textContent = "无法访问剪贴板，请复制下方已选中的文本。"; }
+    });
   }
   const feedCountsEl = byId("sync-feed-counts");
   if (!nonMondEnabled && availableFeedGroups.length <= 1) {

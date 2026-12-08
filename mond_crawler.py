@@ -207,16 +207,19 @@ def archive_lock(archive):
 
 
 class Run:
-    def __init__(self, full, paths):
+    def __init__(self, full, paths, recent=None):
         self.paths = paths
+        self.recent = recent
         self.archive = Archive(read_json(paths.archive, []))
         self.state = read_json(paths.checkpoint, None)
         if self.state:
             self.replay()
+            if recent != self.state.get("recent"):
+                self.state.update(full=full, recent=recent, scanned=0, cursor=None, streak=0)
             if full and not self.state["full"]:
                 self.state.update(full=True, cursor=None, streak=0)
         else:
-            self.state = {"full": full, "cursor": None, "streak": 0, "new": [], "pending": []}
+            self.state = {"full": full, "cursor": None, "streak": 0, "new": [], "pending": [], "recent": recent, "scanned": 0}
         self.new = set(self.state["new"])
         self.existing = self.archive.posts.keys() - self.new
 
@@ -238,17 +241,19 @@ class Run:
                 streak = 0
                 new_keys.add(key)
             accepted.append(post)
-            if not self.state["full"] and streak >= EXISTING_LIMIT:
+            if self.recent is None and not self.state["full"] and streak >= EXISTING_LIMIT:
                 break
         # Record the batch before publishing the archive so either file can be recovered.
-        self.state.update(cursor=cursor, streak=streak, new=sorted(self.new | new_keys), pending=accepted)
+        self.state.update(cursor=cursor, streak=streak, new=sorted(self.new | new_keys), pending=accepted,
+                          scanned=self.state.get("scanned", 0) + len(accepted))
         save_json(self.paths.checkpoint, self.state)
         self.new.update(new_keys)
         self.replay()
         return len(accepted)
 
     def stopped(self):
-        return not self.state["full"] and self.state["streak"] >= EXISTING_LIMIT
+        return (self.state.get("scanned", 0) >= self.recent if self.recent is not None
+                else not self.state["full"] and self.state["streak"] >= EXISTING_LIMIT)
 
     def export(self, complete):
         posts = self.archive.ordered()
@@ -422,7 +427,7 @@ def api_posts(rows, requests, run, graphql_only=False):
 
 def from_api(run, requests, graphql_only=False):
     if run.stopped():
-        return "连续 5 条已存在，增量抓取结束"
+        return "已达到扫描上限" if run.recent is not None else "连续 5 条已存在，增量抓取结束"
     users = requests.graphql("GetUsersByUsername", AUTHOR_QUERY, {"username": requests.username}).get("user")
     if not users or len(users) != 1 or not users[0].get("id"):
         raise SourceError("GraphQL 未返回唯一的作者 ID。")
@@ -442,13 +447,15 @@ def from_api(run, requests, graphql_only=False):
             raise SourceError("GraphQL 响应缺少帖子列表。")
         if not rows:
             return "GraphQL 已读到最后一页"
+        if run.recent is not None:
+            rows = rows[:run.recent - run.state.get("scanned", 0)]
         last = rows[-1]
         next_cursor = [last["published_at"], last["id"]]
         if cursor == next_cursor or not all(next_cursor):
             raise SourceError("GraphQL 未提供有效的下一页游标。")
         saved = run.save_batch(api_posts(rows, requests, run, graphql_only), next_cursor)
         print(f"GraphQL 批次已保存 {saved} 条，存档共 {len(run.archive.posts)} 条", flush=True)
-    return "连续 5 条已存在，增量抓取结束"
+    return "已达到扫描上限" if run.recent is not None else "连续 5 条已存在，增量抓取结束"
 
 
 @contextmanager
@@ -508,7 +515,7 @@ def from_browser(run, requests):
         browser_navigate(listing, requests.profile, DETAIL_LINK, requests, browser_error)
         seen = set()
         stalls = 0
-        run.state.update(cursor=None, streak=0)
+        run.state.update(cursor=None, streak=0, scanned=0)
         while True:
             browser_expand(listing, requests, browser_error)
             urls = listing.locator(DETAIL_LINK).evaluate_all("links => links.map(link => link.href)")
@@ -518,6 +525,8 @@ def from_browser(run, requests):
                 if parts and parts[2] not in seen:
                     seen.add(parts[2])
                     batch.append(browser_detail(detail, url, requests, browser_error))
+                    if run.recent is not None and len(batch) >= run.recent - run.state.get("scanned", 0):
+                        break
             if batch:
                 run.save_batch(batch, None)
                 stalls = 0
@@ -525,7 +534,7 @@ def from_browser(run, requests):
             else:
                 stalls += 1
             if run.stopped():
-                return "连续 5 条已存在，增量抓取结束"
+                return "已达到扫描上限" if run.recent is not None else "连续 5 条已存在，增量抓取结束"
             if listing.get_by_text(SIGN_IN_GATE).first.is_visible():
                 raise SourceError("浏览器列表提示登录后继续，当前只保存了可见问答。")
             if stalls == 3:
@@ -545,7 +554,7 @@ def from_browser(run, requests):
 def crawl_account(username, args):
     paths = account_paths(username)
     with archive_lock(paths.archive):
-        run = Run(args.full, paths)
+        run = Run(args.full, paths, args.recent)
         requests = Requests(username)
         complete = False
         try:
@@ -564,9 +573,21 @@ def crawl_account(username, args):
         print(result, flush=True)
 
 
+def positive_integer(value):
+    try:
+        number = int(value)
+        if number > 0:
+            return number
+    except ValueError:
+        pass
+    raise argparse.ArgumentTypeError("必须是正整数")
+
+
 def main():
     parser = argparse.ArgumentParser(description="抓取 data/sources.json 中的 Mond 公开问答。")
-    parser.add_argument("--full", action="store_true", help="抓到列表末尾，忽略连续 5 条已存在的停止条件")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--full", action="store_true", help="抓到列表末尾，忽略连续 5 条已存在的停止条件")
+    scope.add_argument("--recent", type=positive_integer, help="扫描最近 N 条问答")
     parser.add_argument("--graphql-only", action="store_true", help="只请求 GraphQL，保存公开可见的正文，不使用浏览器或详情页")
     args = parser.parse_args()
     accounts = list(dict.fromkeys(account["username"] for account in read_json(SOURCES, {})["mond"]))

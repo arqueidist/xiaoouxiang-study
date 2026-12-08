@@ -169,11 +169,11 @@ def prepare_feed(feed):
     feed.sort(key=lambda post: post["published_at"] if post["published_label"] else "", reverse=True)
 
 
-def pending_digest(mond, feed, notes, built, tag_names_by_url=None, limit=30):
+def pending_digest(mond, feed, notes, built, tag_names_by_url=None, limit=300):
     pending = [post for post in sashihara_posts(mond, feed)
                if notes.get(post_url(post["url"]), {}).get("source") != "curated"]
     recent = [post for post in pending if built - timedelta(days=7) <= post["date"] <= built]
-    selected = (recent or pending)[:25]
+    selected = pending[:50]
     items = []
     for post in pending[:limit]:
         key = post_url(post["url"])
@@ -186,17 +186,18 @@ def pending_digest(mond, feed, notes, built, tag_names_by_url=None, limit=30):
             "source": post["source"],
             "date_label": date_short,
             "date_full": date_full,
+            "date_day": post["date"].astimezone(CHINA).date().isoformat() if post["date"] != UNKNOWN_DATE else "",
+            "date_ts": int(post["date"].timestamp() * 1000) if post["date"] != UNKNOWN_DATE else None,
             "is_recent": is_recent,
             "has_api_note": bool(note and note.get("source") == "api"),
             "tags": (tag_names_by_url or {}).get(key, []),
             "title": post["title"],
-            "text": post["text"],
         })
     lines = ["# 近期指原系新帖 · 待精读", ""]
     if not selected:
         lines.append("暂无待精读新帖。")
     else:
-        window = "近 7 天" if recent else "近 7 天无待精读帖，以下为较早的最新帖子"
+        window = "最新待精读帖子"
         lines.extend([f"{len(selected)} 条 · {window}", "",
                       "请按固定四步顺序分析（先讲瓜 → 再拆词 → 更新成员档案 → 最后给标准格式 patch.json，包含 vocab、profiles 和 notes，按原帖 URL 索引）。", ""])
         for number, post in enumerate(selected, 1):
@@ -208,11 +209,10 @@ def pending_digest(mond, feed, notes, built, tag_names_by_url=None, limit=30):
 
 def build():
     sources = read_json(SOURCES, {})
-    enable_non_mond = bool(sources.get("enable_non_mond_feeds", False))
+    enable_non_mond = False
     posts, update = load_mond(sources.get("mond", []))
     feed = read_json(FEED, [])
-    if not enable_non_mond:
-        feed = [post for post in feed if post.get("source_type") == "Mond"]
+    feed = [post for post in feed if post.get("source_type") == "Mond"]
     groups = read_json(DATA / "profiles.json", None)
     vocab = read_json(DATA / "vocab.json", None)
     if groups is None or vocab is None:

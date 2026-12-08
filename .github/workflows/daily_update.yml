@@ -6,6 +6,15 @@ on:
     - cron: '0 0,12 * * *'
   workflow_dispatch:
     inputs:
+      crawl_scope:
+        description: 抓取范围
+        type: choice
+        default: incremental
+        options:
+          - incremental
+          - recent_50
+          - recent_150
+          - full
       sync_id:
         description: 'Optional ID used by Pages to track this run'
         type: string
@@ -49,9 +58,17 @@ jobs:
         with:
           python-version: '3.12'
       - name: Update the archive
+        env:
+          CRAWL_SCOPE: ${{ inputs.crawl_scope || 'incremental' }}
         run: |
           python -m pip install -r requirements-ci.txt
-          if ! python mond_crawler.py --graphql-only; then
+          args=()
+          case "$CRAWL_SCOPE" in
+            recent_50) args=(--recent 50) ;;
+            recent_150) args=(--recent 150) ;;
+            full) args=(--full) ;;
+          esac
+          if ! python mond_crawler.py --graphql-only "${args[@]}"; then
             echo '::warning::Mond source unavailable; continuing with the existing archive.'
           fi
           python feed_crawler.py

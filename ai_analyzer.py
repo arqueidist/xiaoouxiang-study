@@ -76,10 +76,9 @@ def main():
         return 0
     known = notes_by_url(read_json(NOTES, {}))
     sources = read_json(SOURCES, {})
-    enable_non_mond = bool(sources.get("enable_non_mond_feeds", False))
     mond_posts = [post for account in sources.get("mond", [])
                   for post in read_json(account_paths(account["username"]).archive, [])]
-    feed_posts = read_json(FEED, []) if enable_non_mond else []
+    feed_posts = []
     posts = sashihara_posts(mond_posts, feed_posts)
     rows = [post for post in posts if post_url(post["url"]) not in known][:20]
     if not rows:

@@ -53,7 +53,7 @@ def sashihara_posts(mond, feed):
                 "title": post["question"], "text": post["answer"],
             }
     for post in feed:
-        if post.get("group") == SASHIHARA_GROUP and post.get("url"):
+        if post.get("source_type") == "Mond" and post.get("group") == SASHIHARA_GROUP and post.get("url"):
             rows.setdefault(post_url(post["url"]), {
                 "url": post["url"], "source": post["source_name"], "date": feed_date(post),
                 "title": post["title"], "text": post["snippet"],

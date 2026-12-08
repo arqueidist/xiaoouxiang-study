@@ -1,13 +1,14 @@
 # AGENTS.md — 个人日语学习与追星吃瓜自动化项目（`xiaoouxiang-study`）
 
-> 本文件为 Antigravity 与 Codex 共用的项目长期记忆与协作规范。任何新会话接入 `H:\gachi` 时，请先阅读并严格遵守本文件。
+> 本文件为 Antigravity 与 Codex 共用的项目长期记忆与协作规范。任何新会话接入 `H:\gachi\xiaoouxiang-study` 时，请先阅读并严格遵守本文件。
 
 ---
 
 ## 一、项目基本信息与环境
 
 - **项目定位**：抓取日本饭圈匿名提问箱 Mond（主源：`https://mond.how/tomoko_equall`，聚焦指原系女团尤其是 `≠ME`），用于学习地道日语（饭圈黑话 + SNS 高频口语）并追踪偶像本人的性格/营业反差，最终打包为手机端单手浏览的静态 PWA 网页。
-- **本地工作目录**：`H:\gachi`
+- **本地工作目录**：`H:\gachi\xiaoouxiang-study`
+- **共享依赖目录**：`H:\gachi\software\` 和 `H:\gachi\model\` 仍原地保留在 `H:\gachi\`，供其他项目使用。
 - **Python 虚拟环境**：`.\.mond-venv\Scripts\python.exe`
 - **GitHub 仓库**：`https://github.com/arqueidist/xiaoouxiang-study`（默认分支 `main`）
 - **线上手机端 PWA**：`https://arqueidist.github.io/xiaoouxiang-study/`
@@ -34,7 +35,7 @@
 
 ---
 
-## 三、代码架构与核心文件（`H:\gachi`）
+## 三、代码架构与核心文件（`H:\gachi\xiaoouxiang-study`）
 
 ### 抓取层
 - `mond_crawler.py`：通过 Mond 公开 GraphQL 接口增量抓取（连续遇到 5 条已存帖子自动停止，支持 `--full` 全量，含 Playwright 兜底）。
@@ -61,7 +62,7 @@
 
 ### 1. 分工原则
 - **Antigravity（项目总管 / 吃瓜与日语分析搭档 / 架构师）**：
-  - 直接阅读 `H:\gachi` 代码与数据；
+  - 直接阅读 `H:\gachi\xiaoouxiang-study` 代码与数据；
   - 按四步顺序分析新抓回来的 Mond 生肉帖子（讲瓜 → 拆词 → 更档案 → 生成 `patch.json`）；
   - 设计新功能或排查 Bug；
   - 执行本地脚本测试、运行 `merge_patch.py` 和 `build_site.py`；
@@ -74,3 +75,10 @@
 - 云端 GitHub Actions 每天早晚会自动抓取新的 Mond 帖子并提交到 `main` 分支。
 - **每次准备修改代码、合并 `patch.json` 或下发推送指令前，必须先提醒/指挥 Codex 拉取并同步远端 `main` 的最新数据（尤其是 `data/mond_tomoko_equall.json`、`data/gossip_feed.json`、`data/update.json` 等）**，严禁用本地旧数据直接覆盖远端新抓的帖子。
 - **严禁提交无关或临时文件进 Git**：不要提交 `.mond-venv/`、`logs/`、临时 `patch.json`，以及本地个人媒体目录（如 `model/`、`raw/`、`software/`、`sub/`、`图片/`、`熟肉/`、`直拍/`、`糯米/` 等）。
+
+---
+
+## Git 操作与跨项目依赖
+
+- 未经作者明确指令，禁止自动执行 `git commit`、`git checkout`、`git reset`、`git rebase`。 按上文同步远端数据时，同样遵守这条操作授权边界。
+- `H:\gachi\software\` 和 `H:\gachi\model\` 内供其他项目使用的本地依赖保持原地。在 `xiaoouxiang-study` 任务中，禁止清理、移动这些依赖或将其纳入 Git 跟踪。
