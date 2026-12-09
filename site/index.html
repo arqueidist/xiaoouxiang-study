@@ -63,7 +63,7 @@
           </div>
           <label class="switch-row unknown-switch"><span>仅看含未掌握词</span><input id="unknown-only" type="checkbox" role="switch"></label>
         </form>
-        <p id="result-label" class="reader-status" aria-live="polite"></p>
+        <p id="result-label" class="reader-status" aria-live="polite" tabindex="-1"></p>
         <div id="post-card" class="card post-card" hidden>
           <div class="post-meta" id="post-meta"></div>
           <article>
@@ -81,7 +81,7 @@
         <div id="no-post" class="card empty" hidden></div>
         <div id="reader-actions" class="action-row" hidden>
           <button id="previous" type="button" class="secondary">上一条</button>
-          <button id="next" type="button" class="primary">随机下一条</button>
+          <button id="next" type="button" class="primary">下一条</button>
         </div>
       </section>
 
@@ -122,6 +122,7 @@
       <button type="button" id="close-definition" aria-label="关闭词义">×</button>
     </div>
     <p id="definition-meaning"></p>
+    <button type="button" id="definition-progress" class="secondary"></button>
   </aside>
 
   <dialog id="sync-sheet" class="sync-sheet card" aria-labelledby="sync-title">
@@ -159,7 +160,7 @@
           <button type="button" id="export-select-100" class="secondary export-chip">最新 100 条</button>
           <button type="button" id="export-select-all" class="secondary export-chip">当前范围全选</button>
           <button type="button" id="export-select-members" class="secondary export-chip">仅含成员</button>
-          <button type="button" id="export-clear" class="secondary export-chip">清空</button>
+          <button type="button" id="export-clear" class="secondary export-chip">清空全部</button>
           <span id="export-selected-count" class="export-count" aria-live="polite"></span>
         </div>
         <div id="export-list" class="export-list" role="group" aria-label="待精读新帖列表"></div>

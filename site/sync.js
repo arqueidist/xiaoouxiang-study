@@ -211,88 +211,114 @@
   byId("build-time").textContent = payload.build_time.label;
   byId("build-time").dateTime = payload.build_time.iso;
   byId("sync-mond-count").textContent = `${posts.length} 条`;
-  const pendingItems = Array.isArray(payload.pending_items) ? [...payload.pending_items] : [];
   const copyPending = byId("copy-pending");
   if (copyPending) {
     const range = byId("export-range"), from = byId("export-date-from"), to = byId("export-date-to");
     const source = byId("export-source");
     const list = byId("export-list"), fallback = byId("copy-fallback"), status = byId("copy-status");
     const selected = new Set();
-    const postByUrl = new Map(posts.map(post => [post.url, post]));
-    const sourceName = item => item.source_name || item.source?.replace(/^Mond · /, "") || "tomoko_equall";
+    const pendingByUrl = new Map();
+    for (const post of posts) {
+      if (!post.url) continue;
+      const key = learningUrl(post);
+      if (pendingByUrl.has(key)) continue;
+      const stamp = post.created_at?.trim() || "";
+      const date = Date.parse(/[zZ]$|[+-]\d{2}:?\d{2}$/.test(stamp) || !stamp.includes("T") ? stamp : stamp + "Z");
+      const local = Number.isFinite(date) ? new Date(date + 8 * 3600000).toISOString() : "";
+      const label = local ? local.slice(0, 16).replace("T", " ") : "日期不详";
+      pendingByUrl.set(key, {
+        key, post, date, day: local.slice(0, 10), label,
+        account: post.source_name || "tomoko_equall"
+      });
+    }
+    const candidates = [...pendingByUrl.values()];
     if (source) {
-      const accounts = [...new Set([...availableMondAccounts, ...pendingItems.map(sourceName)])];
+      const accounts = [...new Set([...availableMondAccounts, ...candidates.map(item => item.account)])];
       byId("export-source-filter").hidden = accounts.length <= 1;
       source.append(...accounts.map(account => new Option(account, account)));
     }
     let visible = [];
-    const fullText = item => {
-      const post = postByUrl.get(item.url);
-      return [post?.question || item.title || "", post?.answer || item.text || ""];
-    };
+    let pending = [];
     const format = items => {
-      const lines = [`# 近期 Mond 新帖 · 待精读（已选 ${items.length} 条）`, "",
+      const lines = [`# Mond 帖子 · 待精读（已选 ${items.length} 条）`, "",
         "请按固定四步顺序分析（先讲瓜 → 再拆词 → 更新成员档案 → 最后给 JSON 代码块）。只记录偶像本人。", "现有团名必须准确使用：≠ME 现役、选秀候选生（名無しのシンデレラ）、姐妹团小瓜。", "词库 category 只能是 饭圈黑话 或 SNS高频词。只输出有内容的项目，不能输出空补丁；日期须为有效 YYYY-MM-DD；notes 键须为原帖完整 http(s) URL。", 'patch.json 精确结构：{"vocab":[{"word":"词","reading":"读音","meaning":"中文含义","category":"饭圈黑话"}],"profiles":[{"group":"≠ME 现役","name":"成员姓名","aliases":["别名"],"bio":"新成员初始简介（可选）","update":{"date":"2026-01-01","text":"更新内容"}}],"notes":{"https://example.com/post":{"zh_summary":"中文摘要","gossip_point":"瓜点（可为空字符串）","study_worthy":true}}}。aliases 和 bio 可省略。顶层只允许 vocab、profiles、notes。', ""];
-      items.forEach((item, i) => lines.push(`## ${i + 1}. ${item.source} · ${item.date_full}`, "", `原帖 URL：${item.url}`, "", ...fullText(item).flatMap(text => [text, ""])));
+      items.forEach((item, i) => {
+        const date = item.day ? `${item.label}（北京时间）` : item.label;
+        lines.push(`## ${i + 1}. Mond · ${item.account} · ${date}`, "", `原帖 URL：${item.post.url}`,
+          "", item.post.question, "", item.post.answer, "");
+      });
       return `${lines.join("\n").trimEnd()}\n`;
     };
     const refreshStatus = () => {
-      const chosen = visible.filter(item => selected.has(item.url));
-      byId("export-selected-count").textContent = `已选 ${chosen.length} / 当前范围 ${visible.length} 条（约 ${chosen.length ? format(chosen).length : 0} 字）`;
-      copyPending.disabled = !chosen.length;
-      copyPending.textContent = `📋 复制已选帖子（${chosen.length} 条）`;
+      const inView = visible.filter(item => selected.has(item.key)).length;
+      let characters = 0;
+      for (const key of selected) {
+        const { post } = pendingByUrl.get(key);
+        characters += post.question.length + post.answer.length;
+      }
+      const length = selected.size ? ` · 原文约 ${characters.toLocaleString()} 字` : "";
+      byId("export-selected-count").textContent = `共选 ${selected.size} 条 · 当前范围 ${inView}/${visible.length} 条${length}`;
+      copyPending.disabled = !selected.size;
+      copyPending.textContent = `📋 复制已选帖子（${selected.size} 条）`;
     };
     const inRange = item => {
       if (range.value === "all") return true;
-      if (range.value === "custom") return Boolean(item.date_day) && (!from.value || item.date_day >= from.value) && (!to.value || item.date_day <= to.value);
-      return item.date_ts != null && item.date_ts >= Date.now() - Number(range.value) * 86400000 && item.date_ts <= Date.now();
+      if (range.value === "custom") return Boolean(item.day) && (!from.value || item.day >= from.value) && (!to.value || item.day <= to.value);
+      return item.date >= Date.now() - Number(range.value) * 86400000 && item.date <= Date.now();
     };
     const render = () => {
       byId("export-custom-dates").hidden = range.value !== "custom";
-      const uncurated = pendingItems.filter(item => patchBridge.notes.get(patchBridge.url(item.url))?.source !== "curated");
-      visible = uncurated.filter(item => inRange(item) && (!source?.value || sourceName(item) === source.value));
-      byId("export-summary").textContent = `📋 选帖导出（待精读 ${uncurated.length} 条）`;
-      selected.clear();
-      list.replaceChildren();
+      pending = candidates.filter(item => notes.get(item.key)?.source !== "curated");
+      visible = pending.filter(item => inRange(item) && (!source?.value || item.account === source.value));
+      byId("export-summary").textContent = `📋 选帖导出（待精读 ${pending.length} 条）`;
+      for (const key of selected) if (notes.get(key)?.source === "curated") selected.delete(key);
+      const rows = document.createDocumentFragment();
       for (const item of visible) {
         const row = element("label", "export-item"), input = document.createElement("input");
         input.type = "checkbox";
-        input.addEventListener("change", () => { if (input.checked) selected.add(item.url); else selected.delete(item.url); fallback.hidden = true; status.textContent = ""; refreshStatus(); });
+        input.checked = selected.has(item.key);
+        input.addEventListener("change", () => { if (input.checked) selected.add(item.key); else selected.delete(item.key); fallback.hidden = true; status.textContent = ""; refreshStatus(); });
         const body = element("span", "export-item-body"), meta = element("span", "export-meta");
-        meta.append(element("span", "export-date", item.date_label));
-        const account = sourceName(item);
+        meta.append(element("span", "export-date", item.label));
+        const account = item.account;
         if (account !== "tomoko_equall") {
           meta.append(element("span", "export-badge mond-source", account));
-          if (item.matched_keywords?.length) {
-            meta.append(element("span", "keyword-badge", `命中：${item.matched_keywords[0]}`));
+          if (item.post.matched_keywords?.length) {
+            meta.append(element("span", "keyword-badge", `命中：${item.post.matched_keywords[0]}`));
           }
         }
-        if (item.is_recent) meta.append(element("span", "export-badge export-badge-recent", "近7天"));
-        if (item.has_api_note) meta.append(element("span", "export-badge", "已 AI 初译"));
-        for (const name of (item.tags || []).slice(0, 3)) meta.append(element("span", "export-badge export-badge-member", name));
-        const preview = element("span", "export-preview", item.title || ""); preview.lang = "ja";
-        body.append(meta, preview); row.append(input, body); list.append(row);
-        input.dataset.url = item.url;
+        if (item.date >= Date.now() - 7 * 86400000 && item.date <= Date.now()) meta.append(element("span", "export-badge export-badge-recent", "近7天"));
+        if (notes.get(item.key)?.source === "api") meta.append(element("span", "export-badge", "已 AI 初译"));
+        for (const id of item.post.tags.slice(0, 3)) {
+          const member = members.get(id);
+          if (member) meta.append(element("span", "export-badge export-badge-member", member.name));
+        }
+        const preview = element("span", "export-preview", item.post.question || item.post.answer); preview.lang = "ja";
+        body.append(meta, preview); row.append(input, body); rows.append(row);
+        input.dataset.key = item.key;
       }
+      if (!visible.length) rows.append(element("p", "empty", "这个范围内没有待精读帖子。"));
+      list.replaceChildren(rows);
       fallback.hidden = true; status.textContent = ""; refreshStatus();
     };
-    const choose = items => {
-      selected.clear(); items.forEach(item => selected.add(item.url));
-      list.querySelectorAll("input[type=checkbox]").forEach(input => { input.checked = selected.has(input.dataset.url); });
+    const choose = (items, clearAll = false) => {
+      if (clearAll) selected.clear();
+      else for (const item of visible) selected.delete(item.key);
+      for (const item of items) selected.add(item.key);
+      list.querySelectorAll("input[type=checkbox]").forEach(input => { input.checked = selected.has(input.dataset.key); });
       fallback.hidden = true; status.textContent = ""; refreshStatus();
     };
-    byId("export-summary").textContent = `📋 选帖导出（待精读 ${pendingItems.length} 条）`;
-    if (!pendingItems.some(inRange)) range.value = "all";
+    if (!candidates.some(item => inRange(item) && notes.get(item.key)?.source !== "curated")) range.value = "all";
     [range, from, to, source].forEach(control => control?.addEventListener("change", render));
     [20, 50, 100].forEach(n => byId(`export-select-${n}`).addEventListener("click", () => choose(visible.slice(0, n))));
     byId("export-select-all").addEventListener("click", () => choose(visible));
-    byId("export-select-members").addEventListener("click", () => choose(visible.filter(item => item.tags?.length)));
-    byId("export-clear").addEventListener("click", () => choose([]));
+    byId("export-select-members").addEventListener("click", () => choose(visible.filter(item => item.post.tags.length)));
+    byId("export-clear").addEventListener("click", () => choose([], true));
     document.addEventListener("mond-patches-changed", render);
     render();
     choose(visible.slice(0, 20));
     copyPending.addEventListener("click", async () => {
-      const chosen = visible.filter(item => selected.has(item.url));
+      const chosen = pending.filter(item => selected.has(item.key));
       if (!chosen.length) return;
       const text = format(chosen); fallback.hidden = true;
       try { await navigator.clipboard.writeText(text); status.textContent = `已复制 ${chosen.length} 条选中帖子，可直接粘贴给 AI 精读。`; }
