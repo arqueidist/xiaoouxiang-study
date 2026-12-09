@@ -2,7 +2,267 @@
 
 ---
 
-### #1 | 2026-12-08 | <https://mond.how/topics/vecgc92rh3m7hcr/6v1t5pt9di22u9p>
+### #1 | 2026-12-09 | <https://mond.how/topics/9t4hppi98rcb4mc/8uiih7ar3ee7j2h>
+
+**Q:** 逆にともこアカウントが、本垢の知り合いに絡まれた場合どう思ってる？w
+
+**A:** 熱量持って現場通ってるなーって私が思ってるオタクで絡んできた事まだ一度もないんだよね ピキる人って多分「お金使ってるオタクが偉いんですか？」「在宅も好きな気持ちは同じです！」の誰おまみたいな雑魚ばっかなんだよね
+
+---
+
+### #2 | 2026-12-09 | <https://mond.how/topics/xc3k817q1efqizv/7kuiafxsrwmo9do>
+
+**Q:** 見れば見るたび、宮野ちゃんが今までのノイミーに一人も居なかったもきゅんの相方感凄くて笑いそうになる
+
+
+
+
+**A:** すごいよねあの子 喝采パレード繰り返し観てるw
+
+---
+
+### #3 | 2026-12-09 | <https://mond.how/topics/0lhxavtiiltugfw/kbgdqdv0lxg6gfl>
+
+**Q:** 中途半端なオタク(接触なし、ライブのみくらいですか？)を失って、新メンで得られる新規のオタクってそんなに多いかな？
+
+**A:** 新メンで流入増えるなんて期待してないよ(^ ^)そんな簡単に増えるわけないでしょwオーディションなくても着実にファンは増えてるんだよ 失うもなにもいなかった奴が降りる宣言してそうですかどうぞでしかない(^ ^)害悪オタが炙り出されて丁度いいじゃんw
+
+---
+
+### #4 | 2026-12-09 | <https://mond.how/topics/wmpr8y2dx43ped6/j6a15sp4aim81ys>
+
+**Q:** ともこさんは捨てアカだから何でも言えると思いますが本アカでff外から絡まれたときってどうしてますか？
+
+**A:** 自分より格下に何言われても気にならない(^ ^)刺さったならごめんくらいw
+
+---
+
+### #5 | 2026-12-09 | <https://mond.how/topics/8jc0chd3bcjmd3m/9hrzhep5tvwx6k9>
+
+**Q:** ファン歴が長い方が偉いんですか？
+
+**A:** ファン歴が長い人はその分グループを見てるしメンバーと過ごした時間も圧倒的に異なるわけね。偉い偉くないの話以前に、同じ土俵にすらいない。その人達に対して上澄みをすくっただけの奴が発言権ないよね。
+
+---
+
+### #6 | 2026-12-09 | <https://mond.how/topics/gaa291696zav8ss/8qrjc1kczm6y6uc>
+
+**Q:** 発表時は反対派でしたが、現メンの覚悟に触れて信じてみようと受け入れたオタクです。風当たりは強いかもしれないけど、新メンはPに認められたんだから、自信持って胸張って努力しなさいという気持ちで見てます。
+
+**A:** 卒業がどうこうメンバーの本当の気持ちはどうこうメンバーにもグループにも向き合う事なく在宅で虚言吐いてるだけの無価値な人間はこの質問者を見習おう。
+
+---
+
+### #7 | 2026-12-09 | <https://mond.how/topics/j5za7anp625gjzq/iy92k09leehhgig>
+
+**Q:** しょうもないオタクが消えて新メンも割と良さげな子達が決まって割とこれから面白くなりそうって思ってるの自分だけなのかなって思ってます
+
+**A:** 今まで誰の目にも付かなかった端数が現場に通ってるオタクと全く真逆の解釈をSNSで声デカく言ってるから目立つだけで消えるも何も元から居なかったのと同じ(^ ^)
+
+---
+
+### #8 | 2026-12-09 | <https://mond.how/topics/0n4t6mhfhkg0aih/ijj9rdy9xrkenoj>
+
+**Q:** 私も推しだけいれば良いと思っていたのですが新メン多すぎて既存曲ですら歌割り絶対減るの確定でガチ萎えなんですけどともこさんはそこはどのように考えてますか？
+
+**A:** 私は歌割りになーんのこだわりもない それで推しが否定された事にはならないし 推しが悲しい気持ちになるのは分かるけどオタクが騒ぐ意味が分からない 一緒にマイナスな気持ちになってどうすんの
+
+---
+
+### #9 | 2026-12-09 | <https://mond.how/topics/r3aybr743ve7haa/r3wo7gu7k08p494>
+
+**Q:** 既存メンのヲタクで輝けなかった()雑魚が新メンの古参とかオキニとか狙いに行くんだろうなあって冷笑してるよ
+
+**A:** まぁそれはノイに限らずどこでもあるwそういう奴に限って気に入られることなく他のオタクな負けるんだけどね(^ ^)メンバー変えても同じことの繰り返し
+
+---
+
+### #10 | 2026-12-09 | <https://mond.how/topics/z5wfmt3c4qp0dsl/y0o1fau0ezqx6kd>
+
+**Q:** 表では言えないのでここで
+
+ノイミーに足りないのは歌唱力とか言って既存メンが叩かれたりしてたのに、即戦力を求めているはずのオーディションで歌唱力が足りない人が合格してるのが腑に落ちない
+
+**A:** 歌唱力は重要な要素の一つであって全てでは無いと思うよ。それ以外の要素で(歌唱力以上に)目を惹くものがあった、それだけだと思う。
+
+---
+
+### #11 | 2026-12-09 | <https://mond.how/topics/ovl455zni7i2368/och0wlwlrygyeum>
+
+**Q:** 吉野は絶対受かると思ってたので少数派なのずっと疑問でした。誰が何と言おうとビジュは文句ないので絶対顔バズします
+
+**A:** 顔が良いのは認めます 黒髪にしなさい。
+
+---
+
+### #12 | 2026-12-09 | <https://mond.how/topics/96uprvzcsu1dhco/vjckfedhzi8664x>
+
+**Q:** 「≒は今勢いがある」
+
+個人的にはニアジョイが好きだからこそもっとじっくり力をつけて大きくなってほしいと思っています。≒ももちろん見えないとこでの努力や苦労もあるのでしょうが、正直、イコラブノイミーの恩恵を受けれる姉妹グループでありデビューから5年経たずでこのままいくとボロが出そうです。はっきり言ってパフォはoons.aid.ozw辺りの歌以外はかなり過大評価だとも思います。
+
+あと最後に個人的に気に食わないこと言うと
+
+＝≠からの移民ほんとにうっとうしいです
+
+**A:** 熱量あるのは分かったけど自分のグループのメンバーを自分達が肯定してあげないと誰が肯定するの。移民が鬱陶しいは同じだけどイノジ全部好きです！みたいな推し活層(笑)って多いしニアジョイのオタクの8割は元々イコノイのオタクでしょ。
+
+---
+
+### #13 | 2026-12-09 | <https://mond.how/topics/wrtkufu25lg5fys/dnruyko12jxxv1z>
+
+**Q:** 萌子がはっきり候補生を叩くなって言ってんのに候補生叩きしてんの萌子オタ率高いのはどういうお笑い？
+
+**A:** そんなに蟹沢のオタク多いかな？「本当はメンバーも納得いってないはず！見てればわかる！運営がいうことを全て受け入れるのか」みたいな正義マンごっこしてる痛いオタクたまに見かけるけどそういう化石みたいな奴ら欅坂で絶滅したのかと思ったw
+
+---
+
+### #14 | 2026-12-09 | <https://mond.how/topics/w3hm4o3o82qldyd/qqt8jes5h0reyjz>
+
+**Q:** 分かる、その子がいるグループだから推すし、その子が叶えたい夢だから応援するだけ。
+
+**A:** これの2
+
+---
+
+### #15 | 2026-12-09 | <https://mond.how/topics/jhauggd6oskquwz/bqojswjkob9goif>
+
+**Q:** 降りてるオタクまともに現場行ってないような奴ばかりで笑える。ゆーてライブしか行かずに対面に金落としてないじゃないか
+
+SNSってそういうオタクほど声がデカイから困るんだよな、推しメンにも届くじゃんあんな投稿😮‍💨
+
+**A:** 降りるって何から降りるのか本当に聞きたいwwwwwwwwwww推しに認知すらされてないから無敵なんだよ(^ ^)ちゃんと推してれば普通そういう思考になるからwwwwwwwwwww
+
+---
+
+### #16 | 2026-12-09 | <https://mond.how/topics/ulz023fle8k4xnr/mrxpc9zhdmn2q65>
+
+**Q:** 鈴木推しなのですが、何故か鈴木が卒業するフラグだって騒がれていて大変不快です。ミュートする手が捗ります。
+
+TikTokフォローしてなかったのも全然やりそうだし笑笑、サムネも11人順番なの見れば分かる笑笑
+
+**A:** 鈴木がインスタとかSNSフォローしないタイプなのちゃんと推してれば分かるのにね 何も知らないファンでも無い奴らが騒いでてこういう奴らがメンバーに負荷かけたり追い込んだりするんだろうなーって思った
+
+---
+
+### #17 | 2026-12-09 | <https://mond.how/topics/ug6qzyovs53qxox/ombd23xpy5hcy5b>
+
+**Q:** ノイがオーデ関連で荒れると、自分はジョイにいったからもう関係ない、「ジョイのCDTV楽しみ🎶」みたいに謎にアピールしてる奴ほどアイコンとbioにノイの推し残したままだったりして、未練タラタラで本当にウザい
+
+自分が降りたら推しが悲しんでくれると勘違いしてるのかな？さっさと降りろよ
+
+**A:** 主現以外の話題に触れたり色んなメンバーの話題にクビ突っ込んでる奴って薄っぺらい奴多いよね。そういう奴ってそれぞれを主現としてるオタクから認められてなさそう。ともがみとか。
+
+---
+
+### #18 | 2026-12-09 | <https://mond.how/topics/stgpg59j4cwqd6c/kchz6kr5w78mth5>
+
+**Q:** オーディションの結果を受けて推し降りるって言ってる人がそこそこいてそれくらいのメンバー、グループ愛なんだーって思った。君たちがいなくなるおかげで前より券取りやすくなるしこっちからしたら感謝でしかない
+
+**A:** 本当に好きだったらその程度じゃ降りないし降りられないよね(^ ^)オタクが原因で辞めるとか言ってる敗北者と同じ(^ ^)推し活の方々って感じ
+
+---
+
+### #19 | 2026-12-09 | <https://mond.how/topics/p72gapzytgtidbf/duby5mihh0yfy7g>
+
+**Q:** 基本どのライブでも自分がチケ当たってん他の人外れてるの見た時は雑魚乙っ思ってます。文句言おうと運のないお前が悪い。と東京ドーム1日目有券から
+
+ナゴヤドーム無券なのは俺の運が悪い雑魚だから。このマインドだとTwitterが面白くて仕方ない
+
+**A:** 私もそのマインド。落ちるような奴が悪い。お前が呼ばれてないだけ。
+
+---
+
+### #20 | 2026-12-09 | <https://mond.how/topics/7yny7ovirbnzunw/cudxltdykkdzkyv>
+
+**Q:** オリジナル≠MEが好きだった→わかる
+
+新メンが入ったことでそれが崩れる→分からない
+
+これ、私の感覚ズレてます？
+
+オーディションの開催が良かったのかとか、推してた子がメンバーになれなくて残念とかは個人の考えがあるのでわかるんですけど、新メンが入る＝ダメになるって発想が分からないんですよね。
+
+寧ろ、新メンとの絡みが増えたりする関係で、新たな1面見れるかもしれないじゃないですか笑
+
+なんか、ヘンテコでおもろいユニット曲出るかもしれないじゃないですか笑
+
+まぁ、キャラ被りで立ち位置食われるかもしれないですけど、それとこれとは別の話なわけで笑
+
+
+
+
+**A:** 12人(11人)のノイミーが好きとか言ってる奴空っぽな奴が多いしX見たら大体中途半端な推し方してる奴しかいない(^ ^)
+
+---
+
+### #21 | 2026-12-09 | <https://mond.how/topics/rmnrdu6cfgq2sqs/emqy6z7j4esasjm>
+
+**Q:** クソガキ感あるアイドル好きなので宮野さんにはクソガキ感持ったままでいてほしいけどやらかさないようにメンバーたちが手網をちゃんと持ってお姉さんしてる所も見れると思うとそこは楽しみ
+
+**A:** 全然自由にしてほしい そういう子がいてもいいじゃん
+
+---
+
+### #22 | 2026-12-09 | <https://mond.how/topics/xm115fc3q5mfqv4/edlstcppdaea94z>
+
+**Q:** 推しのファッションセンスが好きで、推しが着ていた服をつい特定して買ってしまうんですがこれってもしかすると推しからしたらだいぶ鬱陶しいですかね…
+
+**A:** 私服特定垢みたいなのあるけどあれ相当気持ち悪いと思うwストーカーと同じでしょ でも推しが発信してたり個人的に楽しんだりする分には全然いいんじゃない
+
+---
+
+### #23 | 2026-12-09 | <https://mond.how/topics/s65upsy4f92oq75/q0vnfljiioqo9xi>
+
+**Q:** ノイミー降ります😭の方々、大体がラスラス新規の漏れより新規で面白い
+
+**A:** 全員誰お前みたいないてもいなくても良い奴らが降りてライブの当然倍率上がって嬉しい
+
+---
+
+### #24 | 2026-12-09 | <https://mond.how/topics/k9wt5ox7ot6hh7b/krusxr7mcxmqal2>
+
+**Q:** 14ってことはフロントメン2人増えるじゃないですか…新メンがフロントに来ないで欲しいな…って思ってしまいます😭別に序列が全てでは無いとはわかっていますが実力と人気と運営の推しが反映されるのでやっぱり気にしてしまいます…きっと話題性のために最低1人はフロントなんでしょうな…
+
+**A:** 私は全然フロントあると思ってるしもしそうなっても何とも思わないwよく言うけど推しがどこでも推ししか見ないから関係無い(^ ^)むしろ序列っていう言葉使うオタクに嫌悪感ある くだらないなって
+
+---
+
+### #25 | 2026-12-09 | <https://mond.how/topics/6r0ynw8xyl1f5df/8jtxtcjpe2xwhlm>
+
+**Q:** 選ばれた子達が良くないとか言いたいわけじゃないけど流石に矢野ちゃん落ちたのがショックすぎる
+
+菜々風との絡みとか審査の歌割り的に合格確定枠だと思ってた😭マジでノイミー来て欲しかったほんと悔しい
+
+**A:** そういえば昨日「合格した子を下げるな 不合格だった子は上げろ」っての見てそれいいなって思った
+
+---
+
+### #26 | 2026-12-09 | <https://mond.how/topics/y1hb8f8jq62deog/mixlxs7bd11hetu>
+
+**Q:** 個撮に行ってるレベルでお金を落としてる方であれば新規嫌いや運営に文句を言うのも正当化されるのでしょうか。
+
+東ドが完売したことでそのような方の嫌味(?)が流れてきたのでしょうがともこさんはどう思うでしょうか。
+
+**A:** 新規嫌い運営への文句好きにすればいいし自由だと思うけど推しの目につく場所でそれやるの頭悪いなって思う私ならやらないね私の周りでも鍵パカでしてる人はいないな
+
+---
+
+### #27 | 2026-12-08 | <https://mond.how/topics/fs98b2jkx9pb9wd/ken7eyryg3vva7o>
+
+**Q:** 林美澪推しです。
+
+おすすめにたくさん流れてきた自称ノイミーオタクの心ない言葉のせいで悲しいし気分が悪かったです。
+
+ちょっと考えれば、自分が心ない言葉を浴びせてる人にも推してる人がいるってわからないんですかね？
+
+こんな人達の言葉で傷ついて欲しくないので、これからたくさんの愛を伝えていきたいと思いました。
+
+**A:** 菅波推しの亡霊でまだXに張り付いてる奴ノイミーの話してる奴キモい奴多いよな 昨日私のフォロワーの中にも名前変えてくれてありがとうとか言ってる奴いて頭沸いてんのかと思ったわwwwwwお前の居場所もうないのにね
+
+---
+
+### #28 | 2026-12-08 | <https://mond.how/topics/vecgc92rh3m7hcr/6v1t5pt9di22u9p>
 
 **Q:** ともこはさ、今でもちゃんとグループ自体も好き？それとも推しメンのことが好きなだけ？シンプルに気になるから教えてほしい
 
@@ -10,7 +270,7 @@
 
 ---
 
-### #2 | 2026-12-08 | <https://mond.how/topics/ko4pgbd2ebq8wii/hm4max2y8gjvguo>
+### #29 | 2026-12-08 | <https://mond.how/topics/ko4pgbd2ebq8wii/hm4max2y8gjvguo>
 
 **Q:** 指Pは好きですか。
 
@@ -18,7 +278,7 @@
 
 ---
 
-### #3 | 2026-12-08 | <https://mond.how/topics/l0ek7g7o8vcgorb/agtoyq5m1gd45a8>
+### #30 | 2026-12-08 | <https://mond.how/topics/l0ek7g7o8vcgorb/agtoyq5m1gd45a8>
 
 **Q:** 降りてるオタクほんとにお前ら誰みたいな奴らばっかりなのはなにwww
 
@@ -30,7 +290,7 @@
 
 ---
 
-### #4 | 2026-12-08 | <https://mond.how/topics/xo9hgzbulgim6cm/9x3m7kaudqhrzjm>
+### #31 | 2026-12-08 | <https://mond.how/topics/xo9hgzbulgim6cm/9x3m7kaudqhrzjm>
 
 **Q:** 単純な疑問です。新メンが新規引っ張ってこれると思いますか？オーデションは新メンもそうだけど既存メンも気合い入れ直してメディアにも出やすくするための1つだったの思うし、そこまで大きく話題になってないのみると新メンが新規を引っ張ってくるのは難しくないですか？
 
@@ -40,7 +300,7 @@
 
 ---
 
-### #5 | 2026-12-08 | <https://mond.how/topics/q0aejobcl5fm176/w3tfi12b88w6u7u>
+### #32 | 2026-12-08 | <https://mond.how/topics/q0aejobcl5fm176/w3tfi12b88w6u7u>
 
 **Q:** 中村さん応援していたので落ちちゃって残念でした😭
 
@@ -50,7 +310,7 @@
 
 ---
 
-### #6 | 2026-12-08 | <https://mond.how/topics/gqn6cepyr39ztdm/sekict7lwl3y3au>
+### #33 | 2026-12-08 | <https://mond.how/topics/gqn6cepyr39ztdm/sekict7lwl3y3au>
 
 **Q:** 吉野、4次審査は5位通過（呼ばれた順が順位だと思ってます）なのでがんばったなと思いました。指Pが好きそうなセンター顔かつ10代なので離したくなかったのもあると思いますが。でも新入りにしては爪が長すぎるので切ってほしいです。
 
@@ -58,7 +318,7 @@
 
 ---
 
-### #7 | 2026-12-08 | <https://mond.how/topics/g6m68bcku9nepre/5eydigf21fgx5hc>
+### #34 | 2026-12-08 | <https://mond.how/topics/g6m68bcku9nepre/5eydigf21fgx5hc>
 
 **Q:** 林美澪が改名でびっくりです。確かに同じみれいではあるけど別人なのにという気持ちです。配慮してくれたって事なんですかね。
 
@@ -66,7 +326,7 @@
 
 ---
 
-### #8 | 2026-12-08 | <https://mond.how/topics/nfv4kesp4dnktmo/g5m85edqtg7dbr5>
+### #35 | 2026-12-08 | <https://mond.how/topics/nfv4kesp4dnktmo/g5m85edqtg7dbr5>
 
 **Q:** 吉野心春ちゃん、なんかちゃんれのんちゃんに顔似てると思うんですけど指原さんのタイプの系統なんですかね（私も好きです）
 
@@ -74,7 +334,7 @@
 
 ---
 
-### #9 | 2026-12-08 | <https://mond.how/topics/4cbo3osb1uc095h/a1c65cbu4jmojuc>
+### #36 | 2026-12-08 | <https://mond.how/topics/4cbo3osb1uc095h/a1c65cbu4jmojuc>
 
 **Q:** 矢野さんのことどう思ってました？
 
@@ -84,7 +344,7 @@
 
 ---
 
-### #10 | 2026-12-08 | <https://mond.how/topics/glh8ifq0i41fy9c/p4y14nb50d3vlgb>
+### #37 | 2026-12-08 | <https://mond.how/topics/glh8ifq0i41fy9c/p4y14nb50d3vlgb>
 
 **Q:** 新メンオーディション全然嫌だったけど萌子も他のメンバーも頑張って受け入れてるしと思って何とか納得して応援してたのに3人合格で既存メン卒業囁かれてて萌子が卒業したらどうすれば良いと思いますか🥲‎
 
@@ -92,7 +352,7 @@
 
 ---
 
-### #11 | 2026-12-08 | <https://mond.how/topics/8agrx2e7f0jk22x/johx7wpa18tjf4g>
+### #38 | 2026-12-08 | <https://mond.how/topics/8agrx2e7f0jk22x/johx7wpa18tjf4g>
 
 **Q:** 吉野の髪色って、指原に言われて染めたのか自分に言われて染めたのか
 
@@ -102,7 +362,7 @@
 
 ---
 
-### #12 | 2026-12-08 | <https://mond.how/topics/4k8t3am97ho0bv6/c4xjhf2avymhlnj>
+### #39 | 2026-12-08 | <https://mond.how/topics/4k8t3am97ho0bv6/c4xjhf2avymhlnj>
 
 **Q:** 成石亜里紗落ちてつらいよー😭😭😭😭
 
@@ -110,7 +370,7 @@
 
 ---
 
-### #13 | 2026-12-08 | <https://mond.how/topics/bgpezu8wa4b3jei/cfxr99xbj75pwvi>
+### #40 | 2026-12-08 | <https://mond.how/topics/bgpezu8wa4b3jei/cfxr99xbj75pwvi>
 
 **Q:** 自称ノイミーファン（笑）減ってもそれ以上に3人が新規拾ってくるから
 
@@ -120,7 +380,7 @@
 
 ---
 
-### #14 | 2026-12-08 | <https://mond.how/topics/dnymw5a215v69bn/0pgmpwcj9i46qoy>
+### #41 | 2026-12-08 | <https://mond.how/topics/dnymw5a215v69bn/0pgmpwcj9i46qoy>
 
 **Q:** メンバーが前向いてるのにオタクが駄々こねて足引っ張るの本当に情けないし失礼だと思うし、新体制での活動も楽しみになってきた♩
 
@@ -130,7 +390,7 @@
 
 ---
 
-### #15 | 2026-12-08 | <https://mond.how/topics/c91nffmcg41ignw/hog4024n7eeobsz>
+### #42 | 2026-12-08 | <https://mond.how/topics/c91nffmcg41ignw/hog4024n7eeobsz>
 
 **Q:** この前まで現メンバーがされてたような批判と強い言葉がもう新メンバーにいってて見てられないです。しかも現オタクから。
 
@@ -140,7 +400,7 @@
 
 ---
 
-### #16 | 2026-12-08 | <https://mond.how/topics/8hvimem5ip2hp5i/5gsi3q9iyxma9g7>
+### #43 | 2026-12-08 | <https://mond.how/topics/8hvimem5ip2hp5i/5gsi3q9iyxma9g7>
 
 **Q:** 降りましたアピしてるオタク(笑)もいるけど、俺みたいにファイナルの結果を受けてFC入ったオタク(にわか)もいるから、去る者追わずでノイオタ頑張ろうな😇
 
@@ -148,7 +408,7 @@
 
 ---
 
-### #17 | 2026-12-07 | <https://mond.how/topics/qdpmrrekyacdno8/3gcxna4ssqnex7g>
+### #44 | 2026-12-07 | <https://mond.how/topics/qdpmrrekyacdno8/3gcxna4ssqnex7g>
 
 **Q:** 蟹沢冨田どちら推しとは言いませんが、ツアー全通･リリイベ全箇所•スペイベ最前･個撮数回行っている程度には推しメンのことが好きで一生懸命追っています。そのうえで"ちょこもなか"もちゃんと好きです。「本当に心の底から好き」の定義とは一体何なのでしょうか？？何故オタクって自分とは違う価値観を持っているオタクが邪道という考えに至るのでしょうか？（「〇〇なのは私だけ？笑」みたいなキモ構文も然り）
 
@@ -156,7 +416,7 @@
 
 ---
 
-### #18 | 2026-12-07 | <https://mond.how/topics/dddn7sd8plt4zvl/k2woduzfk2c1kcb>
+### #45 | 2026-12-07 | <https://mond.how/topics/dddn7sd8plt4zvl/k2woduzfk2c1kcb>
 
 **Q:** イコさん、正味もう練り歩きできる規模感でライブしないと思ってるけど自分は結構あり派です。
 
@@ -168,7 +428,7 @@
 
 ---
 
-### #19 | 2026-12-07 | <https://mond.how/topics/3zg5m01g3i99qyo/0f5mrc8z9qx6r50>
+### #46 | 2026-12-07 | <https://mond.how/topics/3zg5m01g3i99qyo/0f5mrc8z9qx6r50>
 
 **Q:** しおみるみたいにただの仲良しコンビみたいな感じだったらよかったのに、ちょこもなかは運営陣からのこう言う百合営業が好きなんだろ？って感じかひしひしと伝わってきて辛いです。なんでこんな売り方にしてしまったんだ😭
 
@@ -176,7 +436,7 @@
 
 ---
 
-### #20 | 2026-12-07 | <https://mond.how/topics/cng56ha4ryst124/3r2iu165y07nru1>
+### #47 | 2026-12-07 | <https://mond.how/topics/cng56ha4ryst124/3r2iu165y07nru1>
 
 **Q:** knsw tmtのTOレズばっかりだし💧
 
@@ -184,7 +444,7 @@
 
 ---
 
-### #21 | 2026-12-07 | <https://mond.how/topics/61i9y75awigl7lk/ml42s0ro8b1s7bi>
+### #48 | 2026-12-07 | <https://mond.how/topics/61i9y75awigl7lk/ml42s0ro8b1s7bi>
 
 **Q:** いまのニアジョイ人気順どんな感じだと思います？山田逢田らへんが追い上げてきてますよね。
 
@@ -192,7 +452,7 @@
 
 ---
 
-### #22 | 2026-12-07 | <https://mond.how/topics/aq15xhu9eyba5km/5wid545wdelmm3j>
+### #49 | 2026-12-07 | <https://mond.how/topics/aq15xhu9eyba5km/5wid545wdelmm3j>
 
 **Q:** 新メンについて表では前向きポストしてるし推しがいる限りノイミーが好きだからついていく決心はしたけどやっぱり心の奥底では全力で歓迎できてない自分がいて嫌です。受け入れたつもりなのにいつまでたっても本心で前向けてはないんだなと…どうせ少ししたらちゃんと応援できてるんでしょうけど
 
@@ -200,7 +460,7 @@
 
 ---
 
-### #23 | 2026-12-07 | <https://mond.how/topics/g8w3s3w2c97vmti/ykchq3jmwyscas4>
+### #50 | 2026-12-07 | <https://mond.how/topics/g8w3s3w2c97vmti/ykchq3jmwyscas4>
 
 **Q:** 本当に心の底から冨田or蟹沢のことが好きだったら"ちょこもなか"という概念なんて反吐が出るほど嫌だと思うんですよね。該当メンバー推しですが、ひとりのアイドルとしては当然どちらも好きだけどその概念は一生無理
 
@@ -208,7 +468,7 @@
 
 ---
 
-### #24 | 2026-12-07 | <https://mond.how/topics/uffgmtfh046m29k/42675iw5sidsm6o>
+### #51 | 2026-12-07 | <https://mond.how/topics/uffgmtfh046m29k/42675iw5sidsm6o>
 
 **Q:** ここで聞くことじゃないかもしれなくてすみません、ツーショの見つめ合いってこちらからお願いしていいものなのでしょうか？いつも烏滸がましい・・・と思い正面だけど次回こそ見つめ合いしたいです
 
@@ -218,7 +478,7 @@
 
 ---
 
-### #25 | 2026-12-07 | <https://mond.how/topics/p0xql4a8sfx93uc/aecean4iwh79nm9>
+### #52 | 2026-12-07 | <https://mond.how/topics/p0xql4a8sfx93uc/aecean4iwh79nm9>
 
 **Q:** 新メン発表直前ですが今の気持ち教えてください
 
@@ -226,7 +486,7 @@
 
 ---
 
-### #26 | 2026-12-07 | <https://mond.how/topics/ndjbhwt895y15qu/a03vfr8txy573ks>
+### #53 | 2026-12-07 | <https://mond.how/topics/ndjbhwt895y15qu/a03vfr8txy573ks>
 
 **Q:** szk新規です。対面応募したいですが可愛い子のレポと差がありそうで緊張します。szk推しってホビ垢女子が多いですか？
 
@@ -234,7 +494,7 @@
 
 ---
 
-### #27 | 2026-12-07 | <https://mond.how/topics/vqgyndfk1shvncx/v4fssh7ty80ax2x>
+### #54 | 2026-12-07 | <https://mond.how/topics/vqgyndfk1shvncx/v4fssh7ty80ax2x>
 
 **Q:** リリイベで枚数載せるのってどう思いますか？
 
@@ -242,7 +502,7 @@
 
 ---
 
-### #28 | 2026-12-07 | <https://mond.how/topics/f7f6zyjyixoero4/7fsd0qctd5gn0w5>
+### #55 | 2026-12-07 | <https://mond.how/topics/f7f6zyjyixoero4/7fsd0qctd5gn0w5>
 
 **Q:** ちょこもなか推しのオタクが虫唾が走るほど嫌いです。どちらのことも変なフィルター越しに妄想の消費対象としてしか見てなくて、それぞれを1人のアイドルとしてちゃんと応援してないくせに、そういうやつらに対面での1枚を取られるのが本当に無理です。表垢でそういうポストをするのも本人の目に入ったらどんな気持ちになるのか考えてなくて心底気持ち悪くて無理です。
 
@@ -250,7 +510,7 @@
 
 ---
 
-### #29 | 2026-12-07 | <https://mond.how/topics/mhot8ahikqfc231/4whvt2b71slvei1>
+### #56 | 2026-12-07 | <https://mond.how/topics/mhot8ahikqfc231/4whvt2b71slvei1>
 
 **Q:** 今の＝でメンバーから全員認知とか存在する？
 
@@ -258,7 +518,7 @@
 
 ---
 
-### #30 | 2026-12-07 | <https://mond.how/topics/6unaq5ed81qn5gx/lt358f2vz8xl7m1>
+### #57 | 2026-12-07 | <https://mond.how/topics/6unaq5ed81qn5gx/lt358f2vz8xl7m1>
 
 **Q:** メジャーデビュー前からの永田推しです。永田は、新規も古参も関係なく「俺（私）のこと、特別好きなのかな...オキニなのかな...」と思うような対応をしてきます。なので、ある程度通っていて認知のある永田のオタクはみんな自分が特別だと思ってると思います。ライブで良い席を引き当てて、明らかに永田の目に入る位置にいて目が合っても、わざと無視されることとかあります笑　それはそれで美味しいと思ってます。永田らしいなと片付けられるので、みんな沼るのも無理ないなと思います。
 
@@ -266,7 +526,7 @@
 
 ---
 
-### #31 | 2026-12-07 | <https://mond.how/topics/aiy3vfwgukvwpz6/8t25a3xc4jxx78u>
+### #58 | 2026-12-07 | <https://mond.how/topics/aiy3vfwgukvwpz6/8t25a3xc4jxx78u>
 
 **Q:** イコラブはもう練り歩きの撮可やらないでほしいです
 
@@ -278,7 +538,7 @@
 
 ---
 
-### #32 | 2026-12-07 | <https://mond.how/topics/sdj3bysnscfij7x/h4t2j47wjo582c6>
+### #59 | 2026-12-07 | <https://mond.how/topics/sdj3bysnscfij7x/h4t2j47wjo582c6>
 
 **Q:** 同担から注目浴びたくないけれどお金落としてたら必然的に顔も特徴も一方的に覚えられるのが気持ち悪いですね。
 
@@ -286,7 +546,7 @@
 
 ---
 
-### #33 | 2026-12-07 | <https://mond.how/topics/cu9ufcrmlri1fd6/8djuesdpgizawjb>
+### #60 | 2026-12-07 | <https://mond.how/topics/cu9ufcrmlri1fd6/8djuesdpgizawjb>
 
 **Q:** 何なら公開垢で色々載せてる人の方が対応良かったりするよ(経験談)←引用されてたけど、本当にいい対応されてる人は載せたら大炎上するのわかってて載せてないパターン知らないのかな？😅載せなくてもその場にいたオタクたちにネチネチ監視されて困るのに…💦
 
@@ -294,7 +554,7 @@
 
 ---
 
-### #34 | 2026-12-07 | <https://mond.how/topics/ncwsj2oaw8ogc5o/eolvxwo4mwvgneu>
+### #61 | 2026-12-07 | <https://mond.how/topics/ncwsj2oaw8ogc5o/eolvxwo4mwvgneu>
 
 **Q:** オーディション否定派同士で馴れ合ってるの滑稽だな
 
@@ -304,7 +564,7 @@
 
 ---
 
-### #35 | 2026-12-07 | <https://mond.how/topics/ayzfhv6q64o33ju/hd231ujmk3j80sz>
+### #62 | 2026-12-07 | <https://mond.how/topics/ayzfhv6q64o33ju/hd231ujmk3j80sz>
 
 **Q:** オーディションで嫌だなと思う気持ちは100歩譲って理解するけど、見える場所でずっと文句言ってるのがやばいと思う。嫌だなと思う人に降りろよとは思わないけど表立って言ってる奴らはいなくなって欲しい。
 
@@ -312,7 +572,7 @@
 
 ---
 
-### #36 | 2026-12-07 | <https://mond.how/topics/qg516kg1f5lrmxq/212czyhhabu07yd>
+### #63 | 2026-12-07 | <https://mond.how/topics/qg516kg1f5lrmxq/212czyhhabu07yd>
 
 **Q:** いまだにオーディションが...って言ってる人って結構自己中心的じゃないですか?
 
@@ -324,7 +584,7 @@
 
 ---
 
-### #37 | 2026-12-07 | <https://mond.how/topics/ta4xvsbrbbe3e9o/4424wgt4gg5ckuy>
+### #64 | 2026-12-07 | <https://mond.how/topics/ta4xvsbrbbe3e9o/4424wgt4gg5ckuy>
 
 **Q:** ど新規なのでわからないので聞きたいんですけど、新規向けじゃないイベントってなんなのでしょうか？揚げ足取るようで不快に感じたらごめんなさい
 
@@ -332,7 +592,7 @@
 
 ---
 
-### #38 | 2026-12-07 | <https://mond.how/topics/rl3e6u0ikv75lr3/ey3la4y47s9843e>
+### #65 | 2026-12-07 | <https://mond.how/topics/rl3e6u0ikv75lr3/ey3la4y47s9843e>
 
 **Q:** オタ垢の規模ってどのくらいが理想ですか
 
@@ -348,7 +608,7 @@
 
 ---
 
-### #39 | 2026-12-07 | <https://mond.how/topics/4igl28d2r8lhc6y/4joax4jd50y6oad>
+### #66 | 2026-12-07 | <https://mond.how/topics/4igl28d2r8lhc6y/4joax4jd50y6oad>
 
 **Q:** 一切オーディション見ないでぐだぐだ文句言ってるのキモ…
 
@@ -361,7 +621,7 @@ https://x.com/frynq8/status/2129758745538498652?a=QcRGZYIm6HRI2IfnqFw&s=46
 
 ---
 
-### #40 | 2026-12-07 | <https://mond.how/topics/r70qr8furlvfzid/zcygnoxqkyiva2f>
+### #67 | 2026-12-07 | <https://mond.how/topics/r70qr8furlvfzid/zcygnoxqkyiva2f>
 
 **Q:** オタ垢とか作らずリプ用だけ作ってイベント後だけ当たり障りのない今日も楽しかった〜とか可愛かったよ〜とかだけ送って、対面とかオンラインとかでも名前設定はするけど名乗ったり名札も使わずアカウントの一致もさせずにいたらリンクができてしまっていよいよリプ垢も使わなくなりました。認知されたくないわけじゃないけど別に自分に対して認知機能使わなくていいよの気持ちです。
 
@@ -369,7 +629,7 @@ https://x.com/frynq8/status/2129758745538498652?a=QcRGZYIm6HRI2IfnqFw&s=46
 
 ---
 
-### #41 | 2026-12-07 | <https://mond.how/topics/q6fhmoywk5q4sf5/sonz7tv47y3jkih>
+### #68 | 2026-12-07 | <https://mond.how/topics/q6fhmoywk5q4sf5/sonz7tv47y3jkih>
 
 **Q:** https://x.com/shabon_noi/status/2129767859282985205?a=sZibtiFBhcs-CHBogSQ&s=46
 
@@ -381,7 +641,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #42 | 2026-12-07 | <https://mond.how/topics/68xvqyc1540rlc2/0e9hu8fbcnot0au>
+### #69 | 2026-12-07 | <https://mond.how/topics/68xvqyc1540rlc2/0e9hu8fbcnot0au>
 
 **Q:** 自分は、有名オタクって思われたくない<同担から注目を浴びたくないから隠れてオタクしたい人ですね
 
@@ -389,7 +649,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #43 | 2026-12-07 | <https://mond.how/topics/jyygyslogkr53ii/14o705rcspxgj9v>
+### #70 | 2026-12-07 | <https://mond.how/topics/jyygyslogkr53ii/14o705rcspxgj9v>
 
 **Q:** 本田はライブ中、強いオタクを避けてレスするから無視がなによりのレスです
 
@@ -397,7 +657,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #44 | 2026-12-07 | <https://mond.how/topics/vrs2f9uzv3pb7xe/4cz5j69swrb4u2c>
+### #71 | 2026-12-07 | <https://mond.how/topics/vrs2f9uzv3pb7xe/4cz5j69swrb4u2c>
 
 **Q:** なんか不細工(骨格から。美容課金額年100近いが肌or髪“が”綺麗としか言われたことない化け物)オタクだからオタクルッキズム辛くなるwww
 
@@ -407,7 +667,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #45 | 2026-12-07 | <https://mond.how/topics/k36rri1eynn88op/mnc3yzx1gicdzyl>
+### #72 | 2026-12-07 | <https://mond.how/topics/k36rri1eynn88op/mnc3yzx1gicdzyl>
 
 **Q:** 乃木坂の握手会を行っている時は男への対応が顔で変わるメンバーもいたのですがやっぱりどのアイドルも顔がいいオタクが来てくれた方が嬉しいものなんですかね
 
@@ -415,7 +675,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #46 | 2026-12-07 | <https://mond.how/topics/l5jqurjwss3wfff/lxa76hm2epmn5s0>
+### #73 | 2026-12-07 | <https://mond.how/topics/l5jqurjwss3wfff/lxa76hm2epmn5s0>
 
 **Q:** 11th12thで枚数少なめオンライン全日程と対面2回に参加した者です。
 
@@ -427,7 +687,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #47 | 2026-12-07 | <https://mond.how/topics/xyg7ydejqhnfh4a/ax3qd16kaphd6kb>
+### #74 | 2026-12-07 | <https://mond.how/topics/xyg7ydejqhnfh4a/ax3qd16kaphd6kb>
 
 **Q:** ドルオタ未経験で去年からノイミーにハマった新規です。
 
@@ -439,7 +699,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #48 | 2026-12-07 | <https://mond.how/topics/hnmtd0q8uouax9l/ts35siv398mmero>
+### #75 | 2026-12-07 | <https://mond.how/topics/hnmtd0q8uouax9l/ts35siv398mmero>
 
 **Q:** しおりん多分初対面とか数回で顔覚えてないとかだと対応はすごく塩だと思います。ただそういう性格なだけだと思いますが。あと声小さすぎて何言ってるか分かんない
 
@@ -447,7 +707,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #49 | 2026-12-07 | <https://mond.how/topics/uctzrcu5k81ea69/mfft3oqlludc52k>
+### #76 | 2026-12-07 | <https://mond.how/topics/uctzrcu5k81ea69/mfft3oqlludc52k>
 
 **Q:** 周りのオキニ、初めは優越感で脳汁ドバドバなかんじだったけどそのうち目立ちたくない、隠れたいって言い出して有名オタクとのエンカウントを怖がってる
 
@@ -455,7 +715,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #50 | 2026-12-07 | <https://mond.how/topics/vygmna6hcj2dzq2/gyv20xpn6san8y8>
+### #77 | 2026-12-07 | <https://mond.how/topics/vygmna6hcj2dzq2/gyv20xpn6san8y8>
 
 **Q:** ニアジョイで男嫌いそうなメンバー教えてください
 
@@ -463,7 +723,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #51 | 2026-12-07 | <https://mond.how/topics/vqixmdt5ip0ah4j/3vk47uqworsegem>
+### #78 | 2026-12-07 | <https://mond.how/topics/vqixmdt5ip0ah4j/3vk47uqworsegem>
 
 **Q:** けーぽっぷオタクに噛みつかれてますが、どう思いますか
 
@@ -471,7 +731,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #52 | 2026-12-06 | <https://mond.how/topics/dee0cgja67xhsbr/z05c3r2spsopgl3>
+### #79 | 2026-12-06 | <https://mond.how/topics/dee0cgja67xhsbr/z05c3r2spsopgl3>
 
 **Q:** 現在高1の女子永田オタです。今度のツーショ会当たったら初めて行こうと思うのですが、認知というのはどれくらい行けばもらえるのですか？それとももう今更の認知は諦めるべきですか？
 
@@ -479,7 +739,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #53 | 2026-12-06 | <https://mond.how/topics/wfsw40n67rmpvl6/ymlq85vx9agjmgg>
+### #80 | 2026-12-06 | <https://mond.how/topics/wfsw40n67rmpvl6/ymlq85vx9agjmgg>
 
 **Q:** 野口衣織の撮可振りコピでバズってる男オタは新規じゃないらしいっすよ。
 
@@ -489,7 +749,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #54 | 2026-12-06 | <https://mond.how/topics/lucta1hs5ef1lvj/tdh8xtuyce0sbuh>
+### #81 | 2026-12-06 | <https://mond.how/topics/lucta1hs5ef1lvj/tdh8xtuyce0sbuh>
 
 **Q:** ジョイのとあるメンバーを半年前から推しています。
 
@@ -501,7 +761,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #55 | 2026-12-06 | <https://mond.how/topics/pvytirp4pw17yll/sr5ej0x6mzq95hl>
+### #82 | 2026-12-06 | <https://mond.how/topics/pvytirp4pw17yll/sr5ej0x6mzq95hl>
 
 **Q:** ノイミー河口さん推しなんですが、周りに本当に人いなくて悲しくなります、個人的にもっと頑張って欲しいなって思ってたりします
 
@@ -509,7 +769,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #56 | 2026-12-06 | <https://mond.how/topics/tq0vay8icxo4gt2/yvnu4wylq43v7un>
+### #83 | 2026-12-06 | <https://mond.how/topics/tq0vay8icxo4gt2/yvnu4wylq43v7un>
 
 **Q:** ノイミーもイコラブみたいに規模デカくなって外野に叩かれたりライブや接触行けないとかになったらヤダなと思い、グループが大きくなって欲しいとか推しが人気になって欲しいとか素直に思えなくなってきたんだけどともこはどう思う？
 
@@ -517,7 +777,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #57 | 2026-12-06 | <https://mond.how/topics/bli49g6i4upm4so/zj4jk0y6hopql2e>
+### #84 | 2026-12-06 | <https://mond.how/topics/bli49g6i4upm4so/zj4jk0y6hopql2e>
 
 **Q:** 谷崎のレーンマジ可愛いのに、隣の鈴木可愛い人少ないのほんとに不思議
 
@@ -525,7 +785,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #58 | 2026-12-06 | <https://mond.how/topics/z93fz8zel75089e/ri6jr83quu1y21k>
+### #85 | 2026-12-06 | <https://mond.how/topics/z93fz8zel75089e/ri6jr83quu1y21k>
 
 **Q:** ともこさんは野口のお立ち台撮可バズってる動画をみましたか？最前にいる男の振りコピが曖昧なのが気になります。あんなに簡単な振りですら踊れず前方に立たれると笑えてきます。自分は対面の通路にいるオタクの携帯に曖昧な振りコピが映り込んでしまうと考えると撮可時は大人しくしよう、となるタイプです。
 
@@ -545,7 +805,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #59 | 2026-12-06 | <https://mond.how/topics/cp6ezl4tbd02vl9/cu9sowwhi51fj1p>
+### #86 | 2026-12-06 | <https://mond.how/topics/cp6ezl4tbd02vl9/cu9sowwhi51fj1p>
 
 **Q:** きらりんはみんなに優しいけどオキニに対しての表情が全然違う。ツーショとかみたら自分と違うなとなる。初対面の人にも本当に優しい。
 
@@ -553,7 +813,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #60 | 2026-12-06 | <https://mond.how/topics/hsoeub2y38b4ho6/rda4bkaobt703n7>
+### #87 | 2026-12-06 | <https://mond.how/topics/hsoeub2y38b4ho6/rda4bkaobt703n7>
 
 **Q:** 大西のオキニってどの人ですか？
 
@@ -565,7 +825,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #61 | 2026-12-06 | <https://mond.how/topics/c4d6z9nspna0xe0/8h78d4o6dwujkvh>
+### #88 | 2026-12-06 | <https://mond.how/topics/c4d6z9nspna0xe0/8h78d4o6dwujkvh>
 
 **Q:** ノイミーまでに他のアイドル推してた時期ありますか？
 
@@ -573,7 +833,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #62 | 2026-12-06 | <https://mond.how/topics/umgfcyr1r33a07o/t3c8ujc00mukqk2>
+### #89 | 2026-12-06 | <https://mond.how/topics/umgfcyr1r33a07o/t3c8ujc00mukqk2>
 
 **Q:** 鈴木ビジュアルはほんとに好きなのに、喋る時の声がわざとらしくて無理です。
 
@@ -581,7 +841,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #63 | 2026-12-06 | <https://mond.how/topics/j1cz09640kh9is2/m9i5qd5r6ih662i>
+### #90 | 2026-12-06 | <https://mond.how/topics/j1cz09640kh9is2/m9i5qd5r6ih662i>
 
 **Q:** オタク原因でオタク辞めるってオタク辞める前にTwitterとか辞めればいいのにバカなオタクですね
 
@@ -589,7 +849,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #64 | 2026-12-06 | <https://mond.how/topics/y8as0iwadj3eecs/3imi5qrpqys3b0g>
+### #91 | 2026-12-06 | <https://mond.how/topics/y8as0iwadj3eecs/3imi5qrpqys3b0g>
 
 **Q:** レターやツイートに対して何も触れてこないのはなぜだと思いますか？他のオタクには言ってるみたいです
 
@@ -597,7 +857,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #65 | 2026-12-06 | <https://mond.how/topics/xsbs9m2dn07k59v/gw8t5ikbcz9ff6p>
+### #92 | 2026-12-06 | <https://mond.how/topics/xsbs9m2dn07k59v/gw8t5ikbcz9ff6p>
 
 **Q:** 来年の1月のツーショとサイン会しおりんが当たっているんてすけどなんか男は苦手みたいなの見てから不安でいっぱいです。第1から第4全て当たっているのでその日中は覚えてもらえますかね？どの部も初めての感じで行った方がいいですか？
 
@@ -607,7 +867,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #66 | 2026-12-06 | <https://mond.how/topics/e3lqc3kxt4jw3tr/6wfpjlblht7aatu>
+### #93 | 2026-12-06 | <https://mond.how/topics/e3lqc3kxt4jw3tr/6wfpjlblht7aatu>
 
 **Q:** 萌子も一人称もえの人と私の人いるよ
 
@@ -615,7 +875,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #67 | 2026-12-06 | <https://mond.how/topics/34ishm0mzbx9cf2/28hgwreery6riqy>
+### #94 | 2026-12-06 | <https://mond.how/topics/34ishm0mzbx9cf2/28hgwreery6riqy>
 
 **Q:** ともこさんは推しメンとの固定ポーズってありますか？自分も固定欲しいと思っているのですが、固定って周りからの印象があまり良くないイメージがありまして、、
 
@@ -623,7 +883,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #68 | 2026-12-06 | <https://mond.how/topics/g0tsksogm0vn42p/v0icttkrg3erdxv>
+### #95 | 2026-12-06 | <https://mond.how/topics/g0tsksogm0vn42p/v0icttkrg3erdxv>
 
 **Q:** オキニの友達、推しから見える範囲にさえ入れたらレスもらえる、運だよとか言ってて草
 
@@ -631,7 +891,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #69 | 2026-12-06 | <https://mond.how/topics/471jqrp1hjd465h/omi3wvigngnieyf>
+### #96 | 2026-12-06 | <https://mond.how/topics/471jqrp1hjd465h/omi3wvigngnieyf>
 
 **Q:** オタクが原因で降りてる人たくさんいるじゃん！これからも身内ノリで頑張れ！
 
@@ -639,7 +899,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #70 | 2026-12-06 | <https://mond.how/topics/63m6y4ivl9vbggg/xgerfqodv2hgd9c>
+### #97 | 2026-12-06 | <https://mond.how/topics/63m6y4ivl9vbggg/xgerfqodv2hgd9c>
 
 **Q:** ニアジョイの某メンバー推しです。よく見かける推し被りのオタクがいますが、その被りの近くでライブや撮可がある時は大抵レスがそっちにいきます。悲しい気持ちになる反面、これがオキニかーと思い納得もします。恐らくその被りのXもわかりますがライブのレスなどに関しては何もツイートしていません。結局ツイートしてる層は余裕のない視野の狭い方たちで本物のオキニたちはツイートなんかで承認欲求を得なくても幸せなんだと辛くなります。（捌け口が無くこちらのmondですみません…）
 
@@ -647,7 +907,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #71 | 2026-12-06 | <https://mond.how/topics/ox1jy4bgkg5oh70/b386zqbhl2z8l7t>
+### #98 | 2026-12-06 | <https://mond.how/topics/ox1jy4bgkg5oh70/b386zqbhl2z8l7t>
 
 **Q:** ななかは関係値あるおたくと話す時は一人称ななかでそれ以外は私だからわかりやすいと思う
 
@@ -655,7 +915,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #72 | 2026-12-05 | <https://mond.how/topics/nhatibvj215v10y/bmhz7i4d7bxvwqn>
+### #99 | 2026-12-05 | <https://mond.how/topics/nhatibvj215v10y/bmhz7i4d7bxvwqn>
 
 **Q:** なかじ垢消し逃亡しててワロタ。垢消し逃亡するくらいなら推しをアイコンにして過激な発言すんなよな笑笑笑
 
@@ -663,7 +923,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #73 | 2026-12-05 | <https://mond.how/topics/fjmw6n1s3ye5xlf/whn93vn2qwc23jx>
+### #100 | 2026-12-05 | <https://mond.how/topics/fjmw6n1s3ye5xlf/whn93vn2qwc23jx>
 
 **Q:** オキニかわかんないけど専用レスみたいのあるよ。どこにいてもそれ返してくれたら顔が見えなくてもいるのは伝わったなって思う。
 
@@ -671,7 +931,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #74 | 2026-12-05 | <https://mond.how/topics/3malk2rysmyjgl4/ataojs7fcwccswl>
+### #101 | 2026-12-05 | <https://mond.how/topics/3malk2rysmyjgl4/ataojs7fcwccswl>
 
 **Q:** 冨田蟹沢はSNSいい方で目立つオタクいなくないですか？ツーショもあまり伸びてるイメージがないです。
 
@@ -679,7 +939,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #75 | 2026-12-05 | <https://mond.how/topics/5j51dxeps0zetsu/rlyrrzq5mym1tsc>
+### #102 | 2026-12-05 | <https://mond.how/topics/5j51dxeps0zetsu/rlyrrzq5mym1tsc>
 
 **Q:** 聞いたことないくらいの神対応気になりすぎるwwww神エピmond見たいす
 
@@ -687,7 +947,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #76 | 2026-12-05 | <https://mond.how/topics/279o3vzh7tu7vx6/yfovijs3deqvbe4>
+### #103 | 2026-12-05 | <https://mond.how/topics/279o3vzh7tu7vx6/yfovijs3deqvbe4>
 
 **Q:** どうしても好きになれないメンバーがいるんですけどどうすればいいんですかね😭推しのことが大好きでグループ全体好きでいたいんですけどどうしても、、、
 
@@ -695,7 +955,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #77 | 2026-12-05 | <https://mond.how/topics/iaj2gmjjoet4w5h/tonomeimnegnfiw>
+### #104 | 2026-12-05 | <https://mond.how/topics/iaj2gmjjoet4w5h/tonomeimnegnfiw>
 
 **Q:** SNSで声が大きいオタクは嫌われますよね。最近だと、なかじとか
 
@@ -703,7 +963,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #78 | 2026-12-05 | <https://mond.how/topics/da75zl5jsoafv9v/04gkkb922e4bw2k>
+### #105 | 2026-12-05 | <https://mond.how/topics/da75zl5jsoafv9v/04gkkb922e4bw2k>
 
 **Q:** 新規で9月のツーショ希来里ちゃん行きました🎶
 
@@ -717,7 +977,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #79 | 2026-12-05 | <https://mond.how/topics/6vc556kly0cs9pn/p4huboq3pwfy76q>
+### #106 | 2026-12-05 | <https://mond.how/topics/6vc556kly0cs9pn/p4huboq3pwfy76q>
 
 **Q:** 周りのオキニは推しからされた対応を絶対SNSに書かないし、仲良い身内にしか話してないです。聞いたこともないくらいの神対応されてるので、推しからの好意と信用を得た結果だなと思います。
 
@@ -725,7 +985,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #80 | 2026-12-05 | <https://mond.how/topics/rvgkcdy0yp230xs/zfh2cmn4yheofz6>
+### #107 | 2026-12-05 | <https://mond.how/topics/rvgkcdy0yp230xs/zfh2cmn4yheofz6>
 
 **Q:** 永田推しなんですが、永田の男嫌いってどの程度ガチなんですかね。
 
@@ -739,7 +999,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #81 | 2026-12-05 | <https://mond.how/topics/gyxjxzcwyexke9r/pr0bdp9fc3b9s9h>
+### #108 | 2026-12-05 | <https://mond.how/topics/gyxjxzcwyexke9r/pr0bdp9fc3b9s9h>
 
 **Q:** ニアジョイのメンバーでこの人オキニいるなって思うメンバーって誰ですか？
 
@@ -747,7 +1007,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #82 | 2026-12-05 | <https://mond.how/topics/cxjk9fsefxz1tj9/wy5mok1nnh1dinq>
+### #109 | 2026-12-05 | <https://mond.how/topics/cxjk9fsefxz1tj9/wy5mok1nnh1dinq>
 
 **Q:** 逆に低いメンバーはいますか？
 
@@ -755,7 +1015,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #83 | 2026-12-05 | <https://mond.how/topics/3lumgr8odvbs0it/jf6mjn8gtqbgzw2>
+### #110 | 2026-12-05 | <https://mond.how/topics/3lumgr8odvbs0it/jf6mjn8gtqbgzw2>
 
 **Q:** この人とのツーショいつも可愛いなって思うオタクが居るんですけど、それって仲良いからなのか単にレタッチとかが上手いのかどちらだと思いますか？
 
@@ -763,7 +1023,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #84 | 2026-12-05 | <https://mond.how/topics/li50mjeg0z8hcgj/b3s2kviaf8xzl5w>
+### #111 | 2026-12-05 | <https://mond.how/topics/li50mjeg0z8hcgj/b3s2kviaf8xzl5w>
 
 **Q:** ノイミー新規です。
 
@@ -775,7 +1035,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #85 | 2026-12-05 | <https://mond.how/topics/u8d6om04suztux7/exihynmg7nlbqs8>
+### #112 | 2026-12-05 | <https://mond.how/topics/u8d6om04suztux7/exihynmg7nlbqs8>
 
 **Q:** 冨田、めちゃくちゃ公の場で特定のオタク贔屓するプロ意識なんて欠片もないメンバーですよ(^_^;)
 
@@ -794,7 +1054,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #86 | 2026-12-05 | <https://mond.how/topics/wncm4wypkvf5tos/gr1ckrmn9kev9o4>
+### #113 | 2026-12-05 | <https://mond.how/topics/wncm4wypkvf5tos/gr1ckrmn9kev9o4>
 
 **Q:** オキニって誰が見てもわかる表に見せるオキニと本人たちにしかわからない表に出てこないオキニがいると思うんだよな。どっちが上下ではなく両方いると思うんだけどどうだろ
 
@@ -802,7 +1062,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #87 | 2026-12-05 | <https://mond.how/topics/cjaor3yd4ywjcys/w38rzxpfurtk6bn>
+### #114 | 2026-12-05 | <https://mond.how/topics/cjaor3yd4ywjcys/w38rzxpfurtk6bn>
 
 **Q:** 贈ったプレゼントをメンバーが使ってくれたことをSNSで書いちゃうオタクどう思いますか？
 
@@ -810,7 +1070,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #88 | 2026-12-05 | <https://mond.how/topics/udo0k6h2tts5o12/0h98kpgbpq5bzo4>
+### #115 | 2026-12-05 | <https://mond.how/topics/udo0k6h2tts5o12/0h98kpgbpq5bzo4>
 
 **Q:** ノイミー新規です。
 
@@ -823,7 +1083,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #89 | 2026-12-05 | <https://mond.how/topics/tj14icuz6a83rwi/w6ybomuaizbbthh>
+### #116 | 2026-12-05 | <https://mond.how/topics/tj14icuz6a83rwi/w6ybomuaizbbthh>
 
 **Q:** メンバーからしたらカメコってありがたいんですかね？そもそもカメラ構えてる状態でオタクの認識って出来るんでしょうか？
 
@@ -831,7 +1091,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #90 | 2026-12-05 | <https://mond.how/topics/ym2zbkacwjwblol/9hd3pxq5v96eewr>
+### #117 | 2026-12-05 | <https://mond.how/topics/ym2zbkacwjwblol/9hd3pxq5v96eewr>
 
 **Q:** ともこさんから見たオキニの見分け方教えて欲しいです！あと、オキニって言われる人たちの共通点
 
@@ -839,7 +1099,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #91 | 2026-12-05 | <https://mond.how/topics/9g18f79wnvr9d4g/9c31hooiqg18aa6>
+### #118 | 2026-12-05 | <https://mond.how/topics/9g18f79wnvr9d4g/9c31hooiqg18aa6>
 
 **Q:** ともこさんめちゃくちゃmondくるんですね！やっぱりオタク側も色々思ってるところあるんすねw
 
@@ -847,7 +1107,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #92 | 2026-12-05 | <https://mond.how/topics/9t5se9vow6fai0e/3aa3mmnrivk89we>
+### #119 | 2026-12-05 | <https://mond.how/topics/9t5se9vow6fai0e/3aa3mmnrivk89we>
 
 **Q:** 別界隈のオタクですが、やっぱりオキニは他のファンから見たら一目瞭然なんですかね。明らかにファンサする量とファンサする時の顔が違いますもんね。あと、普段は丁寧な対応とか言葉遣いする演者がラフに話してたりする
 
@@ -855,7 +1115,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #93 | 2026-12-05 | <https://mond.how/topics/l811ogwwg9s52y1/acq7fcpaeacrvwp>
+### #120 | 2026-12-05 | <https://mond.how/topics/l811ogwwg9s52y1/acq7fcpaeacrvwp>
 
 **Q:** お話会の時の前後が臭すぎて他界考えたことありますwなんとか降りずに推し続けられてよかったです
 
@@ -863,7 +1123,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #94 | 2026-12-05 | <https://mond.how/topics/4zt0mr2hrzctyvx/pntx17mpmtvpp3s>
+### #121 | 2026-12-05 | <https://mond.how/topics/4zt0mr2hrzctyvx/pntx17mpmtvpp3s>
 
 **Q:** 顔が好きで通い始めた推し、対応合わないと思いながら列途切れるの見ると追加してしまいここまで来たんだけど、最近の人気見てるとその心配も無さそうだしそろそろ接触辞めるべきか迷ってる。迷う理由は認知ある状態でのレスを知ってしまったから、接触行かなくなって忘れられるのが怖い。推し変は考えられないから他メンに行くとかはありえない。
 
@@ -871,7 +1131,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #95 | 2026-12-05 | <https://mond.how/topics/7ydnz3qdpjkncp9/f64zo66kukqt5uk>
+### #122 | 2026-12-05 | <https://mond.how/topics/7ydnz3qdpjkncp9/f64zo66kukqt5uk>
 
 **Q:** 冨田さんの金髪メガネはおそらく嘘ですねw周りにスタッフだの関係者がいる状況で内部の話できるはずがないですし。恐らく頭のなかでメンバーと会話するタイプでしょうね。
 
@@ -879,7 +1139,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #96 | 2026-12-05 | <https://mond.how/topics/4bup4pspl4pxoqg/7rh72dkpgntdbxc>
+### #123 | 2026-12-05 | <https://mond.how/topics/4bup4pspl4pxoqg/7rh72dkpgntdbxc>
 
 **Q:** 舞香のマジンについてどう思ってますか？
 
@@ -889,7 +1149,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #97 | 2026-12-05 | <https://mond.how/topics/x20hxkh7rpltdrg/7etlef5edf2286z>
+### #124 | 2026-12-05 | <https://mond.how/topics/x20hxkh7rpltdrg/7etlef5edf2286z>
 
 **Q:** 自分が推しと2人だけの関係性があってもやっぱり上には上がいる（かけるお金とか時間）もんだからそれを見てしまうとどうしても辛いと思ってしまう時があります。ともこさんはそういう時ないですか？
 
@@ -897,7 +1157,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #98 | 2026-12-05 | <https://mond.how/topics/sqhwisb54vwin8e/ws81t8mxotm7up5>
+### #125 | 2026-12-05 | <https://mond.how/topics/sqhwisb54vwin8e/ws81t8mxotm7up5>
 
 **Q:** 表で見えてるものが全てというか、関係値が見える写真くらいで判断してるのは面白いですね。私なら推しメンが笑ってくれてる写真なんて絶対自分だけの宝物にしたいので表に出さないですね
 
@@ -905,7 +1165,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #99 | 2026-12-05 | <https://mond.how/topics/l175mhv8o4cgtuy/ojgjac0n0o04uw1>
+### #126 | 2026-12-05 | <https://mond.how/topics/l175mhv8o4cgtuy/ojgjac0n0o04uw1>
 
 **Q:** 谷崎の女オタ顔面偏差値高いのほまにわかる。ツーショで谷崎レーンの女オタ可愛すぎて同性だけどガン見してた。（自推しレーンは年齢層高い方多めでした）
 
@@ -913,7 +1173,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #100 | 2026-12-05 | <https://mond.how/topics/2kqr094m5ljsooy/6py3hjnhc9p65yu>
+### #127 | 2026-12-05 | <https://mond.how/topics/2kqr094m5ljsooy/6py3hjnhc9p65yu>
 
 **Q:** 永田オタは評論家気取りのお前だれやねんタイプが多いイメージ
 
@@ -927,7 +1187,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #101 | 2026-12-05 | <https://mond.how/topics/waeb3y86ccgr0dq/cdiyzwopfjw0fhn>
+### #128 | 2026-12-05 | <https://mond.how/topics/waeb3y86ccgr0dq/cdiyzwopfjw0fhn>
 
 **Q:** 🐈のｵｷﾆ誰？
 
@@ -935,7 +1195,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #102 | 2026-12-05 | <https://mond.how/topics/mdqhfig739824id/10h27w9rj3td1rt>
+### #129 | 2026-12-05 | <https://mond.how/topics/mdqhfig739824id/10h27w9rj3td1rt>
 
 **Q:** イノジが急に人気になったことで他界を考えたことってありますか...?
 
@@ -943,7 +1203,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #103 | 2026-12-05 | <https://mond.how/topics/8ayyxpx0o5e4kim/kdzavk93cq8kndb>
+### #130 | 2026-12-05 | <https://mond.how/topics/8ayyxpx0o5e4kim/kdzavk93cq8kndb>
 
 **Q:** 知り合いが永田の対面55枚同じ部に振り替えてたんですけどこの場合他メンより振り替え枚数分少なく販売される感じですか？
 
@@ -954,7 +1214,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #104 | 2026-12-05 | <https://mond.how/topics/2ac9235yqyg86yg/knrrmq5lli7rcfm>
+### #131 | 2026-12-05 | <https://mond.how/topics/2ac9235yqyg86yg/knrrmq5lli7rcfm>
 
 **Q:** 個撮にはっ○ーが来て本田が嬉し泣きしたことは当時オタクの中で有名だったけどは○○たんが来て蟹沢が嬉し泣きしてたことは一部のオタクしか知らないと思う
 
@@ -962,7 +1222,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #105 | 2026-12-05 | <https://mond.how/topics/gm8pna6ntsr4265/xdy33zdr42um6bl>
+### #132 | 2026-12-05 | <https://mond.how/topics/gm8pna6ntsr4265/xdy33zdr42um6bl>
 
 **Q:** ある程度行ってますが金髪メガネなんていなくないですか？虚言？
 
@@ -970,7 +1230,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #106 | 2026-12-05 | <https://mond.how/topics/sh0lww1qdnv9258/r46eof9pvb6brvv>
+### #133 | 2026-12-05 | <https://mond.how/topics/sh0lww1qdnv9258/r46eof9pvb6brvv>
 
 **Q:** イコノイジョイでオタクの顔面偏差値が高いメンバーとかいますか？
 
@@ -978,7 +1238,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #107 | 2026-12-05 | <https://mond.how/topics/nkrj6ml6gu6ygqo/ak3qep05xmfokjp>
+### #134 | 2026-12-05 | <https://mond.how/topics/nkrj6ml6gu6ygqo/ak3qep05xmfokjp>
 
 **Q:** 尾木と永田って顔の系統も性格もなんなら正反対レベルで違うのにオタクの系統､質の悪さが同じくらいなのって何ででしょうか
 
@@ -986,7 +1246,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #108 | 2026-12-05 | <https://mond.how/topics/d7ndoxdapzlbu2e/dww3rj6smr3wszp>
+### #135 | 2026-12-05 | <https://mond.how/topics/d7ndoxdapzlbu2e/dww3rj6smr3wszp>
 
 **Q:** 冨田蟹沢は対応いいけど他のオタクに知られる場所で特別扱いはしないようにしてるから本田はやっぱりプロ意識低いよ
 
@@ -996,7 +1256,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #109 | 2026-12-05 | <https://mond.how/topics/t6d0nfyrwhzv3g6/1t42gl60o4laiv7>
+### #136 | 2026-12-05 | <https://mond.how/topics/t6d0nfyrwhzv3g6/1t42gl60o4laiv7>
 
 **Q:** szkは可愛い子にデレデレ。初めましてでもとても可愛かったらツーショの時でさえかわいいかわいいほんとにかわいいねとあんなに時間がない中で言う。
 
@@ -1004,7 +1264,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #110 | 2026-12-05 | <https://mond.how/topics/vhulkuwtofwqfzi/duuunkh97gkadgv>
+### #137 | 2026-12-05 | <https://mond.how/topics/vhulkuwtofwqfzi/duuunkh97gkadgv>
 
 **Q:** オキニだろうなって人、リプはあっさりしてません？w本当に伝えたいことは対面がリンクなんだろうなって。メンションやタグで見えるとこでも言いませんしw
 
@@ -1012,7 +1272,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #111 | 2026-12-05 | <https://mond.how/topics/igpcmu8vzq4dilh/l5wgc6vcsyxiut8>
+### #138 | 2026-12-05 | <https://mond.how/topics/igpcmu8vzq4dilh/l5wgc6vcsyxiut8>
 
 **Q:** 川中子もかなり平等でオキニとかいなさそう
 
@@ -1020,7 +1280,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #112 | 2026-12-05 | <https://mond.how/topics/p0efcp7es8hwdfg/2sxt86ycfa4a9ub>
+### #139 | 2026-12-05 | <https://mond.how/topics/p0efcp7es8hwdfg/2sxt86ycfa4a9ub>
 
 **Q:** オキニのリプってちゃんと距離感守れてるし、特別な言葉やアピール、マウントは一切使わないのに絶妙に言葉の選び方に推しへの距離の近さが出てると思う
 
@@ -1028,7 +1288,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #113 | 2026-12-05 | <https://mond.how/topics/nz326sw8f32raxd/0d3g6qvqih44232>
+### #140 | 2026-12-05 | <https://mond.how/topics/nz326sw8f32raxd/0d3g6qvqih44232>
 
 **Q:** 推しが気を許してるとツーショの時にオタクがカメラ見たあとにモゾモゾ動いて限界まで距離詰め＆良い写真になるように位置調整するって聞いたことある
 
@@ -1036,7 +1296,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #114 | 2026-12-05 | <https://mond.how/topics/2fpiwg08qpdtmdr/xv7qo7at5s84ked>
+### #141 | 2026-12-05 | <https://mond.how/topics/2fpiwg08qpdtmdr/xv7qo7at5s84ked>
 
 **Q:** 他界隈のオタクです。
 
@@ -1048,7 +1308,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #115 | 2026-12-05 | <https://mond.how/topics/edwf8pvdqzmr5k2/v5b9tmmfkpkwj0v>
+### #142 | 2026-12-05 | <https://mond.how/topics/edwf8pvdqzmr5k2/v5b9tmmfkpkwj0v>
 
 **Q:** ともこさんはイコラブの今後はどうなると思いますか？
 
@@ -1068,7 +1328,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #116 | 2026-12-05 | <https://mond.how/topics/wyiw74o99380ukj/3kretmemwajup2f>
+### #143 | 2026-12-05 | <https://mond.how/topics/wyiw74o99380ukj/3kretmemwajup2f>
 
 **Q:** オキニになる要因として見た目や積んだ額もあるけど1番は推してる期間だと思うんだけど、ともこはどう？
 
@@ -1076,7 +1336,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #117 | 2026-12-05 | <https://mond.how/topics/bclic7ito0fma5j/1t51zlnkycgt6kl>
+### #144 | 2026-12-05 | <https://mond.how/topics/bclic7ito0fma5j/1t51zlnkycgt6kl>
 
 **Q:** いつも、ともこさんの質問返しを楽しく見ています笑
 
@@ -1114,7 +1374,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #118 | 2026-12-05 | <https://mond.how/topics/u5bjrvtzycz8iz2/7e7jbkmqag2yfwu>
+### #145 | 2026-12-05 | <https://mond.how/topics/u5bjrvtzycz8iz2/7e7jbkmqag2yfwu>
 
 **Q:** 冨田のオキニは金髪メガネのやつです。
 
@@ -1124,7 +1384,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #119 | 2026-12-05 | <https://mond.how/topics/csawjjlai6gsop1/qyolotgxhyff93h>
+### #146 | 2026-12-05 | <https://mond.how/topics/csawjjlai6gsop1/qyolotgxhyff93h>
 
 **Q:** あのほんとに希来里ちゃんみなさん行きましょう？！ツーショ緊張して1枚目は正面向いたんですけど2枚目で、｢見つめ合いしようよ〜｣と言ってくださり、とってもいい思い出になりました。しかもその後のお話会でも｢さっき来てくれたよね！｣と覚えててくれるのが、とても嬉しくて、！！他界隈から移ってきたオタクなので、アイドルとはこんなにもこちらのことをキュンキュンさせてくれるのか！！と感動してしまいました。
 
@@ -1132,7 +1392,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #120 | 2026-12-04 | <https://mond.how/topics/riy02fnmqjugum5/w7rdj2r59d6h5yx>
+### #147 | 2026-12-04 | <https://mond.how/topics/riy02fnmqjugum5/w7rdj2r59d6h5yx>
 
 **Q:** どっちもあるだろうけどバカイケメンな事が多い
 
@@ -1142,7 +1402,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #121 | 2026-12-04 | <https://mond.how/topics/tp146fbmiulqdhx/7kl0auklzspha8w>
+### #148 | 2026-12-04 | <https://mond.how/topics/tp146fbmiulqdhx/7kl0auklzspha8w>
 
 **Q:** ノイの現場に行ったこともない、イコから入ってきたKPOPの鯖番オタク（笑）みたいな奴がオーデ見てギャーギャー言ってるのが不快。
 
@@ -1160,7 +1420,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #122 | 2026-12-04 | <https://mond.how/topics/n5t0yau7tjkdqt9/xzy0uhjzmdnj80d>
+### #149 | 2026-12-04 | <https://mond.how/topics/n5t0yau7tjkdqt9/xzy0uhjzmdnj80d>
 
 **Q:** 強オタがオキニなのは全く気にならないというかむしろその方が良いとまで思ってるけどそんな強くないオタが明確に気に入られてるの見るとちょっと悲しくはなる
 
@@ -1168,7 +1428,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #123 | 2026-12-04 | <https://mond.how/topics/hdqctmig0vbk171/a44w0rtkgdet7ok>
+### #150 | 2026-12-04 | <https://mond.how/topics/hdqctmig0vbk171/a44w0rtkgdet7ok>
 
 **Q:** どうやったら認知される？
 
@@ -1176,7 +1436,7 @@ knswがあんなに言ってもやめなかったのに
 
 ---
 
-### #124 | 2026-12-04 | <https://mond.how/topics/gvpsuapu8ee20cz/fi0cn0s5bsuc0dd>
+### #151 | 2026-12-04 | <https://mond.how/topics/gvpsuapu8ee20cz/fi0cn0s5bsuc0dd>
 
 **Q:** ≠hndが◯っしー（og推しドラスト店員ではない）が個撮来てくれて泣くぐらいオキニ対応して荒れてたのとか新規は知らずに良い子って応援してんのかな
 
@@ -1186,7 +1446,7 @@ hnd🦍押し期間長かったのにいまいち売れなかったのこうい�
 
 ---
 
-### #125 | 2026-12-04 | <https://mond.how/topics/wvhv4wu4gfrh0g6/s57tbsag1q4mr40>
+### #152 | 2026-12-04 | <https://mond.how/topics/wvhv4wu4gfrh0g6/s57tbsag1q4mr40>
 
 **Q:** 推しに信頼されてたり好かれてるって写真で撮った時の表情でわかりますか？
 
@@ -1194,7 +1454,7 @@ hnd🦍押し期間長かったのにいまいち売れなかったのこうい�
 
 ---
 
-### #126 | 2026-12-04 | <https://mond.how/topics/kjhof770iw25kp2/bnniw2mmnmaoqu1>
+### #153 | 2026-12-04 | <https://mond.how/topics/kjhof770iw25kp2/bnniw2mmnmaoqu1>
 
 **Q:** もえちゃんが好きです。彼女は丁寧で記憶力が凄いなと思います！
 
@@ -1204,7 +1464,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #127 | 2026-12-04 | <https://mond.how/topics/li8vzlsprsra8im/muaau0zwv7l68rx>
+### #154 | 2026-12-04 | <https://mond.how/topics/li8vzlsprsra8im/muaau0zwv7l68rx>
 
 **Q:** まじでメンバーと話して徐々に受け入れられた節はあるから感謝やね。今は応援したい気持ちが強い。100%受け入れられなかったとしても、現場に行く人ならこういう感情になってると思うわ。
 
@@ -1214,7 +1474,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #128 | 2026-12-04 | <https://mond.how/topics/lqzyeg1w1pnzctw/6y5es0qdvmvmm07>
+### #155 | 2026-12-04 | <https://mond.how/topics/lqzyeg1w1pnzctw/6y5es0qdvmvmm07>
 
 **Q:** オキニってやっぱり存在するんですか。
 
@@ -1224,7 +1484,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #129 | 2026-12-04 | <https://mond.how/topics/bxbrpa2w8638dcg/xuhekmlgfc4cjxd>
+### #156 | 2026-12-04 | <https://mond.how/topics/bxbrpa2w8638dcg/xuhekmlgfc4cjxd>
 
 **Q:** 佐々木舞香と野口衣織どっち推すか迷います、
 
@@ -1232,7 +1492,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #130 | 2026-12-04 | <https://mond.how/topics/rzym4148tse14k1/93x522lm6p333r1>
+### #157 | 2026-12-04 | <https://mond.how/topics/rzym4148tse14k1/93x522lm6p333r1>
 
 **Q:** ≠は最凶民度の永田推しと尾木推しが昔から酷いので民度が最低なのはみんな知ってますけど、石田のオタクはまた別の害悪なんですよ
 
@@ -1242,7 +1502,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #131 | 2026-12-04 | <https://mond.how/topics/hsv8l6cnzmrwb8t/lyla0o1ytq64x0h>
+### #158 | 2026-12-04 | <https://mond.how/topics/hsv8l6cnzmrwb8t/lyla0o1ytq64x0h>
 
 **Q:** 新メンに最初は複雑だったけど、途中で別に自分は推しが好きで≠通ってるだけで人数増えたとて推ししか見なければ関係ないやと思い直しました。📦推しはキツイでしょうが、単推しからすると別にグループが続くためのオーディションだし、むしろ推しが卒業しないことを喜ぶべきかなと。
 
@@ -1250,7 +1510,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #132 | 2026-12-04 | <https://mond.how/topics/9dhcghkyheeek51/nd6zv3ntkwh6z7n>
+### #159 | 2026-12-04 | <https://mond.how/topics/9dhcghkyheeek51/nd6zv3ntkwh6z7n>
 
 **Q:** 推しをアイコンにして叩いたり過激な発言してる人って、推しの顔に泥塗ってる自覚ないんですかね
 
@@ -1258,7 +1518,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #133 | 2026-12-04 | <https://mond.how/topics/06e9uwsc42at6ke/sfydpeg9mhnnfm2>
+### #160 | 2026-12-04 | <https://mond.how/topics/06e9uwsc42at6ke/sfydpeg9mhnnfm2>
 
 **Q:** ≠ヲタがオタクの質について心配してるの笑えます。
 
@@ -1272,7 +1532,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #134 | 2026-12-04 | <https://mond.how/topics/3tmrknlao73ki3o/x8sfk3zrhhzmr8w>
+### #161 | 2026-12-04 | <https://mond.how/topics/3tmrknlao73ki3o/x8sfk3zrhhzmr8w>
 
 **Q:** ≠新メン、推しの言葉とか姿勢のおかげで前よりは受け入れられるようになったんですが、元48だけはオタクの質下がりそうで受け入れられないの私だけですか
 
@@ -1280,7 +1540,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #135 | 2026-12-04 | <https://mond.how/topics/h0n03ps21dk5lu6/8w63ic7csp83hzz>
+### #162 | 2026-12-04 | <https://mond.how/topics/h0n03ps21dk5lu6/8w63ic7csp83hzz>
 
 **Q:** ノイジョイの歌下手メンバーの歌声は全然不快感ないけどイコの歌下手メンバーの歌声は不快感あるの自分だけですかね
 
@@ -1292,7 +1552,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #136 | 2026-12-03 | <https://mond.how/topics/gtcvwzohmbxhwb2/98rbhbmfytpfmfs>
+### #163 | 2026-12-03 | <https://mond.how/topics/gtcvwzohmbxhwb2/98rbhbmfytpfmfs>
 
 **Q:** マカオさんに石投げまくってたのは嫉妬って事？！
 
@@ -1300,7 +1560,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #137 | 2026-12-03 | <https://mond.how/topics/75c9chkmjmfk4ub/itr4t9qzy0ivbhc>
+### #164 | 2026-12-03 | <https://mond.how/topics/75c9chkmjmfk4ub/itr4t9qzy0ivbhc>
 
 **Q:** 未だに新メンバーいらないって言ってる人はファンじゃないだろとか言ってるやついますが、そういう人はメンバーが納得したならとか言って正義感出してるけど、心の底からの本音を言えば、11人で十分だと思ってる人は多いはず。
 
@@ -1312,7 +1572,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #138 | 2026-12-03 | <https://mond.how/topics/0lzu8negj2j7pbd/5sp1ag1p7feusls>
+### #165 | 2026-12-03 | <https://mond.how/topics/0lzu8negj2j7pbd/5sp1ag1p7feusls>
 
 **Q:** ＝🩷の👼🏻はオキニとかいたり結構わかりやすかったりするんですか
 
@@ -1320,7 +1580,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #139 | 2026-12-03 | <https://mond.how/topics/fajgnyseorbdkwc/7fnd9bgwwfza72o>
+### #166 | 2026-12-03 | <https://mond.how/topics/fajgnyseorbdkwc/7fnd9bgwwfza72o>
 
 **Q:** 日野どう思う？
 
@@ -1328,7 +1588,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #140 | 2026-12-03 | <https://mond.how/topics/0d90lgbgetjueeu/zk07i55o91c4wyt>
+### #167 | 2026-12-03 | <https://mond.how/topics/0d90lgbgetjueeu/zk07i55o91c4wyt>
 
 **Q:** ライブにはあまり行かず、お話会ばかり行く人どう思いますか？
 
@@ -1336,7 +1596,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #141 | 2026-12-03 | <https://mond.how/topics/4r2z3jhxcniiac3/16wzl3xrgvwoz2q>
+### #168 | 2026-12-03 | <https://mond.how/topics/4r2z3jhxcniiac3/16wzl3xrgvwoz2q>
 
 **Q:** "ノイミーに入りたいんじゃなくてアイドルやりたいだけ"みたいな批判よく見られますが、何がいけないのかと思っちゃいます
 
@@ -1348,7 +1608,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #142 | 2026-12-03 | <https://mond.how/topics/59h06hd45hlucrt/idq4uxga8ij41yp>
+### #169 | 2026-12-03 | <https://mond.how/topics/59h06hd45hlucrt/idq4uxga8ij41yp>
 
 **Q:** オーデきっかけでノイミーオタになりかけていて、Xのおすすめ欄がノイミー一色なのですが、「新規は増えていない」「オーデ組の合格者は要らない」というようなものが沢山回ってくるようになり悲しいです。新規もいますよと言わせていただきたいです。オーデ組は宮野さんと吉野さんが好きで、現メンだと可愛いので永田さんも好きになりました！
 
@@ -1356,7 +1616,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #143 | 2026-12-03 | <https://mond.how/topics/azz1zed8fbyed6u/lv8d7wbdfexzltr>
+### #170 | 2026-12-03 | <https://mond.how/topics/azz1zed8fbyed6u/lv8d7wbdfexzltr>
 
 **Q:** 最近腫れ物が多すぎてともこは至って正論なことが多いなと感じてます。
 
@@ -1366,7 +1626,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #144 | 2026-12-03 | <https://mond.how/topics/onzcr2jd1fx4ici/oub3cu8indopa6z>
+### #171 | 2026-12-03 | <https://mond.how/topics/onzcr2jd1fx4ici/oub3cu8indopa6z>
 
 **Q:** ただ推しを褒めたり(下げることはしない)
 
@@ -1378,7 +1638,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #145 | 2026-12-03 | <https://mond.how/topics/7oi3j83cwmj24y3/fzcv5sizfbd4a8x>
+### #172 | 2026-12-03 | <https://mond.how/topics/7oi3j83cwmj24y3/fzcv5sizfbd4a8x>
 
 **Q:** 尾木推しの低学歴ドラスト店員を黙らせてほしい
 
@@ -1390,7 +1650,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #146 | 2026-12-03 | <https://mond.how/topics/ts2rh59bi40toww/qp3zb6llvj276a0>
+### #173 | 2026-12-03 | <https://mond.how/topics/ts2rh59bi40toww/qp3zb6llvj276a0>
 
 **Q:** 🍑はみんなに平等なのでアリーナにいてもスタンドばかり見るしお金使ってても特別扱いはありません
 
@@ -1400,7 +1660,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #147 | 2026-12-03 | <https://mond.how/topics/ls1utmkzkfkf3fu/nq6cn1igdynye08>
+### #174 | 2026-12-03 | <https://mond.how/topics/ls1utmkzkfkf3fu/nq6cn1igdynye08>
 
 **Q:** ともこさんから見て推しと関係値あるなってオタクは各メンバーにいますか？
 
@@ -1408,7 +1668,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #148 | 2026-12-03 | <https://mond.how/topics/0fott0ohzscrahs/l4tzwulkif2gnil>
+### #175 | 2026-12-03 | <https://mond.how/topics/0fott0ohzscrahs/l4tzwulkif2gnil>
 
 **Q:** そもそもknsw推しで顔かわいい人いない
 
@@ -1416,7 +1676,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #149 | 2026-12-03 | <https://mond.how/topics/caxsm6lqklyazrj/z6ps61shzqtk4id>
+### #176 | 2026-12-03 | <https://mond.how/topics/caxsm6lqklyazrj/z6ps61shzqtk4id>
 
 **Q:** ぶっちゃけオタク活動とか盲目でなんぼやろ。メンバーやまわりに迷惑かけるのはあれやけど。自分の人生を豊かにするためにやってんだから、自分の生活を無理にきり崩してまで貢いだり、変な見返り求めようとしたらストレスまみれの毎日になるだけやん。わざわざ金払ってストレス買ってる病み系オタク多すぎる。
 
@@ -1424,7 +1684,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #150 | 2026-12-03 | <https://mond.how/topics/5vlpxck6b3kfhy4/ugiae1470z7r02p>
+### #177 | 2026-12-03 | <https://mond.how/topics/5vlpxck6b3kfhy4/ugiae1470z7r02p>
 
 **Q:** オキニの話、正直レポは盛れるしそもそも詳しいレポを載せてる時点で関係性薄いのでツーショや撮可の表情でわかると思います。
 
@@ -1434,7 +1694,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #151 | 2026-12-03 | <https://mond.how/topics/xrsh2dgji5sh7fv/slph2m7ww4988u1>
+### #178 | 2026-12-03 | <https://mond.how/topics/xrsh2dgji5sh7fv/slph2m7ww4988u1>
 
 **Q:** 例の人鍵こもってブロ解必死にしてるけど、そんなことするくらいなら最初から謝罪文も出さなきゃよかったのになと思っちゃうなー
 
@@ -1444,7 +1704,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #152 | 2026-12-03 | <https://mond.how/topics/7srvfbfgd4ksi2v/3qbqjuqj8x7fhse>
+### #179 | 2026-12-03 | <https://mond.how/topics/7srvfbfgd4ksi2v/3qbqjuqj8x7fhse>
 
 **Q:** 今のノイミーで新規が関係値築くこと可能だと思いますか？
 
@@ -1452,7 +1712,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #153 | 2026-12-03 | <https://mond.how/topics/7iucnxp195flejn/u44rpwanvcjeiem>
+### #180 | 2026-12-03 | <https://mond.how/topics/7iucnxp195flejn/u44rpwanvcjeiem>
 
 **Q:** 冨田はそもそも認知されることが難しいから認知済みと認知無しで対応違う。あとは本人が思ってることとか、感じたこと率直に言うのはオキニにだけらしい。
 
@@ -1460,7 +1720,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #154 | 2026-12-03 | <https://mond.how/topics/eaf8tdmebyxkvnr/b3di5plt2j8enbm>
+### #181 | 2026-12-03 | <https://mond.how/topics/eaf8tdmebyxkvnr/b3di5plt2j8enbm>
 
 **Q:** 尾木って一生猫についてしつこいくらい言われてますけどともこさんどう思います？
 
@@ -1468,7 +1728,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #155 | 2026-12-03 | <https://mond.how/topics/vkp94emogzu08hk/70in26t75s0eju3>
+### #182 | 2026-12-03 | <https://mond.how/topics/vkp94emogzu08hk/70in26t75s0eju3>
 
 **Q:** ノイミーで、この子推してるオタク幸せそうだな〜ってメンバー誰ですか
 
@@ -1476,7 +1736,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #156 | 2026-12-03 | <https://mond.how/topics/v1n1eo6r4vuj4ns/4ylscz2pm6o18ff>
+### #183 | 2026-12-03 | <https://mond.how/topics/v1n1eo6r4vuj4ns/4ylscz2pm6o18ff>
 
 **Q:** ノイオーデ、矢野推しなのですが、矢野が入っても弱いよなあとは思います。革命が欲しいというか、どうせやるからにはそういうメンバーが欲しいです。その視点で見ると誰がいいんですかね
 
@@ -1484,7 +1744,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #157 | 2026-12-03 | <https://mond.how/topics/oxjc79996o1wgxk/3df510yt18mawqi>
+### #184 | 2026-12-03 | <https://mond.how/topics/oxjc79996o1wgxk/3df510yt18mawqi>
 
 **Q:** 🦀は爆速認知＋仲良くなると向こうからボケてくれるので通うの楽しいです。
 
@@ -1494,7 +1754,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #158 | 2026-12-03 | <https://mond.how/topics/ja1mw00hph7t5tj/fzgvvlk2td59s8r>
+### #185 | 2026-12-03 | <https://mond.how/topics/ja1mw00hph7t5tj/fzgvvlk2td59s8r>
 
 **Q:** アンコール統率とってるオタク冷笑しちゃうんですけどやっぱり感性間違ってますかね
 
@@ -1502,7 +1762,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #159 | 2026-12-03 | <https://mond.how/topics/al42w26eiyjmzhr/f52lytmj14ox29m>
+### #186 | 2026-12-03 | <https://mond.how/topics/al42w26eiyjmzhr/f52lytmj14ox29m>
 
 **Q:** どの界隈にも女侍らせてるチー牛がいると思うのですがイノジでもいますか？いたら誰とか分かりますか？
 
@@ -1510,7 +1770,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #160 | 2026-12-03 | <https://mond.how/topics/xr7bkdqaz0e9v0t/p019ae84zza9xj0>
+### #187 | 2026-12-03 | <https://mond.how/topics/xr7bkdqaz0e9v0t/p019ae84zza9xj0>
 
 **Q:** おぎはなってちゃんとしっかり悪いことは悪いってオタクに直接伝えるのに、オタクの質が悪すぎてオタクの皆真面目に受け止めないのほんとに可哀想。
 
@@ -1520,7 +1780,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #161 | 2026-12-03 | <https://mond.how/topics/sdoyim8yajd87z9/3ortn5uob9ln8cy>
+### #188 | 2026-12-03 | <https://mond.how/topics/sdoyim8yajd87z9/3ortn5uob9ln8cy>
 
 **Q:** 永田のオタクなのですがオキニはいると思いますか？ 
 
@@ -1528,7 +1788,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #162 | 2026-12-03 | <https://mond.how/topics/llq23dltvhtbkp1/wqqchoq67h2ynmw>
+### #189 | 2026-12-03 | <https://mond.how/topics/llq23dltvhtbkp1/wqqchoq67h2ynmw>
 
 **Q:** オンラインサイン会はSHOWROOMに戻して欲しいよね
 
@@ -1538,7 +1798,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #163 | 2026-12-03 | <https://mond.how/topics/nec65yd7zj17jof/0ooyhpy748fsefp>
+### #190 | 2026-12-03 | <https://mond.how/topics/nec65yd7zj17jof/0ooyhpy748fsefp>
 
 **Q:** ぶっちゃけ本当に美味しい思いしてるオタクって表には何も書かないんだよね。だから推しメンにも信頼されてより関係性が深まる好循環に入っていく。
 
@@ -1546,7 +1806,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #164 | 2026-12-03 | <https://mond.how/topics/k63rn25xd275mqn/a1nrdoad83digho>
+### #191 | 2026-12-03 | <https://mond.how/topics/k63rn25xd275mqn/a1nrdoad83digho>
 
 **Q:** わたしはknswの歌い方が好きです。ともこが百合営業寒いって言ってから一気にぎこちなくなったから、たぶんご本人が見てるので「好きな人もいますよ」が伝わるようにこれも答えてください。
 
@@ -1554,7 +1814,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #165 | 2026-12-03 | <https://mond.how/topics/9fs5i7haddc24md/z6vivqbno5vmkrw>
+### #192 | 2026-12-03 | <https://mond.how/topics/9fs5i7haddc24md/z6vivqbno5vmkrw>
 
 **Q:** 最近の新規って認知にこだわってる気がしてキモイ。現場に通ってるから認知されるのであって、認知されるために現場に通うのはただの承認欲求でしょ。
 
@@ -1562,7 +1822,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #166 | 2026-12-03 | <https://mond.how/topics/ziasnumhbh7tunf/nr93i76clwsy5wv>
+### #193 | 2026-12-03 | <https://mond.how/topics/ziasnumhbh7tunf/nr93i76clwsy5wv>
 
 **Q:** knswはまじで平等金かけてるとかあんまり関係ない超平等。認知されてるかそうじゃないかとかはあるだろうけど
 
@@ -1570,7 +1830,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #167 | 2026-12-03 | <https://mond.how/topics/f3n203hgeutrrac/wrppt63pqzd73lq>
+### #194 | 2026-12-03 | <https://mond.how/topics/f3n203hgeutrrac/wrppt63pqzd73lq>
 
 **Q:** 結構長いこと通ってるけどお話会で推しから見た目に関すること(髪型、服装など)一度も触れられたことがないのですがこれって自分が相当"アレ"だからなんですかね。ちょちょこ新規のレポが流れてくるけど割とみんな何かしら触れられてるみたいで…。
 
@@ -1578,7 +1838,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #168 | 2026-12-03 | <https://mond.how/topics/kcolaogupyz6sbo/xc94jpih30ni2hz>
+### #195 | 2026-12-03 | <https://mond.how/topics/kcolaogupyz6sbo/xc94jpih30ni2hz>
 
 **Q:** これ言っちゃダメかもだけど誰にでも可愛いって言う人に可愛いって言われていちいち舞い上がれるオタクチョロすぎません…？
 
@@ -1588,7 +1848,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #169 | 2026-12-03 | <https://mond.how/topics/ac6d16vwagvazos/1kosdpafjheiast>
+### #196 | 2026-12-03 | <https://mond.how/topics/ac6d16vwagvazos/1kosdpafjheiast>
 
 **Q:** 谷崎の男オタはなぜキモオタが多いのでしょうか？
 
@@ -1596,7 +1856,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #170 | 2026-12-03 | <https://mond.how/topics/tv3pca5uh5l0m6x/n8oawmgg9mhqk0t>
+### #197 | 2026-12-03 | <https://mond.how/topics/tv3pca5uh5l0m6x/n8oawmgg9mhqk0t>
 
 **Q:** ノイ新メン心の奥ではまだ受け入れられてないけど、外には出さないし、変わらず追い続けようと思ってるなら許されるかな？
 
@@ -1604,7 +1864,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #171 | 2026-12-03 | <https://mond.how/topics/mhlwiighu7nhuk7/amjpn790gw6zfhv>
+### #198 | 2026-12-03 | <https://mond.how/topics/mhlwiighu7nhuk7/amjpn790gw6zfhv>
 
 **Q:** 推しにどのような対応をされていたらおきにだと思いますか？
 
@@ -1612,7 +1872,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #172 | 2026-12-03 | <https://mond.how/topics/90xilsrtu9ppiyh/t9ofvktooyh0t76>
+### #199 | 2026-12-03 | <https://mond.how/topics/90xilsrtu9ppiyh/t9ofvktooyh0t76>
 
 **Q:** どんなに好きでも理由があって現場行ってなかったら推してるとは言えないと思う？
 
@@ -1620,7 +1880,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #173 | 2026-12-03 | <https://mond.how/topics/kpivu5t8erfmyfw/1g6y34adyhxezqz>
+### #200 | 2026-12-03 | <https://mond.how/topics/kpivu5t8erfmyfw/1g6y34adyhxezqz>
 
 **Q:** おぎはなは配信でも公開説教するのでそうならないように自分も気をつけよう⋯となりますね
 
@@ -1628,7 +1888,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #174 | 2026-12-03 | <https://mond.how/topics/t525t6uzkvktplz/gibed17qqjq5omu>
+### #201 | 2026-12-03 | <https://mond.how/topics/t525t6uzkvktplz/gibed17qqjq5omu>
 
 **Q:** なんか推しを前にしてテンパって変なこと口走ったり変な行動したりしちゃいそうで怖いんですよね……あとうまく話せなくて無言になっちゃったりとか想像しちゃって😞
 
@@ -1636,7 +1896,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #175 | 2026-12-02 | <https://mond.how/topics/7aajl0bxjul45zt/dambgh3y49st6r4>
+### #202 | 2026-12-02 | <https://mond.how/topics/7aajl0bxjul45zt/dambgh3y49st6r4>
 
 **Q:** 冨田めっちゃ平等そう冨田からの認知エピ全く聞かない
 
@@ -1644,7 +1904,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #176 | 2026-12-02 | <https://mond.how/topics/1o2z1micmilp00i/vu5k3axfryde8lq>
+### #203 | 2026-12-02 | <https://mond.how/topics/1o2z1micmilp00i/vu5k3axfryde8lq>
 
 **Q:** ガチ恋オタクってなんでみんな揃いも揃ってチー牛なんですかね。結婚結婚言う前に鏡見ろよって思いません？本当に結婚したいのであれば積むのと並行して自分磨きもセットだと思うんですが。
 
@@ -1652,7 +1912,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #177 | 2026-12-02 | <https://mond.how/topics/8480nd0abqfo7ic/1nkk3orio0j4ft1>
+### #204 | 2026-12-02 | <https://mond.how/topics/8480nd0abqfo7ic/1nkk3orio0j4ft1>
 
 **Q:** 蟹沢のメロ営業苦手なんですけど私だけですか？メロいって言われたくてやってる感じが苦手です。
 
@@ -1660,7 +1920,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #178 | 2026-12-02 | <https://mond.how/topics/9ewl2oxontglqgm/b13unj6zfgbm68q>
+### #205 | 2026-12-02 | <https://mond.how/topics/9ewl2oxontglqgm/b13unj6zfgbm68q>
 
 **Q:** 何の為に質問答えてるのですか？
 
@@ -1668,7 +1928,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #179 | 2026-12-02 | <https://mond.how/topics/njl3cugkd5xpv09/8h1xswco4lahteu>
+### #206 | 2026-12-02 | <https://mond.how/topics/njl3cugkd5xpv09/8h1xswco4lahteu>
 
 **Q:** 墓にいる蟹沢🚺オタさんへ
 
@@ -1680,7 +1940,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #180 | 2026-12-02 | <https://mond.how/topics/y7nt3iosm1ntqmu/brmqh8hfg8s3jjb>
+### #207 | 2026-12-02 | <https://mond.how/topics/y7nt3iosm1ntqmu/brmqh8hfg8s3jjb>
 
 **Q:** knsw🚺オタです｡対面行っても､ツーショの時もブスには優しいです｡可愛いって必ず言われ調子乗ります｡流れでszkツーショの時塩対応されて「あ､ブスには厳しい⋯」で現実に戻されます｡
 
@@ -1688,7 +1948,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #181 | 2026-12-02 | <https://mond.how/topics/6tg9l6ou2fu2au9/8swp1cifsn9c9gt>
+### #208 | 2026-12-02 | <https://mond.how/topics/6tg9l6ou2fu2au9/8swp1cifsn9c9gt>
 
 **Q:** 🦀の可愛いは挨拶です私も墓にいます
 
@@ -1696,7 +1956,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #182 | 2026-12-02 | <https://mond.how/topics/ctt8nfqirwbuj8w/n81xw2zbhva1hm4>
+### #209 | 2026-12-02 | <https://mond.how/topics/ctt8nfqirwbuj8w/n81xw2zbhva1hm4>
 
 **Q:** 蟹沢って基本女オタなら誰にでも可愛いっていうよ
 
@@ -1706,7 +1966,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #183 | 2026-12-02 | <https://mond.how/topics/dac337qvea37zrb/3jkkrrqzhtuw1ej>
+### #210 | 2026-12-02 | <https://mond.how/topics/dac337qvea37zrb/3jkkrrqzhtuw1ej>
 
 **Q:** 菅波好きメンだったけど、菅波ってオーデのおかげで美化されてるだけで、文春、裏垢、女オタのストーリー足跡、卒業直前のデルドルなど1番グループの足引っ張ってた張本人だし、卒業時期もメンバーが1番忙しくてかつ重大な決断しないといけない1番苦しい時に辞めたし、ちゃんと他メンやノイ推してたら普通に印象最悪じゃないですか？
 
@@ -1716,7 +1976,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #184 | 2026-12-02 | <https://mond.how/topics/1qrsrbpfnttf5c5/8jz1p21tlubyy90>
+### #211 | 2026-12-02 | <https://mond.how/topics/1qrsrbpfnttf5c5/8jz1p21tlubyy90>
 
 **Q:** きゅん、100%認知されてない弱オタでしかもKアリレベル7とかの後方席でも毎回ガッツリレスくれるのでかなり平等だと思います。
 
@@ -1726,7 +1986,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #185 | 2026-12-02 | <https://mond.how/topics/v2oghn9kxia6bu2/hkp7kus1dstmw1x>
+### #212 | 2026-12-02 | <https://mond.how/topics/v2oghn9kxia6bu2/hkp7kus1dstmw1x>
 
 **Q:** knsw🚺ヲタです。ツーショのとき椅子に座ったタイミングで、「かわいい」と小さい声で言われ死んだので今墓の中にいます
 
@@ -1734,7 +1994,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #186 | 2026-12-02 | <https://mond.how/topics/1ccytxmgvjxlhsr/tfi97ndqk2gpgvs>
+### #213 | 2026-12-02 | <https://mond.how/topics/1ccytxmgvjxlhsr/tfi97ndqk2gpgvs>
 
 **Q:** 鈴木の太オタは他メンのオタより承認欲求強くてXでアピールしてる女オタが多いから女オタに贔屓してるイメージになってる気がします。
 
@@ -1744,7 +2004,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #187 | 2026-12-02 | <https://mond.how/topics/0o69zxpmb38xv7n/om5u35io7ea4dm8>
+### #214 | 2026-12-02 | <https://mond.how/topics/0o69zxpmb38xv7n/om5u35io7ea4dm8>
 
 **Q:** knswも女オタの方が良い。
 
@@ -1754,7 +2014,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #188 | 2026-12-02 | <https://mond.how/topics/crr21jtoms46jy0/3b912xhbtil8gl8>
+### #215 | 2026-12-02 | <https://mond.how/topics/crr21jtoms46jy0/3b912xhbtil8gl8>
 
 **Q:** 鈴木も女オタに対応いいイメージなんですけど違うんですか
 
@@ -1762,7 +2022,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #189 | 2026-12-02 | <https://mond.how/topics/kenrl30oc8u2wub/o717bqvn83xo4kw>
+### #216 | 2026-12-02 | <https://mond.how/topics/kenrl30oc8u2wub/o717bqvn83xo4kw>
 
 **Q:** おぎはな悪いことははっきり本人に伝えるのは好感度上がりました
 
@@ -1770,7 +2030,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #190 | 2026-12-02 | <https://mond.how/topics/vn8askvjgibf0be/cu85pxwdxrrznkl>
+### #217 | 2026-12-02 | <https://mond.how/topics/vn8askvjgibf0be/cu85pxwdxrrznkl>
 
 **Q:** 男女対応平等なノイミーメンバーは誰だと思いますか？
 
@@ -1778,7 +2038,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #191 | 2026-12-02 | <https://mond.how/topics/5qjh2cn43hj578x/xfrm5ol90b67lqi>
+### #218 | 2026-12-02 | <https://mond.how/topics/5qjh2cn43hj578x/xfrm5ol90b67lqi>
 
 **Q:** 1stコンからのニアジョイ某メンのオタです
 
@@ -1796,7 +2056,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #192 | 2026-12-02 | <https://mond.how/topics/mrww0ishktzkqbj/48gpmh18u901oxd>
+### #219 | 2026-12-02 | <https://mond.how/topics/mrww0ishktzkqbj/48gpmh18u901oxd>
 
 **Q:** ノイで明らかに女オタの方が対応いいなって子教えて下さい
 
@@ -1806,7 +2066,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #193 | 2026-12-02 | <https://mond.how/topics/0hvc967k2ag331f/veo0e2p8snrbt0x>
+### #220 | 2026-12-02 | <https://mond.how/topics/0hvc967k2ag331f/veo0e2p8snrbt0x>
 
 **Q:** 新メン入って一年くらいした落ち着いてきたらイコみたいにメンバー紹介曲出ると思いますか？
 
@@ -1814,7 +2074,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #194 | 2026-12-02 | <https://mond.how/topics/2vtpvyms687wmfz/nffjaj5d8pdxjdd>
+### #221 | 2026-12-02 | <https://mond.how/topics/2vtpvyms687wmfz/nffjaj5d8pdxjdd>
 
 **Q:** 個人的に谷崎はかなり歌下手だと思うんだけどともこはどう思う？カムバックとか低音すぎる上に音取れてないから聴いてて苦しい
 
@@ -1822,7 +2082,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #195 | 2026-12-02 | <https://mond.how/topics/7k60hinkkjg3mth/tmfcv3t1u05epmz>
+### #222 | 2026-12-02 | <https://mond.how/topics/7k60hinkkjg3mth/tmfcv3t1u05epmz>
 
 **Q:** 長文ですみません。
 
@@ -1838,7 +2098,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #196 | 2026-12-02 | <https://mond.how/topics/o8308cm8ehnhnzj/xlypm94qgezqmrq>
+### #223 | 2026-12-02 | <https://mond.how/topics/o8308cm8ehnhnzj/xlypm94qgezqmrq>
 
 **Q:** ともがみがイコノイジョイ楽曲総選挙とかいうのをやってますが、あれは一体どこに需要があるんですか？
 
@@ -1846,7 +2106,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #197 | 2026-12-02 | <https://mond.how/topics/wdss1jrlfitw0ag/mhlvzn1u4sl3wzh>
+### #224 | 2026-12-02 | <https://mond.how/topics/wdss1jrlfitw0ag/mhlvzn1u4sl3wzh>
 
 **Q:** ノイミーこの子もっと歌割り増やしても良いのではって思うことあるんですけど、ともこさんは何か思うことありますか？
 
@@ -1854,7 +2114,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #198 | 2026-12-02 | <https://mond.how/topics/omvgjoz2wzj8jop/47zg4cyxaszfjny>
+### #225 | 2026-12-02 | <https://mond.how/topics/omvgjoz2wzj8jop/47zg4cyxaszfjny>
 
 **Q:** お渡し会みたいなイベントに行きたい気持ちはあるんですけど、自分に自信がなくてなかなか一歩が踏み出せなくて…。こういうのってみんな最初はそうなんですかね？
 
@@ -1862,7 +2122,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #199 | 2026-12-02 | <https://mond.how/topics/xfojl0t97px0gar/o23zplh56qwv8nw>
+### #226 | 2026-12-02 | <https://mond.how/topics/xfojl0t97px0gar/o23zplh56qwv8nw>
 
 **Q:** 私はノイミーで2人推しがいるんですけど、どっちも同じ熱量で推していてグッズやイベントの枚数も同じだけ買っています。
 
@@ -1876,7 +2136,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #200 | 2026-12-02 | <https://mond.how/topics/p2k3x41grlzfqjg/au3ekym07monku5>
+### #227 | 2026-12-02 | <https://mond.how/topics/p2k3x41grlzfqjg/au3ekym07monku5>
 
 **Q:** 過去に答えていたら申し訳ございません。
 
@@ -1891,7 +2151,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #201 | 2026-12-02 | <https://mond.how/topics/nn6v3cn2pk5kk0j/85zyxczhsqmbv81>
+### #228 | 2026-12-02 | <https://mond.how/topics/nn6v3cn2pk5kk0j/85zyxczhsqmbv81>
 
 **Q:** ふっしーって人、おぎはなにリリイベでSNS？の発言について爆ギレされててwwwwwwwwww(おぎはなの隣のメン推しで、次の番だったので会話全部聞けました)青い顔でレーンから出てったのおもしろすぎておぎはな好きになったwwwwwwwwwwそれでも懲りないからやっぱり障害者だと思います。
 
@@ -1899,7 +2159,7 @@ SNSも細々としかやっておらず、毎回新鮮な気持ちで推しに�
 
 ---
 
-### #202 | 2026-12-02 | <https://mond.how/topics/i3lyc6wusdzh8q3/tgpv2s3pm2gf4gz>
+### #229 | 2026-12-02 | <https://mond.how/topics/i3lyc6wusdzh8q3/tgpv2s3pm2gf4gz>
 
 **Q:** 永田推しってなんでキツいやつ多いんですかね
 
@@ -1912,7 +2172,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #203 | 2026-12-02 | <https://mond.how/topics/vw8debdz1oqwsqk/neie28aol62c45a>
+### #230 | 2026-12-02 | <https://mond.how/topics/vw8debdz1oqwsqk/neie28aol62c45a>
 
 **Q:** ともこはカンペ反対派ぽいけど、まわりの認知あるオタクもみんなカンペ持ってるし、カンペ持ってなかった認知あるやつが気づいてもらえてないのも何回も見てるから、かなり少数派だと思うよ
 
@@ -1920,7 +2180,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #204 | 2026-12-02 | <https://mond.how/topics/xjkaf62qcc751cw/gh4lx8fesnlcj7s>
+### #231 | 2026-12-02 | <https://mond.how/topics/xjkaf62qcc751cw/gh4lx8fesnlcj7s>
 
 **Q:** メンバーのいうグループ内推し変ってのは認知があるオタクが該当するだけで、認知のない人たちはメンバーからしたらただの「無」に過ぎないので何も気にすることないよ
 
@@ -1928,7 +2188,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #205 | 2026-12-02 | <https://mond.how/topics/jibl7ebf08bertj/d9834oi4dai6bc3>
+### #232 | 2026-12-02 | <https://mond.how/topics/jibl7ebf08bertj/d9834oi4dai6bc3>
 
 **Q:** JOYでグッズとか1個も買ってなくてツーショとかも行ってない私のまだグループ内推し変は罪になりませんか？oosdとmrymでずっと迷ってます。2人推すのは男してなしだと思ってるので
 
@@ -1936,7 +2196,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #206 | 2026-12-02 | <https://mond.how/topics/lkxm2gkj0qq2i3e/5cl4evidypz4rin>
+### #233 | 2026-12-02 | <https://mond.how/topics/lkxm2gkj0qq2i3e/5cl4evidypz4rin>
 
 **Q:** どの現場では塞ぎますが、ふっしーと隣席になったときペンラはぶつかりそうになるわだんだん私側によるわで最悪でした。いつ頭打たれるか分からないヒヤヒヤと周りをほんとに見れてない自己中加減で一気に無理になりました。
 
@@ -1944,7 +2204,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #207 | 2026-12-02 | <https://mond.how/topics/2pb3125r5twbsn4/246r7qw5qa00z0c>
+### #234 | 2026-12-02 | <https://mond.how/topics/2pb3125r5twbsn4/246r7qw5qa00z0c>
 
 **Q:** ふっしーがやばいのはもってのほかですが、ふっしーと仲良くしてるオタクも同等だと思います。某🍨推しのyさんとかも同等です。
 
@@ -1952,7 +2212,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #208 | 2026-12-02 | <https://mond.how/topics/9i0a4arkggbo81r/la4wer8u0uyqx4r>
+### #235 | 2026-12-02 | <https://mond.how/topics/9i0a4arkggbo81r/la4wer8u0uyqx4r>
 
 **Q:** ふっしーってもしかしてマジでやばい人ですか？
 
@@ -1964,7 +2224,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #209 | 2026-12-01 | <https://mond.how/topics/nct6nw50p3kripe/ns5m04tsghgncds>
+### #236 | 2026-12-01 | <https://mond.how/topics/nct6nw50p3kripe/ns5m04tsghgncds>
 
 **Q:** 平等主義のオタク意味わかりませんw極端な話、初めてきたオタクとメンバーから認知貰えるくらい印象残したりお金積んで通ったりしてるオタクと同じ対応にしろってことなんですかね？wそんなことを気にする繊細くんはアイドル推すのやめちまえって思うんですがw
 
@@ -1972,7 +2232,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #210 | 2026-12-01 | <https://mond.how/topics/ezf93r9wzr5d444/qawrxylbbw6vh5l>
+### #237 | 2026-12-01 | <https://mond.how/topics/ezf93r9wzr5d444/qawrxylbbw6vh5l>
 
 **Q:** 個撮とお渡しのmond拝見いたしました。
 
@@ -1984,7 +2244,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #211 | 2026-12-01 | <https://mond.how/topics/ppahmjkbk1ya2d2/di9ldfrr566e31t>
+### #238 | 2026-12-01 | <https://mond.how/topics/ppahmjkbk1ya2d2/di9ldfrr566e31t>
 
 **Q:** いまだに新メンバーが入ってくるのを受け入れずに、運営や新メンバーを過剰に批判している人のことをどう思いますか?
 
@@ -1996,7 +2256,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #212 | 2026-12-01 | <https://mond.how/topics/a36r63krnxn3yyy/iieuzfk2sczjgmc>
+### #239 | 2026-12-01 | <https://mond.how/topics/a36r63krnxn3yyy/iieuzfk2sczjgmc>
 
 **Q:** 尾木永田(本田)の男オタクってなんであんなに特段キモイやつばっかりなの？
 
@@ -2006,7 +2266,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #213 | 2026-12-01 | <https://mond.how/topics/u6vlt7xqmsa5l0o/xgnw894be5f8uag>
+### #240 | 2026-12-01 | <https://mond.how/topics/u6vlt7xqmsa5l0o/xgnw894be5f8uag>
 
 **Q:** 男みたいな見た目の女がいっちゃんたち悪いby女おたく
 
@@ -2018,7 +2278,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #214 | 2026-12-01 | <https://mond.how/topics/qnjakppfqgq8uag/1acgngvj0npxodv>
+### #241 | 2026-12-01 | <https://mond.how/topics/qnjakppfqgq8uag/1acgngvj0npxodv>
 
 **Q:** この子が新メンバーだったら嬉しいなって子が3人、ノイには合わなそうと思ってる子が3人います。もし入ってほしい子が誰も受からず、入ってほしくない子が加入したら今後どういう感情で見たらいいか分からず来週を迎えるのが怖いです。その時は自分の見る目が無かったって思うしか無いんですかね〜
 
@@ -2026,7 +2286,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #215 | 2026-12-01 | <https://mond.how/topics/4ber1szz3g69rd1/mdwm2sg12o7k36u>
+### #242 | 2026-12-01 | <https://mond.how/topics/4ber1szz3g69rd1/mdwm2sg12o7k36u>
 
 **Q:** 谷崎は夜職・ホビ垢・不正最前管理たちを一時期優遇しすぎてまともなオタクが離れちゃって、やっと平等に接することを心がけたときには古参がだいぶ消えてました。
 
@@ -2034,7 +2294,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #216 | 2026-12-01 | <https://mond.how/topics/3qkngfvdvc1pggx/gha3p8tt4yhtlw4>
+### #243 | 2026-12-01 | <https://mond.how/topics/3qkngfvdvc1pggx/gha3p8tt4yhtlw4>
 
 **Q:** 山田さん推し（顔認知あり）です。
 
@@ -2049,7 +2309,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #217 | 2026-12-01 | <https://mond.how/topics/90k437uzt9fzdxr/zxlpo4juod9wvnk>
+### #244 | 2026-12-01 | <https://mond.how/topics/90k437uzt9fzdxr/zxlpo4juod9wvnk>
 
 **Q:** 自分で話す内容も決めずにお話会行って、話が続かなかったからといって批判するオタクがいるのは本当になんでなんですかね？w基本こちら側から話す内容決めていきません？典型的なネットイキリやなと冷笑してしまいます
 
@@ -2057,7 +2317,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #218 | 2026-12-01 | <https://mond.how/topics/t5ikbv7qdg7n6pz/xmalj4q3lxtye8d>
+### #245 | 2026-12-01 | <https://mond.how/topics/t5ikbv7qdg7n6pz/xmalj4q3lxtye8d>
 
 **Q:** お渡し会によく行ってるけど、
 
@@ -2069,7 +2329,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #219 | 2026-12-01 | <https://mond.how/topics/417np9ishyfqopk/hblrq82oaiipr84>
+### #246 | 2026-12-01 | <https://mond.how/topics/417np9ishyfqopk/hblrq82oaiipr84>
 
 **Q:** イコ某メンの個撮も行ったことありますが、最近はお渡し会+スペイベの参加してます。もちろん全部行ければいいですが、そこまで財力ないので、、、
 
@@ -2081,7 +2341,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #220 | 2026-12-01 | <https://mond.how/topics/9v70pgzq6cqu7jn/trnt9s5nr3f0yjr>
+### #247 | 2026-12-01 | <https://mond.how/topics/9v70pgzq6cqu7jn/trnt9s5nr3f0yjr>
 
 **Q:** 顔で好きになったんですがリンクや配信みてあれ？なんか違う？ってなることってあるあるですか？推し変は罪ってメンバー言いますが仕方なくないですか？
 
@@ -2089,7 +2349,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #221 | 2026-12-01 | <https://mond.how/topics/l00ncucvvhbpbu6/58ervvg4318qv5t>
+### #248 | 2026-12-01 | <https://mond.how/topics/l00ncucvvhbpbu6/58ervvg4318qv5t>
 
 **Q:** 永田は男女の対応差めっちゃあると思います。
 
@@ -2101,7 +2361,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #222 | 2026-12-01 | <https://mond.how/topics/ei6jrs13vc32hru/huymm8ruv67po5g>
+### #249 | 2026-12-01 | <https://mond.how/topics/ei6jrs13vc32hru/huymm8ruv67po5g>
 
 **Q:** 自分の顔が嫌い＆認知されると離れたくなってしまうのでライブにしか行けていませんが、認知されても関係が続けられる方がほんとうに羨ましいです。来世は自分の顔に自信が持てる人になりたいです。
 
@@ -2109,7 +2369,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #223 | 2026-12-01 | <https://mond.how/topics/7aaljr0yinss6mx/dt6nek4ggw1ckn8>
+### #250 | 2026-12-01 | <https://mond.how/topics/7aaljr0yinss6mx/dt6nek4ggw1ckn8>
 
 **Q:** 尾木女の子にもめちゃくちゃ対応いいし、友達感覚でお迎えしてくれるし話してくれるから関係値の問題やと思いますよ😮‍💨😮‍💨
 
@@ -2117,7 +2377,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #224 | 2026-12-01 | <https://mond.how/topics/3m3vx4jgdfmadzb/nzoahbo2crc6e47>
+### #251 | 2026-12-01 | <https://mond.how/topics/3m3vx4jgdfmadzb/nzoahbo2crc6e47>
 
 **Q:** 宮野矢野成石林中村吉野から選ばれそうですがともこさんの入った方が良い順知りたいです
 
@@ -2127,7 +2387,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #225 | 2026-12-01 | <https://mond.how/topics/2pgh584rmftzach/i9471ry68q53ke9>
+### #252 | 2026-12-01 | <https://mond.how/topics/2pgh584rmftzach/i9471ry68q53ke9>
 
 **Q:** 個撮行くとなんでみんなオキニだって勘違いしちゃうんだろうね。ともこも推しと関係値（笑）あると思ってる派？？
 
@@ -2135,7 +2395,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #226 | 2026-12-01 | <https://mond.how/topics/qwzb67xihz2drrp/4d8w39dcx13rccz>
+### #253 | 2026-12-01 | <https://mond.how/topics/qwzb67xihz2drrp/4d8w39dcx13rccz>
 
 **Q:** リンク少なくてみんな何してるの〜生きてるか心配だよ〜的なこと言ってくるメンバーってほんとに心配なのか、いっぱい送ってほしくて煽ってきてるだけのか実際どっちだと思いますか？笑
 
@@ -2145,7 +2405,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #227 | 2026-12-01 | <https://mond.how/topics/jxlexyo4ko07qav/jsryxrppqxli3u4>
+### #254 | 2026-12-01 | <https://mond.how/topics/jxlexyo4ko07qav/jsryxrppqxli3u4>
 
 **Q:** リンクのアイコン自撮りにして認知狙うオタクどう思いますか？
 
@@ -2153,7 +2413,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #228 | 2026-12-01 | <https://mond.how/topics/gebzvgv8sq6tmc9/za9dfzpwmuq3uok>
+### #255 | 2026-12-01 | <https://mond.how/topics/gebzvgv8sq6tmc9/za9dfzpwmuq3uok>
 
 **Q:** 瀧脇批判どう思う？
 
@@ -2163,7 +2423,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #229 | 2026-12-01 | <https://mond.how/topics/995rcge2duj0q5j/qniewh17wx6vs87>
+### #256 | 2026-12-01 | <https://mond.how/topics/995rcge2duj0q5j/qniewh17wx6vs87>
 
 **Q:** リンク始まった時課金ホイホイコンテンツじゃんと思って反対派だったけど、対面の日の朝にレターで仕事終わりに4部だけ行くことを伝えておいたら第一声お疲れ！間に合ってよかった！って言ってくれて、読んでくれてる実感沸いてリンク大好きになったw
 
@@ -2171,7 +2431,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #230 | 2026-12-01 | <https://mond.how/topics/l2cjvxab3elgumu/6y0rhef0f0nk93y>
+### #257 | 2026-12-01 | <https://mond.how/topics/l2cjvxab3elgumu/6y0rhef0f0nk93y>
 
 **Q:** みんなどれくらいリンク送ってるんだろ。
 
@@ -2181,7 +2441,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #231 | 2026-12-01 | <https://mond.how/topics/rb69km835c6d4m6/fyxjm6shaa0gu1m>
+### #258 | 2026-12-01 | <https://mond.how/topics/rb69km835c6d4m6/fyxjm6shaa0gu1m>
 
 **Q:** 楽曲派オタクどう思いますか？対面やリリイベ興味無いけどライブだけ行く人みたいな
 
@@ -2189,7 +2449,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #232 | 2026-12-01 | <https://mond.how/topics/goc147uf2tg08hj/w1cjskc0tk4r2bb>
+### #259 | 2026-12-01 | <https://mond.how/topics/goc147uf2tg08hj/w1cjskc0tk4r2bb>
 
 **Q:** そもそもお金だせばアイドルと一体一で話せる神制度にあぐらかいてるオタクが多すぎる
 
@@ -2203,7 +2463,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #233 | 2026-12-01 | <https://mond.how/topics/3xmabe2frs1hnhr/ixg7c94ipx1lafn>
+### #260 | 2026-12-01 | <https://mond.how/topics/3xmabe2frs1hnhr/ixg7c94ipx1lafn>
 
 **Q:** 候補生ほとんどはスキル面で指原からアドバイスとか貰ってる中、🍆はただ笑顔になっただけであんな褒めてもらえるなんてオキニは楽でいいですね
 
@@ -2213,7 +2473,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #234 | 2026-12-01 | <https://mond.how/topics/nsqunegqjas1zn2/7ohw81cuaq7z5ok>
+### #261 | 2026-12-01 | <https://mond.how/topics/nsqunegqjas1zn2/7ohw81cuaq7z5ok>
 
 **Q:** ひぃちゃんTOは◯天さんじゃない？
 
@@ -2221,7 +2481,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #235 | 2026-12-01 | <https://mond.how/topics/pqmempifn9pp1yc/x1kbizrazd7ott0>
+### #262 | 2026-12-01 | <https://mond.how/topics/pqmempifn9pp1yc/x1kbizrazd7ott0>
 
 **Q:** 鈴木（尾木もだけど）は女に優しくないけど男にはわりと対応良いと思う。谷崎は女にも優しい。
 
@@ -2229,7 +2489,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #236 | 2026-12-01 | <https://mond.how/topics/nmy0a799zr4c8su/xw4vvfnzbf1dpfy>
+### #263 | 2026-12-01 | <https://mond.how/topics/nmy0a799zr4c8su/xw4vvfnzbf1dpfy>
 
 **Q:** 推し方は顔だけで見るならそれもいいですがイベントとかに通うってなるとやっぱ自分と推しの趣味とか好みが多少なりとも合わないとシンプルに会話にならないですからね
 
@@ -2239,7 +2499,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #237 | 2026-12-01 | <https://mond.how/topics/clld6ab4uidm69r/5m2zl5dbax3glnp>
+### #264 | 2026-12-01 | <https://mond.how/topics/clld6ab4uidm69r/5m2zl5dbax3glnp>
 
 **Q:** 推しメンが好きでオタクしてるわけじゃないんだ 不思議→それな
 
@@ -2249,7 +2509,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #238 | 2026-12-01 | <https://mond.how/topics/ub06smwgywscull/p6xntltvgozjnui>
+### #265 | 2026-12-01 | <https://mond.how/topics/ub06smwgywscull/p6xntltvgozjnui>
 
 **Q:** 鈴木は自分だけ見て欲しい感が強すぎて自分とは合わなかったです。圧営業、嫉妬営業しとけばいいだろ感が否めないのが太客の入れ替わりが激しいことなどに繋がるのかなとともこさんのmond見てて思いました
 
@@ -2257,7 +2517,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #239 | 2026-12-01 | <https://mond.how/topics/w0igsmjscrdnz61/ocxq5rehaoec19u>
+### #266 | 2026-12-01 | <https://mond.how/topics/w0igsmjscrdnz61/ocxq5rehaoec19u>
 
 **Q:** ひぃちゃん対面は自分が最後まで手振ってもひぃちゃんは次の人見てる時あります。ともこさんはその辺の対応も気にされますか？
 
@@ -2265,7 +2525,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #240 | 2026-11-30 | <https://mond.how/topics/k25l4ikiqjctc9k/j8kqu4etpindpvs>
+### #267 | 2026-11-30 | <https://mond.how/topics/k25l4ikiqjctc9k/j8kqu4etpindpvs>
 
 **Q:** ジョイの初期はイコノイを初期から見れなかった中堅コンプが推してたイメージだけど
 
@@ -2275,7 +2535,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #241 | 2026-11-30 | <https://mond.how/topics/sv17192989yxx5k/uq1exapia7c9gbg>
+### #268 | 2026-11-30 | <https://mond.how/topics/sv17192989yxx5k/uq1exapia7c9gbg>
 
 **Q:** イコの某メンに通ってます。
 
@@ -2287,7 +2547,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #242 | 2026-11-30 | <https://mond.how/topics/h3cjwnn2upjwo9x/wecxcwek95ruzzi>
+### #269 | 2026-11-30 | <https://mond.how/topics/h3cjwnn2upjwo9x/wecxcwek95ruzzi>
 
 **Q:** 髙松のくろちゃんは個撮行けなくなった時に「ずっと隣りにいれなくてごめんね」みたいなこと言ってて流石に彼氏ヅラすぎて引いた。
 
@@ -2295,7 +2555,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #243 | 2026-11-30 | <https://mond.how/topics/fl947mfhy7ve9p9/55m88dqvvh2f0qt>
+### #270 | 2026-11-30 | <https://mond.how/topics/fl947mfhy7ve9p9/55m88dqvvh2f0qt>
 
 **Q:** 単推しで拗れてる人と、複数推しで誰にでも好き好き言ってる人ならどっちがいい？
 
@@ -2303,7 +2563,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #244 | 2026-11-30 | <https://mond.how/topics/xen1wr6t0vxlewl/xf5arc8nhchezmu>
+### #271 | 2026-11-30 | <https://mond.how/topics/xen1wr6t0vxlewl/xf5arc8nhchezmu>
 
 **Q:** あえて名前は伏せさせていただきますが、私の推しメンは熱心にレターを呼んでくれる子で、リンクのアイコンをツーショットにしていたら顔と名前を覚えてくれたみたいであっちから名前を呼んでくれました。
 
@@ -2315,7 +2575,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #245 | 2026-11-30 | <https://mond.how/topics/ve15hvgb1psdaqo/emi09ak3ts8zjkb>
+### #272 | 2026-11-30 | <https://mond.how/topics/ve15hvgb1psdaqo/emi09ak3ts8zjkb>
 
 **Q:** 1グループに推し複数人いる人どう思う？
 
@@ -2323,7 +2583,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #246 | 2026-11-30 | <https://mond.how/topics/4qg272rtnaqb6x2/hobq79y28jl682f>
+### #273 | 2026-11-30 | <https://mond.how/topics/4qg272rtnaqb6x2/hobq79y28jl682f>
 
 **Q:** お渡し会って別に強くなくない？笑
 
@@ -2331,7 +2591,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #247 | 2026-11-30 | <https://mond.how/topics/vgdoe7uqyyufvrf/78vf43bik1w5exw>
+### #274 | 2026-11-30 | <https://mond.how/topics/vgdoe7uqyyufvrf/78vf43bik1w5exw>
 
 **Q:** エンカしたりおはツイするオタクは何モチベなんだろうか
 
@@ -2341,7 +2601,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #248 | 2026-11-30 | <https://mond.how/topics/9mroj6u20ac2tvx/h5bakhmrw9voxho>
+### #275 | 2026-11-30 | <https://mond.how/topics/9mroj6u20ac2tvx/h5bakhmrw9voxho>
 
 **Q:** 対面1枚で楽しめることなんてある？
 
@@ -2349,7 +2609,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #249 | 2026-11-30 | <https://mond.how/topics/8x9ceu15ryr54f4/mcsffhyq8ba4zlu>
+### #276 | 2026-11-30 | <https://mond.how/topics/8x9ceu15ryr54f4/mcsffhyq8ba4zlu>
 
 **Q:** レターって皆さん認知のためにやってるんですか？
 
@@ -2363,7 +2623,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #250 | 2026-11-30 | <https://mond.how/topics/waki7ge8pepfwyf/aykdszapwalle8z>
+### #277 | 2026-11-30 | <https://mond.how/topics/waki7ge8pepfwyf/aykdszapwalle8z>
 
 **Q:** ノイミー新メンバーを推したら肩身狭いんですかね？
 
@@ -2371,7 +2631,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #251 | 2026-11-30 | <https://mond.how/topics/8xkon7mhfzp1vzk/ccm63l1fg1gomxh>
+### #278 | 2026-11-30 | <https://mond.how/topics/8xkon7mhfzp1vzk/ccm63l1fg1gomxh>
 
 **Q:** 対バンで興味ないアイドルの時なにしてる？
 
@@ -2379,7 +2639,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #252 | 2026-11-30 | <https://mond.how/topics/w92klhaw2icf6gy/yeercnx1fp6u00w>
+### #279 | 2026-11-30 | <https://mond.how/topics/w92klhaw2icf6gy/yeercnx1fp6u00w>
 
 **Q:** 山田って魚顔だからそこをカメコは気にすべきなのにめっちゃ魚顔に見える写真載せるの酷すぎる
 
@@ -2389,7 +2649,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #253 | 2026-11-30 | <https://mond.how/topics/a5fqq2l874e5kia/cpm3ve1doxjfd0z>
+### #280 | 2026-11-30 | <https://mond.how/topics/a5fqq2l874e5kia/cpm3ve1doxjfd0z>
 
 **Q:** 髙松の個撮ポエマーも周りにいる衣織推しの個撮勢もほんとに態度悪いなーって思います。🥬は対面？の時警備員さんの間入って行って逆走してたし
 
@@ -2397,7 +2657,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #254 | 2026-11-30 | <https://mond.how/topics/zo4cepmgnqo188w/i90600f34dqam58>
+### #281 | 2026-11-30 | <https://mond.how/topics/zo4cepmgnqo188w/i90600f34dqam58>
 
 **Q:** ともこ的に対面手厚いなって思う子誰？
 
@@ -2405,7 +2665,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #255 | 2026-11-30 | <https://mond.how/topics/c4a5od76vlqypa2/ck4h979sgdeu022>
+### #282 | 2026-11-30 | <https://mond.how/topics/c4a5od76vlqypa2/ck4h979sgdeu022>
 
 **Q:** オルスタ論争どう思う？うちわカンペで大荷物の女オタクって邪魔？
 
@@ -2413,7 +2673,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #256 | 2026-11-30 | <https://mond.how/topics/4n50u9nu3r8orva/2xxj6grm0xj2auc>
+### #283 | 2026-11-30 | <https://mond.how/topics/4n50u9nu3r8orva/2xxj6grm0xj2auc>
 
 **Q:** 谷崎に長年通ってるけど、普通に本人があんま喋るの得意じゃないしのんびりしてる性格なだけでこっちから話振ったり喋りやすい話題選んだりすればめちゃくちゃ楽しい時間過ごせるけどな
 
@@ -2423,7 +2683,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #257 | 2026-11-30 | <https://mond.how/topics/pdlrxf955w3ay3b/un7epabts4fesn5>
+### #284 | 2026-11-30 | <https://mond.how/topics/pdlrxf955w3ay3b/un7epabts4fesn5>
 
 **Q:** 最近ひぃさやリンクの更新少ないです
 
@@ -2434,7 +2694,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #258 | 2026-11-30 | <https://mond.how/topics/0b3paaksgrkq4cd/tom0xlp2f9zj8gl>
+### #285 | 2026-11-30 | <https://mond.how/topics/0b3paaksgrkq4cd/tom0xlp2f9zj8gl>
 
 **Q:** リンクの件、グループ違いで申し訳ないのですが、イコ齊藤は対面2回目（1度目はお話会1枚)のリリイベで名前からレター送ってるの言ってくれて感動しました。あれが太いファンが根強くついてる理由の一つかなとか思いました。
 
@@ -2442,7 +2702,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #259 | 2026-11-30 | <https://mond.how/topics/miui9hrnqd94lc8/f7guebpz9colwg9>
+### #286 | 2026-11-30 | <https://mond.how/topics/miui9hrnqd94lc8/f7guebpz9colwg9>
 
 **Q:** ひぃさやのTOって確かにパッと思い浮かぶ人いないですよね
 
@@ -2450,7 +2710,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #260 | 2026-11-30 | <https://mond.how/topics/38xvf8ne3gwzs7r/gnfvm39dmrsnpx5>
+### #287 | 2026-11-30 | <https://mond.how/topics/38xvf8ne3gwzs7r/gnfvm39dmrsnpx5>
 
 **Q:** 6年くらい鈴木推してますが新規には手厚いイメージです。新規に手厚く中堅は軽いのでそこを乗り越えられない人が降りるのかなとは思います。エゴサしてますしリンクも見てるので長く話せばいろんな話ができて楽しいです！
 
@@ -2458,7 +2718,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #261 | 2026-11-30 | <https://mond.how/topics/p591681psx0yazt/zslsrd9yp2uvltx>
+### #288 | 2026-11-30 | <https://mond.how/topics/p591681psx0yazt/zslsrd9yp2uvltx>
 
 **Q:** 元菅波推しですが名無しのシンデレラで気になる子見つけちゃって、もし入ったら推しメンになること想像したら複雑な気持ちなんですがどう思いますか？
 
@@ -2466,7 +2726,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #262 | 2026-11-30 | <https://mond.how/topics/s3wi7e5r3yeu0e7/0uwhmf80tfsdku4>
+### #289 | 2026-11-30 | <https://mond.how/topics/s3wi7e5r3yeu0e7/0uwhmf80tfsdku4>
 
 **Q:** 鈴木谷崎だと自分は谷崎の方が満足度高かったです。鈴木はこっちが何か伝えたいことがある時に少しでも言葉に詰まったり、話し出しが遅いと鈴木が話すだけで終わる。間が怖いのか待てないのか。無の時間がないよう間を埋めている印象。その内容も見た目に関しての見て分かる中身のない話。話してくれてる鈴木を遮って自分の話しをしだすのも…ってなり時間が終わる。新規にとっては有難いし優しいっ。まだ大量買いする程でもないけど複数回目の人からするとうーん。ってなる気がします
 
@@ -2474,7 +2734,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #263 | 2026-11-30 | <https://mond.how/topics/utimiudzprva93a/0wefcwsk66hx9w4>
+### #290 | 2026-11-30 | <https://mond.how/topics/utimiudzprva93a/0wefcwsk66hx9w4>
 
 **Q:** 髙松のくろちゃん叩かれてて嬉しい
 
@@ -2482,7 +2742,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #264 | 2026-11-30 | <https://mond.how/topics/gf75dwuqo7lopsx/8gnfaa8mjxovi4s>
+### #291 | 2026-11-30 | <https://mond.how/topics/gf75dwuqo7lopsx/8gnfaa8mjxovi4s>
 
 **Q:** 鈴木谷崎は、太オタが離れる→中堅層が今ならいけそうと思い大金使う→1.2シングルは個撮やお渡し会、スペイベ前列、ほぼ全通、オンライン100枚など頑張り太オタになる→満足したか面白くないため飽きる→他に推しを見つけそっちが主になる→徐々に金使わなくなる→離れる
 
@@ -2492,7 +2752,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #265 | 2026-11-30 | <https://mond.how/topics/6oewe8ekr2vg3lv/nbtoki6fwiiuhj8>
+### #292 | 2026-11-30 | <https://mond.how/topics/6oewe8ekr2vg3lv/nbtoki6fwiiuhj8>
 
 **Q:** ひぃちゃんの話で思い出したのですが、さややんのLINKも同じタイプ（贈る側がメイン）な気がします。対面のポーズ2種で悩んでることをLINKで送って、ファンからの回答を得て決めていたと思います。しかも、5分後？とかにお礼を言ってポーズ決めていたのでリアルタイムでやり取りしている楽しさとかチェックしてくれているんだという喜びが得られるとは思いました。私の推しメンも多分読んでないタイプの人なので羨ましいです。
 
@@ -2500,7 +2760,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #266 | 2026-11-30 | <https://mond.how/topics/mxbuw49guvnmses/7102en9gule8dwf>
+### #293 | 2026-11-30 | <https://mond.how/topics/mxbuw49guvnmses/7102en9gule8dwf>
 
 **Q:** ローチケでX話題になっていましたが、ともこさんはこのような投稿に肯定派ですか？当該アカウントは推しの顔をアイコンにして鍵にしていたけども、そもそも期限が短くもないのにできなかったのは自己責任じゃないですか？？24時間寝ずに働いてるのなら別話だけどさ😏
 
@@ -2511,7 +2771,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #267 | 2026-11-30 | <https://mond.how/topics/t0kslskakll7lu7/e6j2wuotz12sbwr>
+### #294 | 2026-11-30 | <https://mond.how/topics/t0kslskakll7lu7/e6j2wuotz12sbwr>
 
 **Q:** なにしてるのー？とかばっかり送ってくるメンのことはレター乞食と呼んでます
 
@@ -2519,7 +2779,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #268 | 2026-11-30 | <https://mond.how/topics/wocthjf9u1c9j3c/6mhgt588nu60f4w>
+### #295 | 2026-11-30 | <https://mond.how/topics/wocthjf9u1c9j3c/6mhgt588nu60f4w>
 
 **Q:** 個撮行ったり、外部イベ前列行ってるような頑張ってる男オタクって投稿文「〇〇ですと」みたいな文かポエムしかあげないんですかねWWWWW
 
@@ -2527,7 +2787,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #269 | 2026-11-30 | <https://mond.how/topics/0idxkl8ystvgbrg/52wg1ixa6yyaag4>
+### #296 | 2026-11-30 | <https://mond.how/topics/0idxkl8ystvgbrg/52wg1ixa6yyaag4>
 
 **Q:** https://x.com/abc_tmtnnk/status/2126951009570435327?a=hwuEsM3sD7HGi3jBVmY&s=46
 
@@ -2537,7 +2797,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #270 | 2026-11-30 | <https://mond.how/topics/s7ehbium5em2hsh/vn28lfckap62yjm>
+### #297 | 2026-11-30 | <https://mond.how/topics/s7ehbium5em2hsh/vn28lfckap62yjm>
 
 **Q:** ニアジョイ香川１階女エリアやばすぎました。私はその人たちより後ろの方だったのですが、カンペを上げまくりでせっかくトロッコでメンバーがきても見えなくて悲しかったです。メンバーに気付いてもらえるとすごく騒いで、周りの人たちにも迷惑かかっていました。そしてメンバーに気付いてもらえなかった時は、「おい」とか言ってて流石にアイドルに対して言う言葉ではないと思います。そういう人にかまうメンバーもメンバーですが、、、
 
@@ -2545,7 +2805,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #271 | 2026-11-30 | <https://mond.how/topics/3wsoj1dnsimh7n2/svinwfdf03epjk9>
+### #298 | 2026-11-30 | <https://mond.how/topics/3wsoj1dnsimh7n2/svinwfdf03epjk9>
 
 **Q:** 昔谷崎推してたんですけど平等を意識してるのかサイン会とかみんなほぼ呼ばれるコメント一緒だしライブ行ってもレスが少なくて現場行く必要ないな〜って思っちゃいました
 
@@ -2555,7 +2815,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #272 | 2026-11-30 | <https://mond.how/topics/iho4x8m8e1w6hmq/wlmae73skdvremu>
+### #299 | 2026-11-30 | <https://mond.how/topics/iho4x8m8e1w6hmq/wlmae73skdvremu>
 
 **Q:** 名無しのシンデレラ候補で中村結構いいなと思ってますがセンスないですか?
 
@@ -2563,7 +2823,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #273 | 2026-11-30 | <https://mond.how/topics/ql197ugeisaswy8/s2orszkep6vle42>
+### #300 | 2026-11-30 | <https://mond.how/topics/ql197ugeisaswy8/s2orszkep6vle42>
 
 **Q:** 売れてグループが大きくなると、ライブもイベントも当たりにくくなるし、会場は大きくなってアイドルがどんどん小さくなってしまうと思うと嬉しい反面少し悲しいです。ともこさんはこのような事を思いますか？また、どのように区切りをつけていますでしょうか。
 
@@ -2571,7 +2831,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #274 | 2026-11-30 | <https://mond.how/topics/d0lajx3vh8nskqt/2prky243688136m>
+### #301 | 2026-11-30 | <https://mond.how/topics/d0lajx3vh8nskqt/2prky243688136m>
 
 **Q:** ひぃさやの件失礼します。
 
@@ -2598,7 +2858,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #275 | 2026-11-30 | <https://mond.how/topics/kb46q7ogcyl883h/h9s8rk0s6itwzuo>
+### #302 | 2026-11-30 | <https://mond.how/topics/kb46q7ogcyl883h/h9s8rk0s6itwzuo>
 
 **Q:** ともこさんこんにちは
 
@@ -2610,7 +2870,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #276 | 2026-11-30 | <https://mond.how/topics/7dbhfc6sh00z7x9/iinr0gd5hywf2hu>
+### #303 | 2026-11-30 | <https://mond.how/topics/7dbhfc6sh00z7x9/iinr0gd5hywf2hu>
 
 **Q:** さやは新規の間は楽しいけれど中身がないし全方向に耳当たりの良い言葉吐くだけでオタクひとりひとりを大事にしている感じがしない
 
@@ -2622,7 +2882,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #277 | 2026-11-30 | <https://mond.how/topics/oatqyu90s8de9zl/49rfasl1n26r353>
+### #304 | 2026-11-30 | <https://mond.how/topics/oatqyu90s8de9zl/49rfasl1n26r353>
 
 **Q:** 鈴木推しですが、鈴木のリンクつまらないのは想像通りで何とも思ってない。自分も何人かの他メンのリンク取ってるので、他のメンバーは割と「〇〇どう思う？」と質問を投げかけてくれたり、エピソードや写真など送ってくれて満足度高いのも分かりますが。鈴木は労力をかけずにいつもの人達にレター送って欲しいだけなので。モーメントの時からおはようの一言だけだったし、そもそも配信も昔から面白くはないのに、そんなに期待してる人いるんだ。
 
@@ -2630,7 +2890,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #278 | 2026-11-30 | <https://mond.how/topics/bk9tsk0ebw9x9he/ii5yc38pl0c4qg3>
+### #305 | 2026-11-30 | <https://mond.how/topics/bk9tsk0ebw9x9he/ii5yc38pl0c4qg3>
 
 **Q:** 鈴木のリンクは読む為というか贈る為の方が強くて人によるだろうけど、お話会の時にむちゃくちゃレターの内容に触れてくれるから、触れたくなるような文章書ければすごいいいコンテンツだと思ってますよ。他のメンバーがどれくらいレターについて触れてるのかはわからんけど。
 
@@ -2638,7 +2898,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #279 | 2026-11-30 | <https://mond.how/topics/mlaugfhlv8v5kuw/0f3545kmkxpo151>
+### #306 | 2026-11-30 | <https://mond.how/topics/mlaugfhlv8v5kuw/0f3545kmkxpo151>
 
 **Q:** ひぃさや配信でタワー積むのって大体がタワーで認知されたい人達か、ここ1〜2年で好きになって前からいるオタクにコンプ抱いてる人が多いイメージ。認知貰った人は満足して投げなくなるし、毎回1万投げるよりお話し買った方が有意義だと気づく
 
@@ -2646,7 +2906,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #280 | 2026-11-29 | <https://mond.how/topics/dh4u10y2wrhdo7a/ysn5uc1emv9a7r1>
+### #307 | 2026-11-29 | <https://mond.how/topics/dh4u10y2wrhdo7a/ysn5uc1emv9a7r1>
 
 **Q:** ふ◯しーまじでどうにかならんの？イコラブに迷惑かけすぎでしょ。
 
@@ -2654,7 +2914,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #281 | 2026-11-29 | <https://mond.how/topics/t3nfdvcoeoyyjk9/pg9ahg95et5n5jx>
+### #308 | 2026-11-29 | <https://mond.how/topics/t3nfdvcoeoyyjk9/pg9ahg95et5n5jx>
 
 **Q:** オーディション誰でもいいっておっしゃってましたっけ？
 
@@ -2662,7 +2922,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #282 | 2026-11-29 | <https://mond.how/topics/zkxkyx85w98ze8o/lkbjg2lvlpuizx8>
+### #309 | 2026-11-29 | <https://mond.how/topics/zkxkyx85w98ze8o/lkbjg2lvlpuizx8>
 
 **Q:** 鈴木のリンクがちょっとひどくて、、、写真とかボイスはほとんどないしXでできるような宣伝も多くて、、、そういうところが今言われてるような甘さなのかとか思ったりしてます
 
@@ -2670,7 +2930,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #283 | 2026-11-29 | <https://mond.how/topics/za61znp9oyt4uuv/l4s60n7xl5l05n9>
+### #310 | 2026-11-29 | <https://mond.how/topics/za61znp9oyt4uuv/l4s60n7xl5l05n9>
 
 **Q:** 金かけたファンが偉いのは同意だが、最前管理とか買い子で席や券回収してるやつが偉いとは思わんな。運営やメンバーに入らないところに金落としてどうするん？
 
@@ -2678,7 +2938,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #284 | 2026-11-29 | <https://mond.how/topics/e9oecj6kludjumb/znnx3qpt3fqxp94>
+### #311 | 2026-11-29 | <https://mond.how/topics/e9oecj6kludjumb/znnx3qpt3fqxp94>
 
 **Q:** ノイミーのライブで隣がクソ害悪おじオタで清潔感ない＋振りコピがデカすぎで視界が遮られて不快でした。誰推しか見たら案の定ngt推しであーってなりました
 
@@ -2686,7 +2946,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #285 | 2026-11-29 | <https://mond.how/topics/do2tx1w3li0uijf/u88hwfacu2svg2z>
+### #312 | 2026-11-29 | <https://mond.how/topics/do2tx1w3li0uijf/u88hwfacu2svg2z>
 
 **Q:** ひぃさやSRの壇上メンツまじで数ヶ月おきに入れ替わってるから熱狂的なオタクが現れてはすぐ他界するってイメージ
 
@@ -2696,7 +2956,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #286 | 2026-11-29 | <https://mond.how/topics/troexvuurktmizu/j6r4hd6ubei6l65>
+### #313 | 2026-11-29 | <https://mond.how/topics/troexvuurktmizu/j6r4hd6ubei6l65>
 
 **Q:** ともこさんが考える現在のノイミーの人気順を教えてほしいです
 
@@ -2704,7 +2964,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #287 | 2026-11-29 | <https://mond.how/topics/1v8q20c6ps7uubi/88zt7mgxsedg29m>
+### #314 | 2026-11-29 | <https://mond.how/topics/1v8q20c6ps7uubi/88zt7mgxsedg29m>
 
 **Q:** さわやかなサウンドで恋のときめきを描く正統派アイドルグループ、≠ME（ノットイコールミー）。ティーンの青春を映し出すピュアな楽曲を得意とする。 ← Apple musicの紹介 この頃のノイミーに戻りたい
 
@@ -2712,7 +2972,7 @@ https://x.com/notequal_hiro/status/2127795393119608861?a=_7Fyp7jhAwYGiaDKRes&s=4
 
 ---
 
-### #288 | 2026-11-29 | <https://mond.how/topics/pqbc44a3cfewe5q/d010jh2s96h77lo>
+### #315 | 2026-11-29 | <https://mond.how/topics/pqbc44a3cfewe5q/d010jh2s96h77lo>
 
 **Q:** 転売などで不正してフェスとか入ってる人達はどう思いますか
 
@@ -2724,7 +2984,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #289 | 2026-11-29 | <https://mond.how/topics/dz0gs3r4zwhyyt2/n63ow0yicjedsl1>
+### #316 | 2026-11-29 | <https://mond.how/topics/dz0gs3r4zwhyyt2/n63ow0yicjedsl1>
 
 **Q:** マカ豚って自分のことももか推しのTOだと思ってるんですかね。思ってるんだとしたら本当にやめて欲しいです
 
@@ -2732,7 +2992,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #290 | 2026-11-29 | <https://mond.how/topics/1okuxc92nrx5uxy/5ej36zaay48jruc>
+### #317 | 2026-11-29 | <https://mond.how/topics/1okuxc92nrx5uxy/5ej36zaay48jruc>
 
 **Q:** 鈴木は確かに特に2021〜2023年は今の櫻井川中子くらいガツガツ感もやる気もあったのに、想わせ以降は閉鎖的になってしまった印象が強いです。自分やノイミーを沢山の人に知って欲しい→自分を好きで居てくれる人だけで良いってなった気がします。
 
@@ -2742,7 +3002,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #291 | 2026-11-29 | <https://mond.how/topics/e9a5tdl6h8kwzou/17eu9latxh3bhtr>
+### #318 | 2026-11-29 | <https://mond.how/topics/e9a5tdl6h8kwzou/17eu9latxh3bhtr>
 
 **Q:** ノイミー好きだったけど冨田センターが正しい、みんなそう思ってるっていう同調圧力で行くのやめた
 
@@ -2752,7 +3012,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #292 | 2026-11-29 | <https://mond.how/topics/t0lvcp5xxj476ry/7qeirne0gjv941u>
+### #319 | 2026-11-29 | <https://mond.how/topics/t0lvcp5xxj476ry/7qeirne0gjv941u>
 
 **Q:** うるさいオタクが嫌い、、わかります！
 
@@ -2764,7 +3024,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #293 | 2026-11-29 | <https://mond.how/topics/jdeyjrbqfbho9ov/y211ln3womgtzch>
+### #320 | 2026-11-29 | <https://mond.how/topics/jdeyjrbqfbho9ov/y211ln3womgtzch>
 
 **Q:** オーデの話ばっかの時にごめんなさい
 
@@ -2786,7 +3046,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #294 | 2026-11-29 | <https://mond.how/topics/39hxtejkd8injde/e72x6rp0w58oe5e>
+### #321 | 2026-11-29 | <https://mond.how/topics/39hxtejkd8injde/e72x6rp0w58oe5e>
 
 **Q:** 3周年の時目の前に居た永田オタがユニット曲ゾーンの時に座ってスマホいじり出したときうわ永田オタきめ〜ってなったので私は推しのペンラ振ってるいじょう推しの出てないユニット曲の時もちゃんと立ってペンラも振るようにしてます
 
@@ -2798,7 +3058,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #295 | 2026-11-29 | <https://mond.how/topics/mubl9leiv4kjjyg/27gi8oin492dbve>
+### #322 | 2026-11-29 | <https://mond.how/topics/mubl9leiv4kjjyg/27gi8oin492dbve>
 
 **Q:** まってほんと4連女クソ邪魔でしたWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW私はその人たちと被る位置でより後ろの席だったので、ペンラとかカンペ上げまくりなのが丸見えで😔
 
@@ -2806,7 +3066,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #296 | 2026-11-29 | <https://mond.how/topics/rx7y6ugjrlmdwp7/3xr5sh6o37grip1>
+### #323 | 2026-11-29 | <https://mond.how/topics/rx7y6ugjrlmdwp7/3xr5sh6o37grip1>
 
 **Q:** 名無しのシンデレラ公開収録の日は、普段の現場以上に厳しく終日撮影禁止と取り締まっており、注意されている人も何人もいました。
 
@@ -2816,7 +3076,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #297 | 2026-11-29 | <https://mond.how/topics/fawig92r6a4df0v/iaqj0cazha7uvx4>
+### #324 | 2026-11-29 | <https://mond.how/topics/fawig92r6a4df0v/iaqj0cazha7uvx4>
 
 **Q:** ノイミーの生写真封入パターン
 
@@ -2831,7 +3091,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #298 | 2026-11-29 | <https://mond.how/topics/301hp0vo0im2aij/pcwz2ho2m8nf301>
+### #325 | 2026-11-29 | <https://mond.how/topics/301hp0vo0im2aij/pcwz2ho2m8nf301>
 
 **Q:** イコノイジョイに限らず他所のオタク見ててもそうだけど弱いオタクが多いというか弱いからオタクになったタイプの奴が多すぎる
 
@@ -2839,7 +3099,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #299 | 2026-11-29 | <https://mond.how/topics/t00foj0zsnvcyz3/ne647o871joqoxo>
+### #326 | 2026-11-29 | <https://mond.how/topics/t00foj0zsnvcyz3/ne647o871joqoxo>
 
 **Q:** イコ→ノイはそこまでですが、イコ→ジョイはイコで大した功績作れなかった新規がまだ認知もらいやすいから行ってるイメージですね。
 
@@ -2849,7 +3109,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #300 | 2026-11-29 | <https://mond.how/topics/gbtc8vqcpy9mlco/md7lzq1trhiw0j6>
+### #327 | 2026-11-29 | <https://mond.how/topics/gbtc8vqcpy9mlco/md7lzq1trhiw0j6>
 
 **Q:** 芸人のラジオが好きでたまたま流れてきた冨田のこけけのラジオからノイミーにハマった者ですがあんなにいい子でよく笑う子が歌声が原因でこれ以上上にいけないとか言われてるの可哀想すぎて😭😭もう今のアイドルはみんなX消してほしいです！Xになってから見てもないサジェスト多くなってマイナス意見とか普通に流れてくるのゴミすぎて。
 
@@ -2857,7 +3117,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #301 | 2026-11-29 | <https://mond.how/topics/thlu8st1v7id208/8kpq156mc96w3uz>
+### #328 | 2026-11-29 | <https://mond.how/topics/thlu8st1v7id208/8kpq156mc96w3uz>
 
 **Q:** ニアジョイ香川1階の女エリだったんですけど近くの4連してる女の人たちが興味ない曲の時座ってスマホ見たりメイク直ししたり、トロッコ来た時カンペをありえない高さまで上げててすごい不快でした。振りコピも動きが大きすぎて視界に入れたくなくても入ってきて最悪でした。楽しむのはいいけどもうちょっと周りに配慮できないんですかね？
 
@@ -2865,7 +3125,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #302 | 2026-11-29 | <https://mond.how/topics/roys6f62wg6y26s/7w8caf14o4h8g4o>
+### #329 | 2026-11-29 | <https://mond.how/topics/roys6f62wg6y26s/7w8caf14o4h8g4o>
 
 **Q:** イコラブ作ったときに指Pがセンターを目指すグループではないみたいたこと言ってなかったっけ
 
@@ -2877,7 +3137,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #303 | 2026-11-29 | <https://mond.how/topics/qzimsifyrv27dcl/ytyzadsp35z6kke>
+### #330 | 2026-11-29 | <https://mond.how/topics/qzimsifyrv27dcl/ytyzadsp35z6kke>
 
 **Q:** 冨田叩かれてるけど冨田オタが長年他メンを叩き続けたツケがようやく回ってきただけで今更被害者面すんなよって思いました。鈴木叩いたの一生許さないから。オタクがメンバーに迷惑かける良い例だから皆さんよく覚えておいてね。
 
@@ -2885,7 +3145,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #304 | 2026-11-29 | <https://mond.how/topics/d0kv5zp21x03d4o/7bh6evdges364ef>
+### #331 | 2026-11-29 | <https://mond.how/topics/d0kv5zp21x03d4o/7bh6evdges364ef>
 
 **Q:** 新曲のたびに推しが歌唱力のことやとか運営のゴリ押しとか言われるのに疲れて、最近では推しの活躍を素直に喜べなくなってきました。歌割りが増えたのもセンター曲が増えたのも全部推しが頑張ってくれた結果だと思ってるのに、どこかで他のメンバーのオタクへ対する後ろめたさがあったのですが、ともこさんの『必要されているだけ』の言葉に勝手に救われました。これからも推しのためだけに応援していこうと思います。
 
@@ -2893,7 +3153,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #305 | 2026-11-29 | <https://mond.how/topics/aacxbju9dy61234/87afkvy8n1k61qk>
+### #332 | 2026-11-29 | <https://mond.how/topics/aacxbju9dy61234/87afkvy8n1k61qk>
 
 **Q:** イコノイジョイ専門ファンで有りながら他の48グループとかを見下す奴ってアイドルファン失格ですよね
 
@@ -2901,7 +3161,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #306 | 2026-11-29 | <https://mond.how/topics/gnnf8rslfd1qci0/65zrqstyfswany1>
+### #333 | 2026-11-29 | <https://mond.how/topics/gnnf8rslfd1qci0/65zrqstyfswany1>
 
 **Q:** 「やらかしメン」についてですが、尾木表題はやっぱりキツいかな…谷崎鈴木は村の中の話だからいいんだけど、尾木は猫だけひとり歩きして、ノイミーは知らないけど猫の件は知ってるって層が多すぎる。それでグループが敬遠されるのは勿体無い。もちろんカップリングとかは全員センターやってほしい。盛り上げ上手だし、ライブで盛り上がる曲
 
@@ -2909,7 +3169,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #307 | 2026-11-28 | <https://mond.how/topics/mfbt327qe6o7tky/emcntce0mmwwd01>
+### #334 | 2026-11-28 | <https://mond.how/topics/mfbt327qe6o7tky/emcntce0mmwwd01>
 
 **Q:** 過去にいつまでも固執しないっていっても今はただの昔話だよね〜ってなるかもしれないけどじゃあ当時はどう思ってたの？
 
@@ -2922,7 +3182,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #308 | 2026-11-28 | <https://mond.how/topics/0eo8pkgp0gxi9rl/zw07kkagado34mb>
+### #335 | 2026-11-28 | <https://mond.how/topics/0eo8pkgp0gxi9rl/zw07kkagado34mb>
 
 **Q:** ニアジョイ香川昼公演の3階で、明らかにお酒が入ってる状態で、その場でも飲んでる害悪男4連の後ろにいたんですけど、誰もスタッフ注意しにこないし、隣の方が被害受けててアンコールあたりで何か喧嘩してて可哀想でした。ノンフィクションの落ちサビの一連もその人たちです。ニアジョイのオタクって、こういうオタクばっかりなんですか？
 
@@ -2930,7 +3190,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #309 | 2026-11-28 | <https://mond.how/topics/cx40iucu4baj8zd/efgptbt6i7zy846>
+### #336 | 2026-11-28 | <https://mond.how/topics/cx40iucu4baj8zd/efgptbt6i7zy846>
 
 **Q:** やっぱイコ→ジョイに流れるオタクってジョイの方が券取りやすいしライブでも厄介できるからってカスみたいな理由の人多いですよね
 
@@ -2942,7 +3202,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #310 | 2026-11-28 | <https://mond.how/topics/bimfuf8w4pibbuv/nhlj8fvkessspbd>
+### #337 | 2026-11-28 | <https://mond.how/topics/bimfuf8w4pibbuv/nhlj8fvkessspbd>
 
 **Q:** 鈴木は過去にくもふわちゃんって名前で愚痴垢やってて写真誤爆してやらかしてるんだからそりゃやらかしメンがグループ代表の表題センターには立って欲しくないよ
 
@@ -2956,7 +3216,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #311 | 2026-11-28 | <https://mond.how/topics/5ndvnd36ic8yewi/q4eed65amczyphn>
+### #338 | 2026-11-28 | <https://mond.how/topics/5ndvnd36ic8yewi/q4eed65amczyphn>
 
 **Q:** 明らかに人気実力に見合ってないメンバーが押されることを必要とされてる、期待されてるって言い方するならじゃあそれ以外のメンバーはどうなんの？
 
@@ -2969,7 +3229,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #312 | 2026-11-28 | <https://mond.how/topics/c63fce1vz1xx8ci/nhzrcuuz5v8g682>
+### #339 | 2026-11-28 | <https://mond.how/topics/c63fce1vz1xx8ci/nhzrcuuz5v8g682>
 
 **Q:** ともこさんが全部言いたいこと言ってくださってるので共感が止まりません
 
@@ -2981,7 +3241,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #313 | 2026-11-28 | <https://mond.how/topics/k36abemn1mismqp/pfj5m0ubx15qq9q>
+### #340 | 2026-11-28 | <https://mond.how/topics/k36abemn1mismqp/pfj5m0ubx15qq9q>
 
 **Q:** おぎはな舞台きっかけでノイミーにハマった者です。舞台界隈は金も使わない茶の間が愚痴垢作って匿名箱設置してご意見番（笑）やってるキッショいのがほとんどなのでともこさんみたいなグループを前から見てきてお金も使ってきたんだろうなとわかる回答が気持ちいいし、金使えない奴がキショいのはどの界隈でも同じなんだーと、もはや感動してます。
 
@@ -2989,7 +3249,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #314 | 2026-11-28 | <https://mond.how/topics/zyaecc0kxm5uk8t/i1dnjbpioyxlj3c>
+### #341 | 2026-11-28 | <https://mond.how/topics/zyaecc0kxm5uk8t/i1dnjbpioyxlj3c>
 
 **Q:** 菜々風ちゃん謝ってて辛いです
 
@@ -2999,7 +3259,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #315 | 2026-11-28 | <https://mond.how/topics/c41ku84xm02pbiv/8xc5hto5o2jm5aw>
+### #342 | 2026-11-28 | <https://mond.how/topics/c41ku84xm02pbiv/8xc5hto5o2jm5aw>
 
 **Q:** 冨田のセンターに不満はないけど、自分の推しがセンターになるところは見たくてもあの頃の鈴木のことを考えると推しのセンター見たいって言えないノイミーのオタクは多いだろうな
 
@@ -3007,7 +3267,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #316 | 2026-11-28 | <https://mond.how/topics/5r1rsezo2lc544w/1bmsr0ax6axy7g2>
+### #343 | 2026-11-28 | <https://mond.how/topics/5r1rsezo2lc544w/1bmsr0ax6axy7g2>
 
 **Q:** 想わせの頃はまだ配信してるメンバー多かったので、暇な時は推し以外の配信も見てたのですが、想わせ期間（特に8〜9月）の鈴木は明らか病んでて今にも泣きそう壊れる寸前って感じで、あの鈴木を見てたら、推しにも他メンにもセンターやってとか見たいとか言えないかも。自分はです。ともこさんの考えも分かります。
 
@@ -3017,7 +3277,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #317 | 2026-11-28 | <https://mond.how/topics/i9xoboe51vsylhg/s0fy1ki2mbzcok8>
+### #344 | 2026-11-28 | <https://mond.how/topics/i9xoboe51vsylhg/s0fy1ki2mbzcok8>
 
 **Q:** イコノイジョイの男ファンまじできもいやつ多いと思うんですけどどう思いますか。悪目立ちしてるだけですかね
 
@@ -3027,7 +3287,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #318 | 2026-11-28 | <https://mond.how/topics/6x02wxmy6jii7bl/y8jkad6e712n252>
+### #345 | 2026-11-28 | <https://mond.how/topics/6x02wxmy6jii7bl/y8jkad6e712n252>
 
 **Q:** 最近の歌声に関する投稿が多いですよね、
 
@@ -3044,7 +3304,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #319 | 2026-11-28 | <https://mond.how/topics/6942vtqxra0hs62/p0rpjqw28ofdykw>
+### #346 | 2026-11-28 | <https://mond.how/topics/6942vtqxra0hs62/p0rpjqw28ofdykw>
 
 **Q:** イコノイジョイ（特にノイジョイ）はセンターになりたいって思っているメンバーがいるとしても言えない雰囲気ありません？AKBや坂道のように表題センター立ちたい！って宣言しても、応援より批判の声が大き過ぎて
 
@@ -3052,7 +3312,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #320 | 2026-11-28 | <https://mond.how/topics/wx6yhxenj70g54r/o8335emougqv86m>
+### #347 | 2026-11-28 | <https://mond.how/topics/wx6yhxenj70g54r/o8335emougqv86m>
 
 **Q:** 冨田の歌唱力とゴリ押しに物申してる人多いですけど、ここ1年で明らかにゴリ押しされててパートが爆増した永田に関して物申してる人はいないですよね、グループ下位レベル歌唱力なのに。何の差なんでしょうか。
 
@@ -3060,7 +3320,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #321 | 2026-11-28 | <https://mond.how/topics/tik9u35bv3vudrl/9l9h3jcr2li7r52>
+### #348 | 2026-11-28 | <https://mond.how/topics/tik9u35bv3vudrl/9l9h3jcr2li7r52>
 
 **Q:** 結局表題センターは人気(売上)がある程度ある子じゃないとできないわけで"センターに立ちたい子がいるなら背中押してあげたい"って言ったところでじゃあセンターになりたいと思う子が居たとしてその子がセンター立てるようにお話会積んであげるわけでもないでしょ？
 
@@ -3073,7 +3333,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #322 | 2026-11-28 | <https://mond.how/topics/zs86164f8s4wd2c/tib4jxoa666x3ja>
+### #349 | 2026-11-28 | <https://mond.how/topics/zs86164f8s4wd2c/tib4jxoa666x3ja>
 
 **Q:** 裏事情とか何にも知らないくせに一部分だけ見てメンバーのことをオキニとか言う奴が心底嫌いです。こういう奴が妄想でメンバー叩きするんやろうな
 
@@ -3081,7 +3341,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #323 | 2026-11-28 | <https://mond.how/topics/5anem2pzc479tio/m6w1lgolmthzycv>
+### #350 | 2026-11-28 | <https://mond.how/topics/5anem2pzc479tio/m6w1lgolmthzycv>
 
 **Q:** ともこはキモいオタクに厳しいだけで基本的にメンバーに対しての愛はめちゃくちゃ感じて好き
 
@@ -3089,7 +3349,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #324 | 2026-11-28 | <https://mond.how/topics/8cle1pgf1y2wv4i/zqop67qfjwag9gd>
+### #351 | 2026-11-28 | <https://mond.how/topics/8cle1pgf1y2wv4i/zqop67qfjwag9gd>
 
 **Q:** 尾木と川中子ラスラス期の髪型に戻ってるので次のシングル青春系期待してます
 
@@ -3100,7 +3360,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #325 | 2026-11-28 | <https://mond.how/topics/efurpsoh5ui2sl2/im2q0t5rlevia9g>
+### #352 | 2026-11-28 | <https://mond.how/topics/efurpsoh5ui2sl2/im2q0t5rlevia9g>
 
 **Q:** イコはこのメンバーであと何年続けると思いますか？僕は長く見積ってあと4年とかな気がしてます
 
@@ -3108,7 +3368,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #326 | 2026-11-28 | <https://mond.how/topics/jdfh9zl940k327w/r5w1irgbl51eg2r>
+### #353 | 2026-11-28 | <https://mond.how/topics/jdfh9zl940k327w/r5w1irgbl51eg2r>
 
 **Q:** イコラブオタみてても思うけど誰でも表題センターなれると思ってる人ってほんとに何も分かってないと思う
 
@@ -3121,7 +3381,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #327 | 2026-11-28 | <https://mond.how/topics/mqsal644avwcml0/id6lcya3k0mjrd1>
+### #354 | 2026-11-28 | <https://mond.how/topics/mqsal644avwcml0/id6lcya3k0mjrd1>
 
 **Q:** どうみてもノイミー通ってすらないアンチがどうしたらノイミーが伸びるかって的はずれなポストたくさんしててまじキモイ
 
@@ -3134,7 +3394,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #328 | 2026-11-28 | <https://mond.how/topics/cyk5gb9ezim8a85/4t6mff0ua9ssj67>
+### #355 | 2026-11-28 | <https://mond.how/topics/cyk5gb9ezim8a85/4t6mff0ua9ssj67>
 
 **Q:** みるてんが前に誹謗中傷された時はその日のうちに運営が注意喚起のポストしてたので誹謗中傷されたメンバーによって運営の対応に差を付けるの悲しくなるからやめてほしい
 
@@ -3147,7 +3407,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #329 | 2026-11-28 | <https://mond.how/topics/n4mmo7l62ufuiwj/1kgyd3c52jqj161>
+### #356 | 2026-11-28 | <https://mond.how/topics/n4mmo7l62ufuiwj/1kgyd3c52jqj161>
 
 **Q:** メンバーがドーム目指してることについてはともこさんの意見と反しますがどう思いますか？
 
@@ -3155,7 +3415,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #330 | 2026-11-28 | <https://mond.how/topics/wtcbso81js7cy0g/5uinrk9mvfmzlfd>
+### #357 | 2026-11-28 | <https://mond.how/topics/wtcbso81js7cy0g/5uinrk9mvfmzlfd>
 
 **Q:** 自称評論家達はそんなに冨田が邪魔でノイミーから出ていって欲しいんですね😔ライン越え発言してる人もいるので早く運営動いて欲しいです。
 
@@ -3165,7 +3425,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #331 | 2026-11-28 | <https://mond.how/topics/3xmkq2kvkoamwv3/4zw3qaxt8z4u92b>
+### #358 | 2026-11-28 | <https://mond.how/topics/3xmkq2kvkoamwv3/4zw3qaxt8z4u92b>
 
 **Q:** ノイ主現（5年目）のオタクですが、LINKが始まっても対面だったりライブだったりと自分のファン以外と触れ合う機会があった日は必ずと言っていいほどMOMENTを更新する川中子はすごいと思います。他メン推しですが、通知が来るたび感心してしまいます。そういうマメなところが注目されたらいいのになと願っています。
 
@@ -3173,7 +3433,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #332 | 2026-11-28 | <https://mond.how/topics/p6fcqdihwz29snl/lpij67umxgl18qn>
+### #359 | 2026-11-28 | <https://mond.how/topics/p6fcqdihwz29snl/lpij67umxgl18qn>
 
 **Q:** 川中子センター否定派です。鈴木がセンターになった時の冨田オタからのアンチがすごくて見てられませんでした。最年少があんな批判されたら、、と思うとずっと一生冨田がセンターやるべきだも思います。
 
@@ -3181,7 +3441,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #333 | 2026-11-28 | <https://mond.how/topics/wb4jc21yq0vut28/tu7mrvtueh0taem>
+### #360 | 2026-11-28 | <https://mond.how/topics/wb4jc21yq0vut28/tu7mrvtueh0taem>
 
 **Q:** ちゃんと積んでるけどそれを見せつけるようにSNSに載せないオタクかっけぇよね。
 
@@ -3189,7 +3449,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #334 | 2026-11-28 | <https://mond.how/topics/12y9vxud572b9bo/cuv78f4qmjpk8jb>
+### #361 | 2026-11-28 | <https://mond.how/topics/12y9vxud572b9bo/cuv78f4qmjpk8jb>
 
 **Q:** ともこさんの「センターに立ちたい子が立ってグループの色を増やして欲しい(ざっくり要約)」って言葉にめちゃくちゃ頷いてます
 
@@ -3203,7 +3463,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #335 | 2026-11-28 | <https://mond.how/topics/8m7dg9vu48kh3cg/txsz71mjzycae9v>
+### #362 | 2026-11-28 | <https://mond.how/topics/8m7dg9vu48kh3cg/txsz71mjzycae9v>
 
 **Q:** 最前ではないけど撮可で自分が目線もらってるところ切り取ってSNSに載せてるオタクどう思いますか？
 
@@ -3213,7 +3473,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #336 | 2026-11-27 | <https://mond.how/topics/d1w23c88kaan66g/o7dvuc6q0qcr4x2>
+### #363 | 2026-11-27 | <https://mond.how/topics/d1w23c88kaan66g/o7dvuc6q0qcr4x2>
 
 **Q:** ノイの歌ばかり叩かれてるけど、完全体を見たい人はイノジのオタクは向いてない。私はイコもジョイも足りないものはあると感じてるし、それを知らないならまだなんちゃって推し活の域を出てないからイコのデビュー曲からやり直してください。
 
@@ -3221,7 +3481,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #337 | 2026-11-27 | <https://mond.how/topics/n933luoqkh0jsy3/zsa4vkj3s153q20>
+### #364 | 2026-11-27 | <https://mond.how/topics/n933luoqkh0jsy3/zsa4vkj3s153q20>
 
 **Q:** 自分は菜々風の癖のある歌声（特に青春ソング）が大好きでノイミーを推してるものです。
 
@@ -3237,7 +3497,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #338 | 2026-11-27 | <https://mond.how/topics/r1by4m8ii956ypm/o3a8v7q7hsi6ux5>
+### #365 | 2026-11-27 | <https://mond.how/topics/r1by4m8ii956ypm/o3a8v7q7hsi6ux5>
 
 **Q:** 売上的に厳しいのはわかってるけど、川中子センターとか結構いいと思うんだけどなぁ。君スパ神だし、SNSもしっかりマメに更新してるし、歌うのほんとに好きなんだろうなってのが伝わるから最年少で遠慮とかあるかもだけど本人にやる気があるならやってみて欲しい。オーディションより批判が来ることなんてないんだから色んな人センターにたたせて色んな曲挑戦してもいいんじゃないって個人的に思う。
 
@@ -3245,7 +3505,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #339 | 2026-11-27 | <https://mond.how/topics/etyienh6lsoqkm1/01sasyo1nue9xj7>
+### #366 | 2026-11-27 | <https://mond.how/topics/etyienh6lsoqkm1/01sasyo1nue9xj7>
 
 **Q:** ノイミーは泥臭さが好きなんですよ。変にキラキラしすぎてないというか、底から必死に這い上がってきました！みたいなところが好きなんです。今って「癖のない王道キラキラアイドル」の枠に当てはめられがちというか、その枠から少しでも外れていたら大批判。それって、個性潰してません？彼女たちには変なアンチには屈さずにノイミーらしさを貫いてほしいです😭でも、彼女たちはノイミーらしさという言葉に苦しめられてきたのかもしれないな、とも思ったり。
 
@@ -3253,7 +3513,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #340 | 2026-11-27 | <https://mond.how/topics/a1gv2w83mbj9wdi/rntozemc0tazrsy>
+### #367 | 2026-11-27 | <https://mond.how/topics/a1gv2w83mbj9wdi/rntozemc0tazrsy>
 
 **Q:** ともこさんこんにちは。個人的な意見を勝手ながら送らせていただきます。
 
@@ -3263,7 +3523,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #341 | 2026-11-27 | <https://mond.how/topics/2exzmdb9ml11geu/lfts12g1xi0ugwv>
+### #368 | 2026-11-27 | <https://mond.how/topics/2exzmdb9ml11geu/lfts12g1xi0ugwv>
 
 **Q:** そうやってコアなファンが新規ニワカ層を排除してるからノイミーは人気出ないんだね
 
@@ -3273,7 +3533,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #342 | 2026-11-27 | <https://mond.how/topics/vmmr39gg9eq10h8/whd42phct5pjqc9>
+### #369 | 2026-11-27 | <https://mond.how/topics/vmmr39gg9eq10h8/whd42phct5pjqc9>
 
 **Q:** メンカラにまで文句言い出すやついてガチ草です😁😁😁メンカラに納得感ないだのもっと自分のものにしろだの　なんの評価？お前に関係ないwwww😁　マジで面白くてともこさんに言いたかったです
 
@@ -3281,7 +3541,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #343 | 2026-11-27 | <https://mond.how/topics/324e9staos9nqbe/iyjxn8cwscd8on6>
+### #370 | 2026-11-27 | <https://mond.how/topics/324e9staos9nqbe/iyjxn8cwscd8on6>
 
 **Q:** 蟹沢オタクで強い人といえば
 
@@ -3289,7 +3549,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #344 | 2026-11-27 | <https://mond.how/topics/5o4cufwric2awtk/en9s3mi68hbomp8>
+### #371 | 2026-11-27 | <https://mond.how/topics/5o4cufwric2awtk/en9s3mi68hbomp8>
 
 **Q:** センター時々変わった方が面白いなーとは思うし、圧強い癖強いは分からなくもないけど、ななかがセンター向いてないは思ったことない。というか本当にそうなら指原がセンターから下ろしてるでしょ。指原が使い続けてることが答えだと思う。
 
@@ -3297,7 +3557,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #345 | 2026-11-27 | <https://mond.how/topics/rntxm9z44kx00ot/8vpuh5x3bh0cf7b>
+### #372 | 2026-11-27 | <https://mond.how/topics/rntxm9z44kx00ot/8vpuh5x3bh0cf7b>
 
 **Q:** 歌が上手いとか下手とか言ってるやついるけどアーティストが曲を出せばそれが100点なんだよな。
 
@@ -3309,7 +3569,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #346 | 2026-11-27 | <https://mond.how/topics/4ly9knzev1wxu1r/z09v2xwoqn2zowr>
+### #373 | 2026-11-27 | <https://mond.how/topics/4ly9knzev1wxu1r/z09v2xwoqn2zowr>
 
 **Q:** 冨田菜々風ちゃんが圧倒的センターって言うのは大前提としてちょっと他の子のセンターも見てみたい気もする。もちろん冨田菜々風ちゃんが下手とか変わったほうがいいとかじゃなくてたまに違う子が表題曲のセンターを見たいってだけです。決して冨田菜々風ちゃんがセンター降りろって言いたいわけじゃないです。
 
@@ -3317,7 +3577,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #347 | 2026-11-27 | <https://mond.how/topics/eh0nm5osk5cdkqb/x6nvo8v1d2hzc7v>
+### #374 | 2026-11-27 | <https://mond.how/topics/eh0nm5osk5cdkqb/x6nvo8v1d2hzc7v>
 
 **Q:** 納得できないなら降りろはマジ草w降りられたら困るのはノイミーメンバーなのにねwww何度もチャンスがあったのにものにできなかったノイミーさんw新メンバーの力で東京ドーム頑張ってくださいwww盲目オタクさんも現実みなねw
 
@@ -3325,7 +3585,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #348 | 2026-11-27 | <https://mond.how/topics/qv8dfoi0dm49pb9/ksp1pd2pgezhma7>
+### #375 | 2026-11-27 | <https://mond.how/topics/qv8dfoi0dm49pb9/ksp1pd2pgezhma7>
 
 **Q:** ちゃんとドキュメンタリー見てたら冨田菜々風がセンターすぎるの普通にわかる
 
@@ -3333,7 +3593,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #349 | 2026-11-27 | <https://mond.how/topics/70kqbu8yi9bc1j8/zuepbcgkol00hrr>
+### #376 | 2026-11-27 | <https://mond.how/topics/70kqbu8yi9bc1j8/zuepbcgkol00hrr>
 
 **Q:** ノイミーって歌唱力は別に良くて最近は良くなってきたけど声量だけじゃね？って思う
 
@@ -3341,7 +3601,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #350 | 2026-11-26 | <https://mond.how/topics/2350pd9iwqwwf4g/6bykxz4nfz8ppcw>
+### #377 | 2026-11-26 | <https://mond.how/topics/2350pd9iwqwwf4g/6bykxz4nfz8ppcw>
 
 **Q:** 可愛い系TikTokウケは冨田じゃないって言われますが、普通にす好きでセンターやってるじゃんって思ってます
 
@@ -3355,7 +3615,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #351 | 2026-11-26 | <https://mond.how/topics/smh4hjpu4dm50pz/siraoiaw87jagat>
+### #378 | 2026-11-26 | <https://mond.how/topics/smh4hjpu4dm50pz/siraoiaw87jagat>
 
 **Q:** ともこって最初は全方位に喧嘩売る系かと思ってたけど、グループ間の人気や実力の優劣とかオタク同士の下げ合いに一切興味無かったり、叩かれてるからといって自分も同じ土俵にはいかない余裕の姿勢、普通にかっこよすぎる
 
@@ -3365,7 +3625,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #352 | 2026-11-26 | <https://mond.how/topics/5la3s1o7wdq6tv3/y2lck4htua5w1g9>
+### #379 | 2026-11-26 | <https://mond.how/topics/5la3s1o7wdq6tv3/y2lck4htua5w1g9>
 
 **Q:** 本垢で評論家気取りしてる人野球ファン多すぎる。厄介じじいは趣味が似るんですね笑笑
 
@@ -3375,7 +3635,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #353 | 2026-11-26 | <https://mond.how/topics/g50ahikvb70fnal/odvrgnwapr147a6>
+### #380 | 2026-11-26 | <https://mond.how/topics/g50ahikvb70fnal/odvrgnwapr147a6>
 
 **Q:** 冨田の歌については好み分かれるだろうから批判的な意見があるのもわからなくはないけどセンター替えろだけはガチで意味がわからない
 
@@ -3387,7 +3647,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #354 | 2026-11-26 | <https://mond.how/topics/825pt6yayz360ok/9om8ghihplaqldd>
+### #381 | 2026-11-26 | <https://mond.how/topics/825pt6yayz360ok/9om8ghihplaqldd>
 
 **Q:** 冨田って純粋な歌唱力は高いのかもしれないけど、個人的に表現を間違えてることが多いと感じてしまい、心に響きません。
 
@@ -3400,7 +3660,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #355 | 2026-11-26 | <https://mond.how/topics/1k7xhqkjxt1ze6t/92tj2xvvp95eq5f>
+### #382 | 2026-11-26 | <https://mond.how/topics/1k7xhqkjxt1ze6t/92tj2xvvp95eq5f>
 
 **Q:** 撮可向きの曲どれだと思いますか？
 
@@ -3410,7 +3670,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #356 | 2026-11-26 | <https://mond.how/topics/bgofkcl85xoyzqo/glwovu4nb6p6gzv>
+### #383 | 2026-11-26 | <https://mond.how/topics/bgofkcl85xoyzqo/glwovu4nb6p6gzv>
 
 **Q:** 各グループそれぞれ違う特色があって色んなファン層がいるのが姉妹グルの魅力だと思ってるので、冨田に色々言ってる奴ら意味わかんない。カワラボみたいにみんな同じような曲、衣装、コンセプトがいいならそっち推せよって思う。イコは刺さったけど、ノイは刺さらなかったのは普通にあるし、その逆もある。ただそんだけでよくね？わざわざ自分に刺さらなかったことを演者のせいにしてんのバカすぎる。特にノイジョイの現場どころかイコの現場すらまともに行ったことないベチュ以降の新規の人達ね。バズらなかったらイコのことすら一生知ること無かったくせに、でかい口叩いてんの滑稽すぎる。
 
@@ -3420,7 +3680,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #357 | 2026-11-26 | <https://mond.how/topics/0grnsy0u6l1r7qp/tlp0koo7y623su2>
+### #384 | 2026-11-26 | <https://mond.how/topics/0grnsy0u6l1r7qp/tlp0koo7y623su2>
 
 **Q:** 冨田批判のことにもつながりますが、指原Pが番組内で「歌唱力のある子が欲しい」と発言されてから、「自分も前からそう思っていました(｀・ω・´)ｷﾘｯ」と言わんばかりに、「ノイミーは歌唱力が〜」とか「ノイミーはイコラブやニアジョイに比べて〜」などと、後出しで偉そうに語り始める人が増えたように感じます。また、舞香ちゃんが樹愛羅ちゃんをあやしている場面を見て「花菜ちゃんをはぶっている」だの「舞香ちゃんは樹愛羅ちゃんのことを下に見ている」だの、たった一場面を切り取っただけで、メンバー同士の関係性まで勝手に決めつけている人もいます。こういう人たちは、どうしてここまで妄想を膨らませることが好きなのでしょうか。自分の歪んだ解釈をさも事実であるかのように語り、メンバーのことを知った気になっている姿は、滑稽というより哀れです。普段はグループに関心もないくせに、少しでも叩けそうな話題が出れば、待ってましたと言わんばかりに群がってきて、急に評論家気取りで上から目線の批評を始める。何も知らないくせに、よくそこまで偉そうにできるなと感心すらします。好きでもないグループの粗探しに必死になっている暇があるなら、少しは自分の好きなグループを応援したらどうでしょうかと思います。自分の推しを応援するより、他所のグループに難癖をつけることの方が楽しいのでしょうかね。だとしたら、もはやアイドルを応援しているのではなく、ただ他人の足を引っ張りたいだけでしょう。それか金がないからそんなことしかしないんでしょうか。何はともあれそんなことしかできないのであれば、ドルオタを名乗るのもやめて欲しいと思います
 
@@ -3433,7 +3693,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #358 | 2026-11-26 | <https://mond.how/topics/thj0lblm5pmwy9h/r7bai13x8lq7kab>
+### #385 | 2026-11-26 | <https://mond.how/topics/thj0lblm5pmwy9h/r7bai13x8lq7kab>
 
 **Q:** 菜々風が言われてるの悲しいんだけど
 
@@ -3447,7 +3707,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #359 | 2026-11-26 | <https://mond.how/topics/pws2jb958uapnqy/qpj2jabmj4chwp4>
+### #386 | 2026-11-26 | <https://mond.how/topics/pws2jb958uapnqy/qpj2jabmj4chwp4>
 
 **Q:** 私もきゅん推しですが表題曲センターは冨田ちゃんor万が一センター変動が怒ったとしてもフロントメンしかありえないなと思ってます。ノイミーはノイミーっていう物語なので！作品なので！
 
@@ -3459,7 +3719,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #360 | 2026-11-26 | <https://mond.how/topics/qjdzc1ljb6wvoap/5p2webvai6y18yz>
+### #387 | 2026-11-26 | <https://mond.how/topics/qjdzc1ljb6wvoap/5p2webvai6y18yz>
 
 **Q:** ≠が ≒と比べられて色々好き放題言われてますけど、個人的には≠の何かが劣ってるわけじゃなくて、時代的に今は≒の方がライト層ウケしやすいってだけだと思ってます。 
 
@@ -3471,7 +3731,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #361 | 2026-11-26 | <https://mond.how/topics/oer7qctc9ii6cjt/asta1f16kj6fw63>
+### #388 | 2026-11-26 | <https://mond.how/topics/oer7qctc9ii6cjt/asta1f16kj6fw63>
 
 **Q:** https://x.com/eyes_hitomilove/status/2125523290030813417?s=46&t=0xn_Ia5KMWHyLmmfugyVrw
 
@@ -3483,7 +3743,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #362 | 2026-11-26 | <https://mond.how/topics/6gypm8clp0xdycl/vqkt48582st3gcz>
+### #389 | 2026-11-26 | <https://mond.how/topics/6gypm8clp0xdycl/vqkt48582st3gcz>
 
 **Q:** 冨田さんについて自称評論家の方々がいろいろ言っているのを最近見ます。自分は他メン推しですがライブや対面の対応など正直1番満足感あるメンバーだと思っていました。今になってここまで引っ張ってきてくれた冨田さんにぽっとでの人たちか知りませんがご意見されているのは腹立ちますがともさんはどうみていますか。
 
@@ -3491,7 +3751,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #363 | 2026-11-26 | <https://mond.how/topics/d4s6hiwwb7xpcf0/mfb1a4hwgok65mj>
+### #390 | 2026-11-26 | <https://mond.how/topics/d4s6hiwwb7xpcf0/mfb1a4hwgok65mj>
 
 **Q:** Xでの冨田批判さすがに度が過ぎてると思いませんか？歌い方に癖があるってだけで不祥事起こしたのかってレベルで冨田を全否定してくる人いてやばすぎます😔
 
@@ -3503,7 +3763,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #364 | 2026-11-26 | <https://mond.how/topics/8nqt1p9k9fo1ljl/qebivnfq2lufi9x>
+### #391 | 2026-11-26 | <https://mond.how/topics/8nqt1p9k9fo1ljl/qebivnfq2lufi9x>
 
 **Q:** けど、かわいい路線でいくならセンターとみたじゃない方がいいに決まってるやん
 
@@ -3513,7 +3773,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #365 | 2026-11-26 | <https://mond.how/topics/9v8g5qre9842j0u/sdziogtipa3arpf>
+### #392 | 2026-11-26 | <https://mond.how/topics/9v8g5qre9842j0u/sdziogtipa3arpf>
 
 **Q:** 直近1〜2年くらいで≠ハマった元々他界隈のオタク(今は兼オタです)なんですけど、正直いまだに若干出し渋ってるのもったいないくらい冨田ってガチ逸材だと思います
 
@@ -3523,7 +3783,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #366 | 2026-11-26 | <https://mond.how/topics/isgvh3otxp70jxr/rtvpvtyla04qdn9>
+### #393 | 2026-11-26 | <https://mond.how/topics/isgvh3otxp70jxr/rtvpvtyla04qdn9>
 
 **Q:** 石田さんって、アイドル卒業するとき「アイドル人生悔いなし」みたいなこと言ってませんでしたっけ？それで数カ月後にオーディション参加はなんか匂うというか、表向きは自分で志願って形ですけど、ラストアイドル解散した直後にPがスカウトした愛美ちゃんと同じ感じで今回も石田さんにPが声かけたのでは？と思うのですがどうなんでしょうか。正直、オーディション見てて最後まで残るポテンシャル石田さんにあったかな？というのが個人的な感想（大絶賛しているのはほぼ石田オタク）なんですけど、ともこさんはどう思いますか？
 
@@ -3531,7 +3791,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #367 | 2026-11-26 | <https://mond.how/topics/9qs7iiqpu462inu/yn33v4ygls2l0qu>
+### #394 | 2026-11-26 | <https://mond.how/topics/9qs7iiqpu462inu/yn33v4ygls2l0qu>
 
 **Q:** カッコいい曲でも愛くだのように撮可でバズるのは本当に奇跡みたいなものだし、ロックスター様はまだレス簡単に貰えそうですが、≠のフォーメーションダンス、最高難易度ダンスはそもそも撮可向きじゃないし撮可は1回で良いって感じ笑
 
@@ -3539,7 +3799,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #368 | 2026-11-26 | <https://mond.how/topics/hvpq4bg34466ebe/dv2chrtlzlj52wx>
+### #395 | 2026-11-26 | <https://mond.how/topics/hvpq4bg34466ebe/dv2chrtlzlj52wx>
 
 **Q:** 優G党と菅田は評論家キドリで本当にきらい
 
@@ -3549,7 +3809,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #369 | 2026-11-26 | <https://mond.how/topics/gepe0s7sahzzt17/ayxsa07478y2frw>
+### #396 | 2026-11-26 | <https://mond.how/topics/gepe0s7sahzzt17/ayxsa07478y2frw>
 
 **Q:** なんか最近姉妹グループ間で比較してる人多くないですか？ノイミーはイコラブに比べて安定して歌うまい人が少ないとかニアジョイの勢いがやばいとかそれぞれのグループのメンバー同士が刺激になりあってるなら部外者はあれこれ言う必要なくないですか？なんかほんとにお前何言ってんだって言うなら評論家気取り多すぎてうんざり。そんなことするくらいなら推しメンとか推しグルのいい所ツイートしてあげろよって思います
 
@@ -3557,7 +3817,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #370 | 2026-11-26 | <https://mond.how/topics/3hqrrz83avfmz71/elxwvsnj33z6muc>
+### #397 | 2026-11-26 | <https://mond.how/topics/3hqrrz83avfmz71/elxwvsnj33z6muc>
 
 **Q:** 青春歌ってる≠に惹かれたので本当に可愛いザオサレみたいな衣装で青春歌って欲しいです。
 
@@ -3567,7 +3827,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #371 | 2026-11-26 | <https://mond.how/topics/toqwnr3qs5sfbvn/i80s61od8zlh3jw>
+### #398 | 2026-11-26 | <https://mond.how/topics/toqwnr3qs5sfbvn/i80s61od8zlh3jw>
 
 **Q:** 冨田がかわいい系無理はエアプすぎる。いつかの公演で蟹沢と違和感なくサマチョコやってたからかわいい系もできるはず。
 
@@ -3575,7 +3835,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #372 | 2026-11-26 | <https://mond.how/topics/vg3a94879iejtm0/mhu4t0yga3vd0m3>
+### #399 | 2026-11-26 | <https://mond.how/topics/vg3a94879iejtm0/mhu4t0yga3vd0m3>
 
 **Q:** 櫻井推しですが新規が増えてるのはすごく嬉しい反面、ツイッターやかましいオタクも増えてて非常にもどかしいです
 
@@ -3583,7 +3843,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #373 | 2026-11-26 | <https://mond.how/topics/f74i140k1k6n8nw/d3h634ofyg4qvlt>
+### #400 | 2026-11-26 | <https://mond.how/topics/f74i140k1k6n8nw/d3h634ofyg4qvlt>
 
 **Q:** とくベチュといい、恋はじめましたといい、今はどのグループも大体はかわいい系がバズってるのに、ノイミーはその流行りに逆張りみたいに、可愛い系を一向にやらないのは、冨田がその系統は無理だからなんですかね
 
@@ -3591,7 +3851,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #374 | 2026-11-26 | <https://mond.how/topics/h7z8teo99xj1m1c/4mqstiiqnzjuth0>
+### #401 | 2026-11-26 | <https://mond.how/topics/h7z8teo99xj1m1c/4mqstiiqnzjuth0>
 
 **Q:** そんなに歌を最重要視してるのにイノジ推そうとしてる時点で間違ってません？じゃあハロプロ推せば良いのにって思います。歌で優劣つけるのになんでこの界隈推してるんだろ？他界隈と張り合うほどの歌唱力は無い、でもイコジョイは歌上手い事をアピールしたい→じゃあオーデやってて指原が追及したノイ下げようっていうのが見え透いててうざいです
 
@@ -3599,7 +3859,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #375 | 2026-11-26 | <https://mond.how/topics/90j9qevh46d2du2/ljltmien8g2j55e>
+### #402 | 2026-11-26 | <https://mond.how/topics/90j9qevh46d2du2/ljltmien8g2j55e>
 
 **Q:** 石田は9年半アイドルやって24歳。前グループで高待遇、ノイが経験した事ない事も経験済み。円満卒業なのに、すぐにこのオーデに参加し前グループ下げ発言。石田推し以外の瀬戸オタクも難色を示している。
 
@@ -3611,7 +3871,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #376 | 2026-11-26 | <https://mond.how/topics/1t42rz69tafav22/alw3lu3w3440y80>
+### #403 | 2026-11-26 | <https://mond.how/topics/1t42rz69tafav22/alw3lu3w3440y80>
 
 **Q:** ５年前からきゅん推しだけど、表題センターになってほしいと思ったことない
 
@@ -3622,7 +3882,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #377 | 2026-11-26 | <https://mond.how/topics/78xzkiuqyprb0v4/7bv6u7sghx4f4zg>
+### #404 | 2026-11-26 | <https://mond.how/topics/78xzkiuqyprb0v4/7bv6u7sghx4f4zg>
 
 **Q:** イコオタさんあなたの力でイコはドームいったのではなくて彼女らの努力なのであなたたちが偉そうにノイの方針に口出しするのやめてください。普通にキモイです。ノイにはノイの魅力やり方があるんです。
 
@@ -3630,7 +3890,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #378 | 2026-11-26 | <https://mond.how/topics/lfjvh1e1w44hqjq/8ccqt76oc2k9z8n>
+### #405 | 2026-11-26 | <https://mond.how/topics/lfjvh1e1w44hqjq/8ccqt76oc2k9z8n>
 
 **Q:** 候補生の方が可愛いとか歌えてるとかこの子が絶対受かるべきとか言ってるお前誰やねんみたいな人たち結局いいと思った子が受かったところでノイミー追う訳じゃないんだからしゃしゃり出てくんなよと思ってしまう
 
@@ -3642,7 +3902,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #379 | 2026-11-26 | <https://mond.how/topics/8obcyq9kf2mp0hj/4127l99r0jdlkom>
+### #406 | 2026-11-26 | <https://mond.how/topics/8obcyq9kf2mp0hj/4127l99r0jdlkom>
 
 **Q:** 特にオタクとして頑張ってない（積んでない・外イベに対して回数行ってない）ような人が、誕生日だけ一丁前に特注ケーキ作って祝ってるのな嘲笑案件だと私は思っているのですが、ともこさんはなにか感じますか？
 
@@ -3650,7 +3910,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #380 | 2026-11-25 | <https://mond.how/topics/1j6erxv6f8nfml8/jei7lwwpfwu0jar>
+### #407 | 2026-11-25 | <https://mond.how/topics/1j6erxv6f8nfml8/jei7lwwpfwu0jar>
 
 **Q:** 推しのことうっすら嫌いってあるある、ちょっと前にXでバズってたのご存知ですか？
 
@@ -3660,7 +3920,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #381 | 2026-11-25 | <https://mond.how/topics/mua12lnqhv73orx/cu08rr7yy4op1pd>
+### #408 | 2026-11-25 | <https://mond.how/topics/mua12lnqhv73orx/cu08rr7yy4op1pd>
 
 **Q:** 歌が歌がって言うならバンドでええやろがい！！！それこそ最近アイドル売りしてるバンド増えてるんだしそっちいけばいいのでは？って思ってしまう
 
@@ -3668,7 +3928,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #382 | 2026-11-25 | <https://mond.how/topics/vycyukrn4l1if79/aszwb0gm2ekxecm>
+### #409 | 2026-11-25 | <https://mond.how/topics/vycyukrn4l1if79/aszwb0gm2ekxecm>
 
 **Q:** センターが決まってる曲の方が、曲のインパクト？軸？みたいのがしっかりしてるように感じるからセンター立てる方が好きだな
 
@@ -3682,7 +3942,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #383 | 2026-11-25 | <https://mond.how/topics/45vdwqci3g85mu4/bw1f0kvhcwzcf5b>
+### #410 | 2026-11-25 | <https://mond.how/topics/45vdwqci3g85mu4/bw1f0kvhcwzcf5b>
 
 **Q:** お金を使うオタクがえらいとおっしゃっていますがまだ学生で明らかに親金から出してるオタクについてはどう思いますか
 
@@ -3690,7 +3950,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #384 | 2026-11-25 | <https://mond.how/topics/72kz9lseemgq389/bnl7debet1f7vpw>
+### #411 | 2026-11-25 | <https://mond.how/topics/72kz9lseemgq389/bnl7debet1f7vpw>
 
 **Q:** ≠MEは老害48ヲタの介護施設じゃない
 
@@ -3698,7 +3958,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #385 | 2026-11-25 | <https://mond.how/topics/imdbo0yky4om3mm/xu5j70werg2y2s3>
+### #412 | 2026-11-25 | <https://mond.how/topics/imdbo0yky4om3mm/xu5j70werg2y2s3>
 
 **Q:** なんだろうね
 
@@ -3710,7 +3970,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #386 | 2026-11-25 | <https://mond.how/topics/x1le10vi4uw81ep/mm6e6tddtz7sb07>
+### #413 | 2026-11-25 | <https://mond.how/topics/x1le10vi4uw81ep/mm6e6tddtz7sb07>
 
 **Q:** 時々めっちゃ言葉強いなって思うけど、オタク観が似てるかな？って勝手に思ってて密かに応援してます
 
@@ -3718,7 +3978,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #387 | 2026-11-25 | <https://mond.how/topics/2v4t4kgvubs2rdi/805prw806jkipeo>
+### #414 | 2026-11-25 | <https://mond.how/topics/2v4t4kgvubs2rdi/805prw806jkipeo>
 
 **Q:** 櫻井は≠の救世主だし姉グルの恩恵なしで自力で売れてる唯一のメンバー
 
@@ -3728,7 +3988,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #388 | 2026-11-25 | <https://mond.how/topics/dpihsrdymgv55t0/7jd4nbmkpqqhh6g>
+### #415 | 2026-11-25 | <https://mond.how/topics/dpihsrdymgv55t0/7jd4nbmkpqqhh6g>
 
 **Q:** ありがとうございます、
 
@@ -3746,7 +4006,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #389 | 2026-11-25 | <https://mond.how/topics/d4qzuq5t45pmlzo/w0kuy4z5fvfy4jv>
+### #416 | 2026-11-25 | <https://mond.how/topics/d4qzuq5t45pmlzo/w0kuy4z5fvfy4jv>
 
 **Q:** https://x.com/ioriosi_0426/status/2125587860824949121?a=yBeHCoCbRDGTtPoMKp8&s=53
 
@@ -3758,7 +4018,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #390 | 2026-11-25 | <https://mond.how/topics/3buaxu4t4ocmwar/ei27bn9r1rrsi1c>
+### #417 | 2026-11-25 | <https://mond.how/topics/3buaxu4t4ocmwar/ei27bn9r1rrsi1c>
 
 **Q:** 吉野さんわたしも思いました〜
 
@@ -3770,7 +4030,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #391 | 2026-11-25 | <https://mond.how/topics/at1ag3x6klgk4hl/uaiuaik2zwar22l>
+### #418 | 2026-11-25 | <https://mond.how/topics/at1ag3x6klgk4hl/uaiuaik2zwar22l>
 
 **Q:** 仮に石田さんが加入して東京ドームに行けた時に
 
@@ -3782,7 +4042,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #392 | 2026-11-25 | <https://mond.how/topics/scev3zncf7ru5n3/3tr5sv840zbpt1w>
+### #419 | 2026-11-25 | <https://mond.how/topics/scev3zncf7ru5n3/3tr5sv840zbpt1w>
 
 **Q:** 最近ノイミーにハマりかけてる者です。
 
@@ -3792,7 +4052,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #393 | 2026-11-25 | <https://mond.how/topics/4encvbqv7l3occ3/tui41ibatk5nfqf>
+### #420 | 2026-11-25 | <https://mond.how/topics/4encvbqv7l3occ3/tui41ibatk5nfqf>
 
 **Q:** 最後に青春曲表題でやったの2年以上前だしモブとか愛くだみたいな曲正直見ててつまらんというかシンプルにキラキラした衣装でニコニコ歌ってる推しがみたい
 
@@ -3802,7 +4062,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #394 | 2026-11-25 | <https://mond.how/topics/6pvk2m9r0yi5hdw/93thodkis7cc7nv>
+### #421 | 2026-11-25 | <https://mond.how/topics/6pvk2m9r0yi5hdw/93thodkis7cc7nv>
 
 **Q:** ５次は元々全員通過予定だったと思いますか？吉野さんの体調不良は関係ないですかね？
 
@@ -3810,7 +4070,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #395 | 2026-11-25 | <https://mond.how/topics/dmlxu7q79dvqxpe/yhg9wvc0rifyk98>
+### #422 | 2026-11-25 | <https://mond.how/topics/dmlxu7q79dvqxpe/yhg9wvc0rifyk98>
 
 **Q:** 台湾さんもTPE48出身なんですよね
 
@@ -3820,7 +4080,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #396 | 2026-11-25 | <https://mond.how/topics/v06e3w0tdtcpnr4/i5e6j501eqzyjxk>
+### #423 | 2026-11-25 | <https://mond.how/topics/v06e3w0tdtcpnr4/i5e6j501eqzyjxk>
 
 **Q:** 石田ヲタどいつもこいつもジジイだし揃いも揃って石田が相応しいとか過去の経歴ひけらかしたりしてるの見ててほんとキモい。
 
@@ -3830,7 +4090,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #397 | 2026-11-25 | <https://mond.how/topics/a0b7ovguceaknvm/yqeyr2flqnw9vlz>
+### #424 | 2026-11-25 | <https://mond.how/topics/a0b7ovguceaknvm/yqeyr2flqnw9vlz>
 
 **Q:** ともこさん的に、新メンバー何人だと思いますか？
 
@@ -3838,7 +4098,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #398 | 2026-11-25 | <https://mond.how/topics/1kmljx020hxd04f/f7crdgtimfa0ao0>
+### #425 | 2026-11-25 | <https://mond.how/topics/1kmljx020hxd04f/f7crdgtimfa0ao0>
 
 **Q:** スタイルで見ると誰がよかったですか？
 
@@ -3846,7 +4106,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #399 | 2026-11-25 | <https://mond.how/topics/n0k796bzsjl5x1t/pashcboibx0u9fp>
+### #426 | 2026-11-25 | <https://mond.how/topics/n0k796bzsjl5x1t/pashcboibx0u9fp>
 
 **Q:** ともこにピキるやつらおもろいからもっとやれ
 
@@ -3854,7 +4114,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #400 | 2026-11-25 | <https://mond.how/topics/z44svdq75xdkfqn/scyh79s0dbkma7b>
+### #427 | 2026-11-25 | <https://mond.how/topics/z44svdq75xdkfqn/scyh79s0dbkma7b>
 
 **Q:** でもイコラブもM!LKもバズった次のシングルも同じ路線にしたから成功したし、バズった直後に路線変えたグループは不発だったから13thは愛ませ路線を覚悟してます。まあカップリングであればいいかなと
 
@@ -3864,7 +4124,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #401 | 2026-11-25 | <https://mond.how/topics/e11mlfdkgxhg3md/rwbcic4ztwdbnj5>
+### #428 | 2026-11-25 | <https://mond.how/topics/e11mlfdkgxhg3md/rwbcic4ztwdbnj5>
 
 **Q:** 森って何で4次も5次もメボみたいな見せ場もらってるんですかね？林もチョコメラでセンターしてましたし成石を5次の森か林ポジションで見たかったです
 
@@ -3872,7 +4132,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #402 | 2026-11-25 | <https://mond.how/topics/7sxz6wtz9pemgk4/7r3znywh3mbznot>
+### #429 | 2026-11-25 | <https://mond.how/topics/7sxz6wtz9pemgk4/7r3znywh3mbznot>
 
 **Q:** いらねーよ、からどうやって前向きになりましたか（ ;  ; ）
 
@@ -3882,7 +4142,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #403 | 2026-11-25 | <https://mond.how/topics/uawge1f6boyuxk3/giu74r6wamvw5x8>
+### #430 | 2026-11-25 | <https://mond.how/topics/uawge1f6boyuxk3/giu74r6wamvw5x8>
 
 **Q:** 台湾さん頑張ってたとは思うんだけど、公録最後の感想の時に「大好きな日本で大好きなこと(アイドル)ができて幸せです」的なこと言ってたのがちょっと引っかかった。まあ分かってはいた事だけど、≠MEに思い入れは無くてただアイドルになりたいだけなんだなーって
 
@@ -3890,7 +4150,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #404 | 2026-11-25 | <https://mond.how/topics/scfpcxk3i3de9j1/96eg7i92q5e7npj>
+### #431 | 2026-11-25 | <https://mond.how/topics/scfpcxk3i3de9j1/96eg7i92q5e7npj>
 
 **Q:** イコとジョイは学生の新規オタが増えすぎて、SNS上での見てられない絡みが多すぎませんかね・・
 
@@ -3900,7 +4160,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #405 | 2026-11-25 | <https://mond.how/topics/7rk94k3lr8aev6d/8jnobzvka6daptz>
+### #432 | 2026-11-25 | <https://mond.how/topics/7rk94k3lr8aev6d/8jnobzvka6daptz>
 
 **Q:** 2人加入なら宮野矢野が入って3人なら宮野矢野森が入って欲しいなって思ってます。ともこさんは誰推しですか？
 
@@ -3908,7 +4168,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #406 | 2026-11-25 | <https://mond.how/topics/bmwi903xoapqf8s/fgk09otid6kskxj>
+### #433 | 2026-11-25 | <https://mond.how/topics/bmwi903xoapqf8s/fgk09otid6kskxj>
 
 **Q:** 矢野咲香ちゃんオリメンと顔系統あまり被ってなくて歌上手いからイチオシです。ともこさんはいかがですか
 
@@ -3916,7 +4176,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #407 | 2026-11-25 | <https://mond.how/topics/ojw22xmcetkmmtk/29uhb8g6myqzovo>
+### #434 | 2026-11-25 | <https://mond.how/topics/ojw22xmcetkmmtk/29uhb8g6myqzovo>
 
 **Q:** イコラブはオンラインも対面もツーショも全員落選祭りで全然積めないし、野口佐々木髙松に限ってはリリイベも全然買えなくてお金余ってるからじゃないですか？？？シリアル分のCDは別として接触系目的で買う枚数って昔よりめちゃくちゃ減りましたし
 
@@ -3924,7 +4184,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #408 | 2026-11-25 | <https://mond.how/topics/dww8a486r9zapmk/mmakw2j0s81kceb>
+### #435 | 2026-11-25 | <https://mond.how/topics/dww8a486r9zapmk/mmakw2j0s81kceb>
 
 **Q:** そろそろラスラスまほろば君音とかの青春路線の歌供給して欲しいです！！カッコイイ系とか世界観がある楽曲もいいけどやっぱりノイは青春だよ！！！
 
@@ -3932,7 +4192,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #409 | 2026-11-25 | <https://mond.how/topics/tkqn7xk3jo1lel1/wazaejmgpxsev4p>
+### #436 | 2026-11-25 | <https://mond.how/topics/tkqn7xk3jo1lel1/wazaejmgpxsev4p>
 
 **Q:** 名無しのシンデレラ、台湾さんだけ全然話題に出されないの可哀想になってきた
 
@@ -3940,7 +4200,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #410 | 2026-11-25 | <https://mond.how/topics/dc7t71j4ofd5wll/afzov4ks74cn73y>
+### #437 | 2026-11-25 | <https://mond.how/topics/dc7t71j4ofd5wll/afzov4ks74cn73y>
 
 **Q:** フロントメンはこれまで多くはないけどバラエティのゲストに呼ばれたことは何回もありますよね？(櫻井より先に🐰に出演したメンバーもいる)
 
@@ -3961,7 +4221,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #411 | 2026-11-25 | <https://mond.how/topics/3yjhb7z6g80icn9/9opo6dzf5lhkr5h>
+### #438 | 2026-11-25 | <https://mond.how/topics/3yjhb7z6g80icn9/9opo6dzf5lhkr5h>
 
 **Q:** 石田と鈴木見るとやっぱ鈴木瞳美クソ可愛いなってなる。けど外部の仕事で多分自分でメイクしてない時の垢入りがやばすぎる。スタイリストが外部からのファンを入れるのを潰してる
 
@@ -3969,7 +4229,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #412 | 2026-11-25 | <https://mond.how/topics/alcu111aawkqnrh/mmsx4ape1e7r9kw>
+### #439 | 2026-11-25 | <https://mond.how/topics/alcu111aawkqnrh/mmsx4ape1e7r9kw>
 
 **Q:** おい！いいから成石はどうなんだよ！教えろやお前の意見をよ！
 
@@ -3977,7 +4237,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #413 | 2026-11-25 | <https://mond.how/topics/i5bs3jyfv5nm58j/9jex3jt7zcicabo>
+### #440 | 2026-11-25 | <https://mond.how/topics/i5bs3jyfv5nm58j/9jex3jt7zcicabo>
 
 **Q:** 石田のオタクはおっさんばかり宮野のオタクはロリコンばかりだからそこ以外がいい
 
@@ -3985,7 +4245,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #414 | 2026-11-25 | <https://mond.how/topics/5y7sqyfjeib7cwi/168mwy9lhbx6tgl>
+### #441 | 2026-11-25 | <https://mond.how/topics/5y7sqyfjeib7cwi/168mwy9lhbx6tgl>
 
 **Q:** 立ち位置が〜とか年齢が〜みたいなことを言ってる層に疑問を感じます。
 
@@ -3999,7 +4259,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #415 | 2026-11-25 | <https://mond.how/topics/3eeppob13zjg85j/6544r04fw90sym1>
+### #442 | 2026-11-25 | <https://mond.how/topics/3eeppob13zjg85j/6544r04fw90sym1>
 
 **Q:** ともこさん、こんばんは。
 
@@ -4021,7 +4281,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #416 | 2026-11-25 | <https://mond.how/topics/kr6wlzt2dd5e4us/adr4elqliabpabm>
+### #443 | 2026-11-25 | <https://mond.how/topics/kr6wlzt2dd5e4us/adr4elqliabpabm>
 
 **Q:** ドキュメンタリー見てるうちにオーディションに賛成になっていったんだけどレコ大とかももきゅんのバズとか見てると本当に東京ドームに行くための方法として正しかったのか？ってなる。もし愛くだから次のシングルで伸び悩んだならわかるけど。
 
@@ -4029,7 +4289,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #417 | 2026-11-25 | <https://mond.how/topics/p3salasq90kd667/y4esnkdfcqa72wd>
+### #444 | 2026-11-25 | <https://mond.how/topics/p3salasq90kd667/y4esnkdfcqa72wd>
 
 **Q:** 蟹沢序列悪いと思ったことないし、歌割りもいいの貰ってると思うけど、C曲少ないのは可哀想だなっては思う。毎シングルでカップリング単独センターとかたまに表題でも単独センターできるくらいの売上出してるのに、カップリングセンター4曲のうち半分は冨田とのダブセンだし、表題は１曲もないの不遇だと思う。表題は正直ずっと冨田でいいけどカップリングくらい単独センターちょくちょく上げてもいいと思うかな。
 
@@ -4037,7 +4297,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #418 | 2026-11-25 | <https://mond.how/topics/12ruo8y641eglxz/x055v6i2vh48ffh>
+### #445 | 2026-11-25 | <https://mond.how/topics/12ruo8y641eglxz/x055v6i2vh48ffh>
 
 **Q:** 宮野ちゃんスキルあるのはとっても分かるんですけど、どうしても17歳だなーーってかんじの幼さが大人っぽくなってきたメンバーと並んだときに違和感あってイメージしにくいです😢
 
@@ -4049,7 +4309,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #419 | 2026-11-25 | <https://mond.how/topics/myeoprb8nbfn6dr/i1ol2gm67rq9qtf>
+### #446 | 2026-11-25 | <https://mond.how/topics/myeoprb8nbfn6dr/i1ol2gm67rq9qtf>
 
 **Q:** 石田と鈴木、石田の方が身長低いのに明らか顔デカくて可哀想　公開処刑だからシンメ売りは無理ある
 
@@ -4057,7 +4317,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #420 | 2026-11-25 | <https://mond.how/topics/x0m7fvg9usf5q6x/lic8cvrl4tax2yj>
+### #447 | 2026-11-25 | <https://mond.how/topics/x0m7fvg9usf5q6x/lic8cvrl4tax2yj>
 
 **Q:** 金出してるオタクが偉いっていう思考なのに金出すオタクたくさんいるメンバーが偉いってならないのなんで？
 
@@ -4069,7 +4329,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #421 | 2026-11-25 | <https://mond.how/topics/trtyte8ejk9iwto/1t46jgix8ctb864>
+### #448 | 2026-11-25 | <https://mond.how/topics/trtyte8ejk9iwto/1t46jgix8ctb864>
 
 **Q:** 宮野によく分からんことで叩いてる人って宮野が歌唱力高い評判に嫉妬してるだけにしか見えない
 
@@ -4079,7 +4339,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #422 | 2026-11-25 | <https://mond.how/topics/blu7uqpnsm99coj/c1gbeoi2le9vrma>
+### #449 | 2026-11-25 | <https://mond.how/topics/blu7uqpnsm99coj/c1gbeoi2le9vrma>
 
 **Q:** 序列気にしてないな〜 スタンスのオタク、大体推されメンのオタクか序列すら存在しない不人気メンのオタクなのかなって感じ
 
@@ -4087,7 +4347,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #423 | 2026-11-25 | <https://mond.how/topics/rrdtzqfgidyzg5i/hivhh2uaezzn252>
+### #450 | 2026-11-25 | <https://mond.how/topics/rrdtzqfgidyzg5i/hivhh2uaezzn252>
 
 **Q:** 石田と鈴木のシンメ見て双子言ってるやつらは目腐ってるんですかね？
 
@@ -4095,7 +4355,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #424 | 2026-11-25 | <https://mond.how/topics/cronwuxs6bzxuoy/to66c8cf3x40l9e>
+### #451 | 2026-11-25 | <https://mond.how/topics/cronwuxs6bzxuoy/to66c8cf3x40l9e>
 
 **Q:** 櫻井とのフィーチャーの差に悲しんでる同担いて驚愕🫨推しメンのこともだけどグループのことをちゃんと好きだったらそんなこと思わないでしょ。夏来たの時期に言ってるならまだしもwwwww
 
@@ -4103,7 +4363,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #425 | 2026-11-25 | <https://mond.how/topics/hany4lsdb4tf76i/1mf17n0zu0i9icl>
+### #452 | 2026-11-25 | <https://mond.how/topics/hany4lsdb4tf76i/1mf17n0zu0i9icl>
 
 **Q:** オーディションを開催したこと自体にはどう思ってますか？
 
@@ -4111,7 +4371,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #426 | 2026-11-25 | <https://mond.how/topics/ojsibwjeasug48y/f8z3e9bddm7szwj>
+### #453 | 2026-11-25 | <https://mond.how/topics/ojsibwjeasug48y/f8z3e9bddm7szwj>
 
 **Q:** 蟹沢オタじゃないけど蟹沢は売上に対して扱い悪いとはずっと思う
 
@@ -4127,7 +4387,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #427 | 2026-11-25 | <https://mond.how/topics/lqekpwzht88ycaz/irrstlr2g1hapzx>
+### #454 | 2026-11-25 | <https://mond.how/topics/lqekpwzht88ycaz/irrstlr2g1hapzx>
 
 **Q:** 石田と那須が過大評価される風潮はどこから来てるんですかね？個人的にはあまり魅力感じないです
 
@@ -4135,7 +4395,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #428 | 2026-11-25 | <https://mond.how/topics/hxl4itrngw5b9ff/vjrm3csp8z6e8uc>
+### #455 | 2026-11-25 | <https://mond.how/topics/hxl4itrngw5b9ff/vjrm3csp8z6e8uc>
 
 **Q:** 宮野歌上手いし将来性あるから実力としては問題ないけど若さ故の態度とか悪気のない発言でノイオタモヤらせそうな予感してる
 
@@ -4145,7 +4405,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #429 | 2026-11-25 | <https://mond.how/topics/c9pcna2tlwfj9uk/qz7dp4496795w6i>
+### #456 | 2026-11-25 | <https://mond.how/topics/c9pcna2tlwfj9uk/qz7dp4496795w6i>
 
 **Q:** JJKの歌で有名な国内バンドのファンで今年の4月くらいからノイミーの歌をたまたま聞いてそこからハマって現場気になるなって思ってるんですけどやっぱりグッズとかCDとか買ったりとかしてから現場応募して行った方がいいですかね？あとアイドルの現場8年前の嵐が最後で女性アイドルの雰囲気とかも何も分からないです
 
@@ -4153,7 +4413,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #430 | 2026-11-25 | <https://mond.how/topics/pnkkj0vsbajbe0c/j5liczmt75avrbt>
+### #457 | 2026-11-25 | <https://mond.how/topics/pnkkj0vsbajbe0c/j5liczmt75avrbt>
 
 **Q:** 蟹沢担です。CDを積んだり結構お金を使ってきました。ただいくらお金を使っても蟹沢がフィーチャーされる訳でなく櫻井が掻っ攫って行ったことに納得がまだ出来ません。櫻井の頑張りを否定したい訳ではなく、蟹沢にお金を使っても、個人で呼ばれた昨日のうたコン同様お茶の間に知られるのは櫻井という事実が悲しいです。
 
@@ -4161,7 +4421,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #431 | 2026-11-25 | <https://mond.how/topics/ydjx3et0ckgdj52/c0c1ipi7xbkzqnw>
+### #458 | 2026-11-25 | <https://mond.how/topics/ydjx3et0ckgdj52/c0c1ipi7xbkzqnw>
 
 **Q:** https://x.com/nghntskr/status/2125265722087784670?a=eQi7Wr2zrZLy17DEbBs&s=46
 
@@ -4173,7 +4433,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #432 | 2026-11-24 | <https://mond.how/topics/d7lfisrjoq6ghwk/6iue156jttpbfm6>
+### #459 | 2026-11-24 | <https://mond.how/topics/d7lfisrjoq6ghwk/6iue156jttpbfm6>
 
 **Q:** 櫻井オタですが頑張りだしたのはここ1~2年っていう他メンオタの気持ちとても分かります。年長メンバー(特に冨田の熱量)に着いていってただけな気がするし、歌唱力から良いパートはもらえる、＝メンバーとも関係良好。これまでのホール・アリーナ規模でも楽しくできてたら満足って感じだったのかと思います。
 
@@ -4185,7 +4445,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #433 | 2026-11-24 | <https://mond.how/topics/nlehd1mxl1e7ql8/22dgc0h50frmlwu>
+### #460 | 2026-11-24 | <https://mond.how/topics/nlehd1mxl1e7ql8/22dgc0h50frmlwu>
 
 **Q:** アイドルオタク新参者なんですけど、Xでのメンバー同士のリプ欄での会話に割り込みリプするのっていいんですか？割り込みリプしてるの必死すぎてキモイって思います
 
@@ -4193,7 +4453,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #434 | 2026-11-24 | <https://mond.how/topics/wes9uoeqhh1l47r/a8ip4bbsg8ijfjc>
+### #461 | 2026-11-24 | <https://mond.how/topics/wes9uoeqhh1l47r/a8ip4bbsg8ijfjc>
 
 **Q:** 瞳がこのたんを推してよく遊んでいるのに対して、「理想の先輩」って言ってる人がいたんですけど、後輩に推しとか作らず平等に接してくれるメンバーの方が「理想の先輩」で、その方が後輩も「あの先輩に嫌われてないかな」とか心配しなくていいし、アドバイス求めに行きやすいよなと思ってしまいます。だから妹グルに対して推しとか作るの辞めて欲しいんですけど、ともこさんはどう思いますか。
 
@@ -4201,7 +4461,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #435 | 2026-11-24 | <https://mond.how/topics/3u1mf01hdf3896y/51hvn0xe43mel9v>
+### #462 | 2026-11-24 | <https://mond.how/topics/3u1mf01hdf3896y/51hvn0xe43mel9v>
 
 **Q:** 金使うオタクが偉いのは分かるんですけど、規約破ってシリアル売買してる奴クソダサくないですか？衣織推しのあの人とか
 
@@ -4209,7 +4469,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #436 | 2026-11-24 | <https://mond.how/topics/6wtbi61kdafpu1d/n7xh8wyhwqfz1jd>
+### #463 | 2026-11-24 | <https://mond.how/topics/6wtbi61kdafpu1d/n7xh8wyhwqfz1jd>
 
 **Q:** 菅波を降り落合に推し変して個撮行ってる人はともこさん的には好印象ですか？
 
@@ -4219,7 +4479,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #437 | 2026-11-24 | <https://mond.how/topics/lslwjgu6fexi29m/bwb93j8plmw4caj>
+### #464 | 2026-11-24 | <https://mond.how/topics/lslwjgu6fexi29m/bwb93j8plmw4caj>
 
 **Q:** 5時審査の石田、今までより顎気にならないなと思ったらマイクで隠れてるからでした
 
@@ -4227,7 +4487,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #438 | 2026-11-24 | <https://mond.how/topics/nculxftzub3c67y/sihy7psecjo68vc>
+### #465 | 2026-11-24 | <https://mond.how/topics/nculxftzub3c67y/sihy7psecjo68vc>
 
 **Q:** https://x.com/umemiyamk/status/2125230371214385662?a=TJhYN6JTU0ZdFyRfH6I&s=46
 
@@ -4243,7 +4503,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #439 | 2026-11-24 | <https://mond.how/topics/w8pavay1ntdmb93/lo6mbye762cykrf>
+### #466 | 2026-11-24 | <https://mond.how/topics/w8pavay1ntdmb93/lo6mbye762cykrf>
 
 **Q:** 那須咲月が原石って言われてるのずっと理解できないんですけど、ともこさん思いますか？
 
@@ -4253,7 +4513,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #440 | 2026-11-24 | <https://mond.how/topics/v0h4sd9mfv3din9/ccqqnbxd57xy35r>
+### #467 | 2026-11-24 | <https://mond.how/topics/v0h4sd9mfv3din9/ccqqnbxd57xy35r>
 
 **Q:** 矢野って過大評価じゃないですか？
 
@@ -4261,7 +4521,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #441 | 2026-11-24 | <https://mond.how/topics/5wjkk17ej45zsju/j4xyi09yzl2k5bx>
+### #468 | 2026-11-24 | <https://mond.how/topics/5wjkk17ej45zsju/j4xyi09yzl2k5bx>
 
 **Q:** 公録ではアイドルメイクで、番組より見映え良かったと見ましたが、誰が特にビジュ良さげでしたか？
 
@@ -4269,7 +4529,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #442 | 2026-11-24 | <https://mond.how/topics/4ijpup7talnqmkg/wmzw8986xwoczrw>
+### #469 | 2026-11-24 | <https://mond.how/topics/4ijpup7talnqmkg/wmzw8986xwoczrw>
 
 **Q:** ノイミーのオーディションで宮野さんが歌上手くて入りそうって言ってる人多いけど川中子より年下の人入って欲しくないって思っちゃいます。川中子のグループ内での末っ子感がほんとに好きだし、若すぎるとグループでの活動の幅狭くなりそうで嫌です。ともこさんはどう思いますか？
 
@@ -4277,7 +4537,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #443 | 2026-11-24 | <https://mond.how/topics/asa4uy93xg1kuyx/y8s2sx0ehyh4gpr>
+### #470 | 2026-11-24 | <https://mond.how/topics/asa4uy93xg1kuyx/y8s2sx0ehyh4gpr>
 
 **Q:** アイドルで顔良ければスキルなんでもいいって、🐈みたいな可愛い見た目で歌唱力アレで10人いてもええんかよと思ってしまったんだけど。
 
@@ -4289,7 +4549,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #444 | 2026-11-24 | <https://mond.how/topics/lbdghvhjom4eo8e/erb7zae0mb9frtq>
+### #471 | 2026-11-24 | <https://mond.how/topics/lbdghvhjom4eo8e/erb7zae0mb9frtq>
 
 **Q:** ジョイの新曲、曲調的に基本的にレスがない曲だけど、撮可でちゃんと通ってるオタクには"いい場面"でしっかり目線を送っていて、そういうところ本当にいいなと思った。（最前でも関係性があまりまだできない人には、ここぞという場面じゃなく別のタイミングでレスしてたりとか）
 
@@ -4305,7 +4565,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #445 | 2026-11-24 | <https://mond.how/topics/a0vj3ugxgyxpvv7/fqc6zjc8bxoucll>
+### #472 | 2026-11-24 | <https://mond.how/topics/a0vj3ugxgyxpvv7/fqc6zjc8bxoucll>
 
 **Q:** 金使ってる奴が偉いし発言権あるのは同意見で、今当たらなくなってきている中でその価値観ってどうなると思いますか？
 
@@ -4315,7 +4575,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #446 | 2026-11-24 | <https://mond.how/topics/hk95xdzv0b8edwr/9zb15bdgzjb1hry>
+### #473 | 2026-11-24 | <https://mond.how/topics/hk95xdzv0b8edwr/9zb15bdgzjb1hry>
 
 **Q:** ≒は詳しくないけど、オーディションからずっと愛月ちゃんが安定して可愛いのに序列低いのが謎
 
@@ -4325,7 +4585,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #447 | 2026-11-24 | <https://mond.how/topics/8y3g541tdvpoxvk/a8g0r68om77h0mc>
+### #474 | 2026-11-24 | <https://mond.how/topics/8y3g541tdvpoxvk/a8g0r68om77h0mc>
 
 **Q:** たかがオタクが、アイドルの歌唱力が〜、とか、ダンスが〜とか言ってるの滑稽すぎるわ
 
@@ -4342,7 +4602,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #448 | 2026-11-24 | <https://mond.how/topics/r8vq86cglr5ujjo/q594tkyjfldqcgs>
+### #475 | 2026-11-24 | <https://mond.how/topics/r8vq86cglr5ujjo/q594tkyjfldqcgs>
 
 **Q:** にーへのことどうおもう
 
@@ -4350,7 +4610,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #449 | 2026-11-24 | <https://mond.how/topics/ulpc4ye8ia1jf2y/n2tfioz2ttai83m>
+### #476 | 2026-11-24 | <https://mond.how/topics/ulpc4ye8ia1jf2y/n2tfioz2ttai83m>
 
 **Q:** 正直永田が1番歌不安定じゃないですか？
 
@@ -4362,7 +4622,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #450 | 2026-11-24 | <https://mond.how/topics/rg1je2eqwyxy7z9/u73uwhipo2d0x7o>
+### #477 | 2026-11-24 | <https://mond.how/topics/rg1je2eqwyxy7z9/u73uwhipo2d0x7o>
 
 **Q:** 河口なちゃんは人気は他よりないのかもしれませんが、いつ見ても可愛くて綺麗だし雰囲気もほがらかで、個人的には癒しを感じる存在で好きです
 
@@ -4372,7 +4632,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #451 | 2026-11-24 | <https://mond.how/topics/cikvnorbxni787i/5hgl8bufyk30x3h>
+### #478 | 2026-11-24 | <https://mond.how/topics/cikvnorbxni787i/5hgl8bufyk30x3h>
 
 **Q:** 本田とか河口とか候補生より歌とかダンスとか既に負けてたし大して人気もないから候補生と入れ替えでもいいのでは？
 
@@ -4380,7 +4640,7 @@ GIFT外れたツイートしてたのに最前入ってる人とかいるし罪�
 
 ---
 
-### #452 | 2026-11-22 | <https://mond.how/topics/i5lr2d6z4qmktpe/ivh6vdgl84jlqfm>
+### #479 | 2026-11-22 | <https://mond.how/topics/i5lr2d6z4qmktpe/ivh6vdgl84jlqfm>
 
 **Q:** このチャンネルきもくないすか
 
@@ -4393,7 +4653,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #453 | 2026-11-21 | <https://mond.how/topics/hoxpaa9re1c6sny/gbrjn795iz9yi3x>
+### #480 | 2026-11-21 | <https://mond.how/topics/hoxpaa9re1c6sny/gbrjn795iz9yi3x>
 
 **Q:** ともこはx収益化しないの？インプすごいから儲かりそうだけど
 
@@ -4401,7 +4661,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #454 | 2026-11-21 | <https://mond.how/topics/784nkscpwehq8d5/v2xn8bas0095xfk>
+### #481 | 2026-11-21 | <https://mond.how/topics/784nkscpwehq8d5/v2xn8bas0095xfk>
 
 **Q:** ニアジョイのファンは若い悪いところ出てて気分悪い
 
@@ -4409,7 +4669,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #455 | 2026-11-20 | <https://mond.how/topics/i6pm9e76ta5lcue/x3zb5w1sfkpef8i>
+### #482 | 2026-11-20 | <https://mond.how/topics/i6pm9e76ta5lcue/x3zb5w1sfkpef8i>
 
 **Q:** JOYってダンス下手だと思うんだけど、オタクは歌もダンスも上手い！って褒めてて違和感。ともこはどう思う？
 
@@ -4417,7 +4677,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #456 | 2026-11-20 | <https://mond.how/topics/sfmutaa1gtxhbqn/asyybqg3d6jdol2>
+### #483 | 2026-11-20 | <https://mond.how/topics/sfmutaa1gtxhbqn/asyybqg3d6jdol2>
 
 **Q:** 固定レスはどう思いますか？
 
@@ -4425,7 +4685,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #457 | 2026-11-20 | <https://mond.how/topics/6qkfybq5hh1xcq2/3i58ctcjim7f2r9>
+### #484 | 2026-11-20 | <https://mond.how/topics/6qkfybq5hh1xcq2/3i58ctcjim7f2r9>
 
 **Q:** マカオの豚さん真剣にオタ活してるだけなのに否定されて可哀想
 
@@ -4435,7 +4695,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #458 | 2026-11-20 | <https://mond.how/topics/psddsg22jyrcllb/6g9ndz8tn1rtch6>
+### #485 | 2026-11-20 | <https://mond.how/topics/psddsg22jyrcllb/6g9ndz8tn1rtch6>
 
 **Q:** リリイベ毎回最前入ってる人は不正だと思ってますがともこはなんとも思わないですか？
 
@@ -4443,7 +4703,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #459 | 2026-11-19 | <https://mond.how/topics/8nw8lakvc2ln48r/zszynyb16t1iydl>
+### #486 | 2026-11-19 | <https://mond.how/topics/8nw8lakvc2ln48r/zszynyb16t1iydl>
 
 **Q:** 写真見ていただければ分かりますが、
 
@@ -4456,7 +4716,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #460 | 2026-11-19 | <https://mond.how/topics/foadb6e4o6achl0/cxxmppqfwh4er63>
+### #487 | 2026-11-19 | <https://mond.how/topics/foadb6e4o6achl0/cxxmppqfwh4er63>
 
 **Q:** 今日のジョイリリイベの撮可明らかに民度が下がりすぎていました。上手側❤️オタクがおそらく5列目くらいの距離であるのにも関わらず高くスマホを掲げてて本当に不快でした。
 
@@ -4464,7 +4724,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #461 | 2026-11-19 | <https://mond.how/topics/l9kfwwnmul2zuk5/ygpz0q2qk877bi7>
+### #488 | 2026-11-19 | <https://mond.how/topics/l9kfwwnmul2zuk5/ygpz0q2qk877bi7>
 
 **Q:** イコラブで嫌いなメンバーランキング教えて欲しいです。
 
@@ -4474,7 +4734,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #462 | 2026-11-19 | <https://mond.how/topics/yij6xad3riozbcm/kmow31lm5iojla7>
+### #489 | 2026-11-19 | <https://mond.how/topics/yij6xad3riozbcm/kmow31lm5iojla7>
 
 **Q:** 本人の努力は認めるけど櫻井ももをフロントにしろだの言ってるCD1枚も買ったことないライブすら来たことない在宅が多すぎて普通にうざい^_^
 
@@ -4490,7 +4750,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #463 | 2026-11-19 | <https://mond.how/topics/js43u7962y57v0r/yxjqt65dz2iraiy>
+### #490 | 2026-11-19 | <https://mond.how/topics/js43u7962y57v0r/yxjqt65dz2iraiy>
 
 **Q:** ともがみはインプ稼ぎも悪質だけど女オタオタも酷すぎるから警察のお世話になってほしい
 
@@ -4498,7 +4758,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #464 | 2026-11-18 | <https://mond.how/topics/5k9ua5q9hqv5dvv/0zc6855px51cse6>
+### #491 | 2026-11-18 | <https://mond.how/topics/5k9ua5q9hqv5dvv/0zc6855px51cse6>
 
 **Q:** ともがみって無断転載というかスクショとかばっかりでバズ狙いの投稿しないのはなんなんですかね、ともこさんは肯定派ですか？否定派ですか？
 
@@ -4506,7 +4766,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #465 | 2026-11-18 | <https://mond.how/topics/vy2j5ryep2bxv31/ijpsn2v0w4qsypq>
+### #492 | 2026-11-18 | <https://mond.how/topics/vy2j5ryep2bxv31/ijpsn2v0w4qsypq>
 
 **Q:** 端数云々みると別にそうじゃないのかなと思うのですが、東京ドームに行ってほしいと思ってますか？
 
@@ -4516,7 +4776,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #466 | 2026-11-18 | <https://mond.how/topics/07vkcj6w8rbap08/2doogbw74t8fw6y>
+### #493 | 2026-11-18 | <https://mond.how/topics/07vkcj6w8rbap08/2doogbw74t8fw6y>
 
 **Q:** マカ豚最近🐱のところによく来るんだけど不快だから来て欲しくない
 
@@ -4524,7 +4784,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #467 | 2026-11-17 | <https://mond.how/topics/c9rs4n6ft4j35gi/lu28veg0sxs8ndy>
+### #494 | 2026-11-17 | <https://mond.how/topics/c9rs4n6ft4j35gi/lu28veg0sxs8ndy>
 
 **Q:** ウィークエンドシトロンからのオタですが、小🗻に関してはありがたいとしか思ってないですよ。タメ口だろうと距離が近ろうと、メンバーの自然な姿が見れたり動画を面白くしてくれたりイコノイジョイのYouTubeの貢献者じゃないですか。それをわからずに小🗻を叩くのは本当にイコ推してるの？としか思えません。ただ過激な言葉を使って盛り上がりたいだけなのかな、としか見えないです。
 
@@ -4532,7 +4792,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #468 | 2026-11-17 | <https://mond.how/topics/3m8vdf017afrl72/jms2245iful5e5v>
+### #495 | 2026-11-17 | <https://mond.how/topics/3m8vdf017afrl72/jms2245iful5e5v>
 
 **Q:** オリメンに対するこだわりとかはないですか？
 
@@ -4542,7 +4802,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #469 | 2026-11-17 | <https://mond.how/topics/y8kfeunk6ukxcjr/5rrtdjyfzp8jq4y>
+### #496 | 2026-11-17 | <https://mond.how/topics/y8kfeunk6ukxcjr/5rrtdjyfzp8jq4y>
 
 **Q:** まおとかちゅんやんとかにへーとかを叩くアカウントが多い中でともこはなぜ叩かないんだろう？身内なのかな？笑
 
@@ -4550,7 +4810,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #470 | 2026-11-17 | <https://mond.how/topics/tydu5529lh6loix/3cysfsmbkpfbejj>
+### #497 | 2026-11-17 | <https://mond.how/topics/tydu5529lh6loix/3cysfsmbkpfbejj>
 
 **Q:** サンリオの後推しからあのタイミングでレスしたという話をされたのに後ろの席のよくわからない人たちがこっち見てくれてありがとう♡と投稿していてなんともいえない気持ちになった事がある
 
@@ -4558,7 +4818,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #471 | 2026-11-17 | <https://mond.how/topics/p7th3wcjgo3bds8/t5qm1nyvfkktnak>
+### #498 | 2026-11-17 | <https://mond.how/topics/p7th3wcjgo3bds8/t5qm1nyvfkktnak>
 
 **Q:** ノイミーで嫌いなメンバー誰ですか？
 
@@ -4566,7 +4826,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #472 | 2026-11-16 | <https://mond.how/topics/sq2gcus24tzbkq2/sy4yk7fbn2zhlwn>
+### #499 | 2026-11-16 | <https://mond.how/topics/sq2gcus24tzbkq2/sy4yk7fbn2zhlwn>
 
 **Q:** 個人で生誕広告出してるのって承認欲求強い厄介しかいないなーって思うんだけどともこは肯定派？？
 
@@ -4574,7 +4834,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #473 | 2026-11-16 | <https://mond.how/topics/m12j103nw5zu2ed/pr2c7ylf512716d>
+### #500 | 2026-11-16 | <https://mond.how/topics/m12j103nw5zu2ed/pr2c7ylf512716d>
 
 **Q:** 公開収録、ノイオタではないだろうペンラとかも持ってないジジイではないけどデブの男いて死ぬほど臭かったです
 
@@ -4586,7 +4846,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #474 | 2026-11-16 | <https://mond.how/topics/hg7qg5bvmvl52en/pehzes97p2g4mmf>
+### #501 | 2026-11-16 | <https://mond.how/topics/hg7qg5bvmvl52en/pehzes97p2g4mmf>
 
 **Q:** 新メン加入後に全部今まで通り推し続ける人、推し続けるけど使う金と時間減らす人、掛け持ち先を主にする人、徐々に離れていく人、キッパリ離れる人。
 
@@ -4598,7 +4858,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #475 | 2026-11-16 | <https://mond.how/topics/i9ijcvadc8disp9/5vx28ogmk67umbt>
+### #502 | 2026-11-16 | <https://mond.how/topics/i9ijcvadc8disp9/5vx28ogmk67umbt>
 
 **Q:** サンリオどの場所でも見つけてくれるって思い込んでる人は自分宛じゃない撮可SNSに載せてるんですかねw
 
@@ -4606,7 +4866,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #476 | 2026-11-16 | <https://mond.how/topics/o0xrvsvtmcmdukq/5xc546kyrnmwutn>
+### #503 | 2026-11-16 | <https://mond.how/topics/o0xrvsvtmcmdukq/5xc546kyrnmwutn>
 
 **Q:** やっぱりオーディション公録どっから湧いてきたの？ってくらいジジイばっかりでしたよね？
 
@@ -4616,7 +4876,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #477 | 2026-11-16 | <https://mond.how/topics/ozelk78jkoc5ne6/p272291li4y7r8a>
+### #504 | 2026-11-16 | <https://mond.how/topics/ozelk78jkoc5ne6/p272291li4y7r8a>
 
 **Q:** サンリオのコスパ悪いのは承知で端っこに飛ばされない限り、どの場所でも見つけてくれるのと、撮影可能タイムで自分宛のレスやルックが撮れる(ここだけの為)のが大きくて辞めれない人です。
 
@@ -4624,7 +4884,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #478 | 2026-11-16 | <https://mond.how/topics/hr3rg7bhgx6wmtq/qksm8i9831389ro>
+### #505 | 2026-11-16 | <https://mond.how/topics/hr3rg7bhgx6wmtq/qksm8i9831389ro>
 
 **Q:** イコラブオタの中には一定数小山さんが嫌いな人がいるみたいですが、ともこさんは小山さんをどう思ってますか？
 
@@ -4632,7 +4892,7 @@ https://youtu.be/MAXWrMzt1HQ?si=_-0ypzNnbO80IPpZ
 
 ---
 
-### #479 | 2026-11-16 | <https://mond.how/topics/r6tz56jgfu7obpo/z5n0lhatoxv9la7>
+### #506 | 2026-11-16 | <https://mond.how/topics/r6tz56jgfu7obpo/z5n0lhatoxv9la7>
 
 **Q:** 他界隈に「もっと積んだら？」って煽ってたノイオタいたけど、個撮もお渡しも海外公演も行ってない雑魚らしくて横転しました
 
@@ -4652,7 +4912,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #480 | 2026-11-16 | <https://mond.how/topics/ej2l220y67fl9tm/jne58mptg41dypp>
+### #507 | 2026-11-16 | <https://mond.how/topics/ej2l220y67fl9tm/jne58mptg41dypp>
 
 **Q:** ともこさんは推しメンにガチ恋じゃないんですか？メンバーにもよるけど、個撮まで行ってる人って同性でもガチ恋が多いイメージ
 
@@ -4660,7 +4920,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #481 | 2026-11-16 | <https://mond.how/topics/i1o5ip5gyxco8px/a0nlv6xygiv8z8h>
+### #508 | 2026-11-16 | <https://mond.how/topics/i1o5ip5gyxco8px/a0nlv6xygiv8z8h>
 
 **Q:** 48組はポジションや番組でも取り上げられやすかったから注目されてはいたけど実際観に行ってやはり全然印象変わりました。会場の雰囲気がピリつかなかった印象の3人。個人的にはなるけれど歌唱では宮野ちゃん、覚悟と気持ちでは矢野ちゃんが1番伝わってきたかなと。那須ちゃんはきっとファンに愛される存在にはなるしポテンシャル高いなと思いますが今のノイミーとなると...
 
@@ -4668,7 +4928,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #482 | 2026-11-16 | <https://mond.how/topics/ok7lrb8c8qbb13x/j1grku8suwywa80>
+### #509 | 2026-11-16 | <https://mond.how/topics/ok7lrb8c8qbb13x/j1grku8suwywa80>
 
 **Q:** 私より後に推した人は新規って仰ってましたが、ともこさんはいつからイノジそれぞれ推してるんですか？
 
@@ -4676,7 +4936,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #483 | 2026-11-16 | <https://mond.how/topics/mphvfu5fzwkuc3e/l7vn1ysbna1nu2i>
+### #510 | 2026-11-16 | <https://mond.how/topics/mphvfu5fzwkuc3e/l7vn1ysbna1nu2i>
 
 **Q:** 那須さんは合格すると思いましたか？
 
@@ -4684,7 +4944,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #484 | 2026-11-16 | <https://mond.how/topics/tlhmjfnqon6w26l/ji1080u7qoo1obk>
+### #511 | 2026-11-16 | <https://mond.how/topics/tlhmjfnqon6w26l/ji1080u7qoo1obk>
 
 **Q:** ネタバレになるなら大丈夫ですけどドキュメンタリーでまとめられる内容でしたか？
 
@@ -4692,7 +4952,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #485 | 2026-11-16 | <https://mond.how/topics/2l493y65shpxp1k/udsgaernx4egcnr>
+### #512 | 2026-11-16 | <https://mond.how/topics/2l493y65shpxp1k/udsgaernx4egcnr>
 
 **Q:** ともこさんは個撮に複数回行ったりシングル3桁以上買うほど金を積まないと発言権無いと思ってるんですか？ほぼ在宅オタクと個撮常連レベルのオタクとの間にはシングルもそこそこ積むしスペイベも2-3入るくらいの認知ありオタクなんて山ほどいそうですが（むしろそっちの方が多数派では？）…
 
@@ -4702,7 +4962,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #486 | 2026-11-16 | <https://mond.how/topics/dwb3rtl2h29it0w/a27fhhclz52ayi7>
+### #513 | 2026-11-16 | <https://mond.how/topics/dwb3rtl2h29it0w/a27fhhclz52ayi7>
 
 **Q:** 普通に宮野ちゃんが入ってきたら応援したくなるくらいアイドル適正高すぎたし、今のノイミーの新しい風になれる気がしてなりません。矢野も良かったですけど、なんか味が足される感じはしないんですよね
 
@@ -4710,7 +4970,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #487 | 2026-11-16 | <https://mond.how/topics/5qp0hx0m2epitp3/3p7pkhcnw0uk7ki>
+### #514 | 2026-11-16 | <https://mond.how/topics/5qp0hx0m2epitp3/3p7pkhcnw0uk7ki>
 
 **Q:** サンリオってな〜んであんなにホビばっか？
 
@@ -4720,7 +4980,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #488 | 2026-11-16 | <https://mond.how/topics/sgs2o1b4yhksznx/v47uy7yvltcczq3>
+### #515 | 2026-11-16 | <https://mond.how/topics/sgs2o1b4yhksznx/v47uy7yvltcczq3>
 
 **Q:** 公録行った身ですが、関東住み以外は問答無用で公録外れてるみたいです。ちゃんと金使って熱量もある地方の知人は公録外れてました。地方ってだけで可哀想だなと。簡単に関東住めば？って言えない事情がある人もいますし…
 
@@ -4728,7 +4988,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #489 | 2026-11-16 | <https://mond.how/topics/qvn5i9fnsy0onpn/7uqa91tmbph6r8p>
+### #516 | 2026-11-16 | <https://mond.how/topics/qvn5i9fnsy0onpn/7uqa91tmbph6r8p>
 
 **Q:** 公録行った人とそうじゃない人でオーディションの捉え方全然違うものになってるなと思いました。FNSが発表された時のメンバーの表情は絶対忘れません。
 
@@ -4738,7 +4998,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #490 | 2026-11-16 | <https://mond.how/topics/kke4um437hu9jpe/3wh9xh14ompf8mg>
+### #517 | 2026-11-16 | <https://mond.how/topics/kke4um437hu9jpe/3wh9xh14ompf8mg>
 
 **Q:** 石田の声、モブノデレラを櫻井と冨田と歌った時にすごく浮いてませんでしたせか？
 
@@ -4748,7 +5008,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #491 | 2026-11-16 | <https://mond.how/topics/340136w9gvpvnge/uc7r5zjg86r620t>
+### #518 | 2026-11-16 | <https://mond.how/topics/340136w9gvpvnge/uc7r5zjg86r620t>
 
 **Q:** 吉野心春さん最近までコンカフェ嬢でしたよ
 
@@ -4758,7 +5018,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #492 | 2026-11-16 | <https://mond.how/topics/loxqweniyjywkmh/oma2ivfwetdr48b>
+### #519 | 2026-11-16 | <https://mond.how/topics/loxqweniyjywkmh/oma2ivfwetdr48b>
 
 **Q:** ともこちゃんはまた個撮行かないの？
 
@@ -4766,7 +5026,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #493 | 2026-11-16 | <https://mond.how/topics/3hqi15l0rrpimxu/xjtrss5tnqht8y5>
+### #520 | 2026-11-16 | <https://mond.how/topics/3hqi15l0rrpimxu/xjtrss5tnqht8y5>
 
 **Q:** ともこがよくいう『新規』はいつからいつを指してるの?あからさま新規ではないけど、目立ってないさそうな人を揶揄するためにあえてそう例えてるのかどっち
 
@@ -4774,7 +5034,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #494 | 2026-11-15 | <https://mond.how/topics/zvja386mgr4skw3/y002brdrfc3qtfd>
+### #521 | 2026-11-15 | <https://mond.how/topics/zvja386mgr4skw3/y002brdrfc3qtfd>
 
 **Q:** 個撮複数回行き、スペイベなどには最前や前列にほぼ入ってるオタクが見える所でしか金使わないと言われているの見ましたがともこ的にもそう思いますか？
 
@@ -4782,7 +5042,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #495 | 2026-11-15 | <https://mond.how/topics/0kvoegixj3encbd/zgexdvo91ouoc9y>
+### #522 | 2026-11-15 | <https://mond.how/topics/0kvoegixj3encbd/zgexdvo91ouoc9y>
 
 **Q:** 石田千穂と林高く評価してるやつ正気なんですかね。普通に誰がどう見ても宮野、成石、矢野の方が良かった。歌唱力って点なら宮野が頭ひとつ抜けてるしまだ16ならこれから伸びてメボ担える。ビジュとの両立なら成石で、センター適性あって冨田の負担減らしたりダンス含めた総合力で見たら矢野って感じだと思います。石田と林はステージ経験とか以前に素の歌唱力が伴ってない。
 
@@ -4790,7 +5050,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #496 | 2026-11-15 | <https://mond.how/topics/zv23wey70mdmpq4/idsjd1od3frx7w9>
+### #523 | 2026-11-15 | <https://mond.how/topics/zv23wey70mdmpq4/idsjd1od3frx7w9>
 
 **Q:** ともこ公録行ってたんだ‼️なんか会場全体的におじ多くてビックリしてたけどもしや石田千穂と林みれい目当てでノイFC入ったおじ達かー納得（笑）
 
@@ -4798,7 +5058,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #497 | 2026-11-15 | <https://mond.how/topics/jkhwkindch64hpb/pjknduu1or8uyb6>
+### #524 | 2026-11-15 | <https://mond.how/topics/jkhwkindch64hpb/pjknduu1or8uyb6>
 
 **Q:** SNSで推してる人や合格確定！みたいな意見が多かったので、期待して公開収録でパフォーマンスを見てきたのですが石田千穂さんあまりにもノイミーって感じがしなかったです。
 
@@ -4810,7 +5070,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #498 | 2026-11-15 | <https://mond.how/topics/3lun8a56m0xu0eh/n2yoh3pryw8e35z>
+### #525 | 2026-11-15 | <https://mond.how/topics/3lun8a56m0xu0eh/n2yoh3pryw8e35z>
 
 **Q:** 成石と宮野が良かった
 
@@ -4818,7 +5078,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #499 | 2026-11-15 | <https://mond.how/topics/ljuqu3nt4yowi80/zcw8vi2v5av1cwv>
+### #526 | 2026-11-15 | <https://mond.how/topics/ljuqu3nt4yowi80/zcw8vi2v5av1cwv>
 
 **Q:** 公開収録行ってきたんですけどオタク達から林が持ち上げられすぎててビビりました！本人は自信満々だったのに実際見たら期待以下だった
 
@@ -4826,7 +5086,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #500 | 2026-11-15 | <https://mond.how/topics/bfsrvfax46b38j8/b953f83fxh424r1>
+### #527 | 2026-11-15 | <https://mond.how/topics/bfsrvfax46b38j8/b953f83fxh424r1>
 
 **Q:** 個撮もお渡しも1回ごときで（笑）と思うの納得な一方で、ボーダーが倍くらいになってると考えたら頑張ってるねとは思うかな。個人的には。
 
@@ -4836,7 +5096,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #501 | 2026-11-15 | <https://mond.how/topics/bq9uw8cmxonds16/7gemvhp8ltch3ma>
+### #528 | 2026-11-15 | <https://mond.how/topics/bq9uw8cmxonds16/7gemvhp8ltch3ma>
 
 **Q:** 菅波ってあの事務所で仕事あるんですかね？
 
@@ -4844,7 +5104,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #502 | 2026-11-15 | <https://mond.how/topics/0snspoq054qykrr/4m6fp2ci431dr7f>
+### #529 | 2026-11-15 | <https://mond.how/topics/0snspoq054qykrr/4m6fp2ci431dr7f>
 
 **Q:** 漆⚫️ですが≒のお渡し会の際、ブースに入ってから椅子までのほんの数歩を全力疾走されており、その迫力に恐怖を覚えました。足音はブース外にも響き「本名覚えてる？」とクイズまで出題される始末。私の番より後だったのでまだ良かったですが本当に怖かったです。
 
@@ -4854,7 +5114,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #503 | 2026-11-14 | <https://mond.how/topics/f8klefo7aebiv0i/6qogp5ocfyur28u>
+### #530 | 2026-11-14 | <https://mond.how/topics/f8klefo7aebiv0i/6qogp5ocfyur28u>
 
 **Q:** リンクがあまり良くないのかな？ファンからは甘い言葉しか来ないし、メッセージ送ってるだけでOKってなってる気がする。尾木とか本田にも人気抜かれて焦らないといけないのに全然配信しないでリンクはめっちゃ送ってるとか得意げになってるし。
 
@@ -4862,7 +5122,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #504 | 2026-11-14 | <https://mond.how/topics/aqpn6p3wfcg1j70/5scf2d7g9hhukfd>
+### #531 | 2026-11-14 | <https://mond.how/topics/aqpn6p3wfcg1j70/5scf2d7g9hhukfd>
 
 **Q:** 個撮をシリアル買取だけで行くのどう思いますか
 
@@ -4870,7 +5130,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #505 | 2026-11-14 | <https://mond.how/topics/b9ucxgk7vs9h71f/hrs0z1el34uz7ae>
+### #532 | 2026-11-14 | <https://mond.how/topics/b9ucxgk7vs9h71f/hrs0z1el34uz7ae>
 
 **Q:** 漆黒についてどう思いますか？
 
@@ -4878,7 +5138,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #506 | 2026-11-14 | <https://mond.how/topics/b23h3d15idmihkq/f8ugnnsjc65ksiv>
+### #533 | 2026-11-14 | <https://mond.how/topics/b23h3d15idmihkq/f8ugnnsjc65ksiv>
 
 **Q:** 尾木が喝采パレードのラスサビで1人だけ歌うのを諦めて煽りに走っているのが理解できないんですがともこはどう思いますか？ただでさえ歌詞力で足を引っ張っているのに、あの流れで「そっちの君ー❗️」と煽られると盛り下がります。歌えよ、と思いませんか？
 
@@ -4886,7 +5146,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #507 | 2026-11-14 | <https://mond.how/topics/cq28fityp7vc8j3/nyzly3377r3jw7v>
+### #534 | 2026-11-14 | <https://mond.how/topics/cq28fityp7vc8j3/nyzly3377r3jw7v>
 
 **Q:** ちょこもなかアンチって存在したんだ
 
@@ -4905,7 +5165,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #508 | 2026-11-14 | <https://mond.how/topics/4sth28bjuioll9f/pttc8d0cuerp1yq>
+### #535 | 2026-11-14 | <https://mond.how/topics/4sth28bjuioll9f/pttc8d0cuerp1yq>
 
 **Q:** リ〇〇〇は結構しんどい。冷たい反応されたのを面白がってレポ上げてたりするけど面白くなさすぎて鳥肌立つ。
 
@@ -4913,7 +5173,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #509 | 2026-11-14 | <https://mond.how/topics/by5pp65771vzka8/dp7axtw6fq7spur>
+### #536 | 2026-11-14 | <https://mond.how/topics/by5pp65771vzka8/dp7axtw6fq7spur>
 
 **Q:** 他メンが2人で配信するのはOKなのにちょこもなかが2人で配信すると"見せつけるようにして"って解釈になるの偏見すぎる
 
@@ -4928,7 +5188,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #510 | 2026-11-14 | <https://mond.how/topics/xjatukeadai831w/g7h7mswzi588dpq>
+### #537 | 2026-11-14 | <https://mond.how/topics/xjatukeadai831w/g7h7mswzi588dpq>
 
 **Q:** 豚さん優しい人だから悪く言うのヤメテネ
 
@@ -4938,7 +5198,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #511 | 2026-11-14 | <https://mond.how/topics/2vp08bg3r6fnreu/ey5a99qimfcrbvu>
+### #538 | 2026-11-14 | <https://mond.how/topics/2vp08bg3r6fnreu/ey5a99qimfcrbvu>
 
 **Q:** ソロコン行けなくなったのにチケトレ出さなかったって無駄報告ポスト見たんですけどどう思います？
 
@@ -4948,7 +5208,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #512 | 2026-11-14 | <https://mond.how/topics/n85utjuz5aq24pm/a9q2bwclivjjvqp>
+### #539 | 2026-11-14 | <https://mond.how/topics/n85utjuz5aq24pm/a9q2bwclivjjvqp>
 
 **Q:** ジョイに最近沼ったおばですが、オタクの年齢層低いせいか精神年齢も低すぎてキツイです。ドヤ顔でレポあげてますがつまんなすぎてメンバーかわいそう
 
@@ -4956,7 +5216,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #513 | 2026-11-14 | <https://mond.how/topics/2zhwf32hmgzzp8w/l0t1mmwnvsywg1d>
+### #540 | 2026-11-14 | <https://mond.how/topics/2zhwf32hmgzzp8w/l0t1mmwnvsywg1d>
 
 **Q:** ≠のオタクってSNSでの頑張りが弱くないですか？メンバーに文句言うなら自分達も頑張れよと思います。
 
@@ -4964,7 +5224,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #514 | 2026-11-14 | <https://mond.how/topics/x4omlvw5v0qeeg7/6eakoh80j7y1vv9>
+### #541 | 2026-11-14 | <https://mond.how/topics/x4omlvw5v0qeeg7/6eakoh80j7y1vv9>
 
 **Q:** ちょこもなか地雷冨田推しです🙋🏻‍♀️
 
@@ -4976,7 +5236,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #515 | 2026-11-13 | <https://mond.how/topics/ngub7h4lmerfdbe/eiw3b4v2x0tioyg>
+### #542 | 2026-11-13 | <https://mond.how/topics/ngub7h4lmerfdbe/eiw3b4v2x0tioyg>
 
 **Q:** ちょこもなかを推してる人って大体は冨田推しだと思う。萌子推しでちょこもなかに沸いてる人あんま見ない。萌子推しでちょこもなか地雷の人結構居そう。頼むからちょこもなか控えてほしい運営
 
@@ -4984,7 +5244,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #516 | 2026-11-13 | <https://mond.how/topics/4877dvbmrtkjme1/y0or5z40rjazf55>
+### #543 | 2026-11-13 | <https://mond.how/topics/4877dvbmrtkjme1/y0or5z40rjazf55>
 
 **Q:** 蟹沢は良いこと悪いこと等何かあるとリンクで長文や5分以上のボイスなど熱い思いを語ってくれてますが、それを配信でやれば良いのにって思います。蟹沢がXで発信する言葉は綺麗すぎて響かない。リンクじゃないと駄目みたいな想いではないものも多いですし、リンクは取ってる人しか見ないので、配信で語ってくれた方がもっとその想い色んな人に届くのになーって思います。
 
@@ -4992,7 +5252,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #517 | 2026-11-13 | <https://mond.how/topics/egq5ijz9johl8xx/wxdb36s28vffead>
+### #544 | 2026-11-13 | <https://mond.how/topics/egq5ijz9johl8xx/wxdb36s28vffead>
 
 **Q:** ともこの主現(個撮に行ったことある)のはイコノイジョイのどこなの？言いたくなかったらごめん
 
@@ -5002,7 +5262,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #518 | 2026-11-13 | <https://mond.how/topics/qbhbve9u4mnz1br/woyhy7dfzbts1f4>
+### #545 | 2026-11-13 | <https://mond.how/topics/qbhbve9u4mnz1br/woyhy7dfzbts1f4>
 
 **Q:** あの2人に関して厄介なのは鍵パカアカウントで「付き合ってる」だの「ガチ」だの騒ぐ無神経なノンデリ、害悪オタクたち😞2人の空気感もそうだし話を聞いていると、気の合う親友かつ戦友だと感じます。リーダー、センターというお互いグループでの立ち位置があるからこそ理解し合えるところだったり、話し合えることだったり、支え合えるところがあると思うのです…。（比較的矢面に立たなければいけない場面が多いですから）
 
@@ -5012,7 +5272,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #519 | 2026-11-13 | <https://mond.how/topics/b6sz6tw9b81ushq/w57ti9h3vnnwp1o>
+### #546 | 2026-11-13 | <https://mond.how/topics/b6sz6tw9b81ushq/w57ti9h3vnnwp1o>
 
 **Q:** 蟹沢推しだけど言ってること全部分かる。
 
@@ -5022,7 +5282,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #520 | 2026-11-13 | <https://mond.how/topics/2uw75hp5x9haza6/iyflammjczgw1wi>
+### #547 | 2026-11-13 | <https://mond.how/topics/2uw75hp5x9haza6/iyflammjczgw1wi>
 
 **Q:** ともこの面白いところは厄介なオタクに噛みついてるところだったのに、なんでそこら辺の奴らみたいに質問箱に答えて浸る評論家気取りの愚痴垢になってしまったの（ ｉ _ ｉ ）
 
@@ -5030,7 +5290,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #521 | 2026-11-13 | <https://mond.how/topics/8uvmgqjojrj7tvz/mfmtn75kfkmrzml>
+### #548 | 2026-11-13 | <https://mond.how/topics/8uvmgqjojrj7tvz/mfmtn75kfkmrzml>
 
 **Q:** ちょこもなかって普通にふらあいとかと同じように気が合う仲良しな2人ってだけなのにMVで百合やらされすぎて勝手に百合扱いされてるの可哀想ではある
 
@@ -5042,7 +5302,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #522 | 2026-11-13 | <https://mond.how/topics/sqgx8pbneagqdyb/sg3osn378rptimg>
+### #549 | 2026-11-13 | <https://mond.how/topics/sqgx8pbneagqdyb/sg3osn378rptimg>
 
 **Q:** 「個撮に何回行けば〜」とか個撮って言葉を定期的に出しているけど、そういうともこ本人は個撮に行ったことがあるの？ちゃんとシリアルを積んでいるの？
 
@@ -5050,7 +5310,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #523 | 2026-11-13 | <https://mond.how/topics/j75pq99utsm9x9b/44vaowxlsod0tvp>
+### #550 | 2026-11-13 | <https://mond.how/topics/j75pq99utsm9x9b/44vaowxlsod0tvp>
 
 **Q:** ちょこもなかの百合営業ほんまに無理です😭
 
@@ -5060,7 +5320,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #524 | 2026-11-13 | <https://mond.how/topics/buqkm9pwv83cgt6/8br2ijnxg75aqjm>
+### #551 | 2026-11-13 | <https://mond.how/topics/buqkm9pwv83cgt6/8br2ijnxg75aqjm>
 
 **Q:** 先程の方とは違いますが、蟹沢の何事も綺麗に見せようとするのが足りないというのは具体的にどのようなことなのでしょうか？
 
@@ -5075,7 +5335,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #525 | 2026-11-13 | <https://mond.how/topics/pwf2g6e3dkcd5ig/7m4638xu8fj98ji>
+### #552 | 2026-11-13 | <https://mond.how/topics/pwf2g6e3dkcd5ig/7m4638xu8fj98ji>
 
 **Q:** ともこちゃんがオタクに求める結果って何か教えて欲しい！
 
@@ -5083,7 +5343,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #526 | 2026-11-13 | <https://mond.how/topics/p0b9s2tkcdl31is/0q17xenqkefwpka>
+### #553 | 2026-11-13 | <https://mond.how/topics/p0b9s2tkcdl31is/0q17xenqkefwpka>
 
 **Q:** ともこは結局ノイミーオーディション誰が1番ノイミーに入って欲しいと思ってるの？
 
@@ -5091,7 +5351,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #527 | 2026-11-13 | <https://mond.how/topics/mft4o1hp12dws89/2j9z2b5pixg06m3>
+### #554 | 2026-11-13 | <https://mond.how/topics/mft4o1hp12dws89/2j9z2b5pixg06m3>
 
 **Q:** 萌子、ひぃさやよりX更新してるし(自撮りや告知)鈴木よりTiktok更新してるので流石にイメージだけで語りすぎじゃないですか
 
@@ -5101,7 +5361,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #528 | 2026-11-13 | <https://mond.how/topics/tgrtui85hb411qp/0bvjwpairiv14nv>
+### #555 | 2026-11-13 | <https://mond.how/topics/tgrtui85hb411qp/0bvjwpairiv14nv>
 
 **Q:** 質問じゃないんだけどオレの母ちゃんと同じ名前だからおすすめに出てくる度に何とも言えない気持ちになる、先日母ちゃんに会って来たばかりだけどこっちのともこも元気で頑張れ
 
@@ -5109,7 +5369,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #529 | 2026-11-12 | <https://mond.how/topics/8nd0lsmxvibcp99/ijgddliq4wykgd8>
+### #556 | 2026-11-12 | <https://mond.how/topics/8nd0lsmxvibcp99/ijgddliq4wykgd8>
 
 **Q:** 指原が＝より≠の方がガツガツやりたい事を言ってくるって言ってましたし、≠に熱量がないわけじゃないとは思うんです。それが表に出てこないだけで。でもオタクは表に出てるものでしか判断できないんでもっと表に出してほしいです。
 
@@ -5121,7 +5381,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #530 | 2026-11-12 | <https://mond.how/topics/0c5gjdeejylgnb4/kirph2xps2te2nx>
+### #557 | 2026-11-12 | <https://mond.how/topics/0c5gjdeejylgnb4/kirph2xps2te2nx>
 
 **Q:** 推しには「ドームに立ってる姿、夢見てるよ～」とは言ってるんですが、イコラブを見ていると今の規模感（でもテレビに出てるのはみたい）でいいから当落気にせずに会いたいなって思っちゃってます。
 
@@ -5129,7 +5389,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #531 | 2026-11-12 | <https://mond.how/topics/uemucjzlydv78je/o695vhs7qho2s6c>
+### #558 | 2026-11-12 | <https://mond.how/topics/uemucjzlydv78je/o695vhs7qho2s6c>
 
 **Q:** >逆に本気で目指してるファンはどれだけいるんだろう
 
@@ -5141,7 +5401,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #532 | 2026-11-12 | <https://mond.how/topics/h4iga0bjjhg7wot/ydffyfq3dynkn0q>
+### #559 | 2026-11-12 | <https://mond.how/topics/h4iga0bjjhg7wot/ydffyfq3dynkn0q>
 
 **Q:** ノイミーって良く言えば周りを尊重できる繊細で優しくて良い子の集まり、悪く言ってしまえば「私が！」と前に出られる子がいないから、そこが変わらない限りは世間的知名度は今のまま変わらないと思うんですよね。知名度がないと言っているわけではなく、"今のまま変わらない"と思います。
 
@@ -5158,7 +5418,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #533 | 2026-11-12 | <https://mond.how/topics/7qxdne8i8g1iirh/ep1yln02v8zm3nr>
+### #560 | 2026-11-12 | <https://mond.how/topics/7qxdne8i8g1iirh/ep1yln02v8zm3nr>
 
 **Q:** おしゃれして現場に行って、自分の写真を上げただけで「推しより自分（笑）」なんて冷笑されるの、キモすぎません？
 
@@ -5177,7 +5437,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #534 | 2026-11-11 | <https://mond.how/topics/qubs8k7bc0k9dfo/fh2qjxjctp799we>
+### #561 | 2026-11-11 | <https://mond.how/topics/qubs8k7bc0k9dfo/fh2qjxjctp799we>
 
 **Q:** 初めまして、はじめて送らせていただきます！
 
@@ -5191,7 +5451,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #535 | 2026-11-11 | <https://mond.how/topics/hgidk1eq4rrcw0b/2tru827o0er7u47>
+### #562 | 2026-11-11 | <https://mond.how/topics/hgidk1eq4rrcw0b/2tru827o0er7u47>
 
 **Q:** 永田推しだと、ちゅんやんと判断マンどっちが嫌いですか？
 
@@ -5199,7 +5459,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #536 | 2026-11-11 | <https://mond.how/topics/b0bgom18pokcdwq/qlpklogem5rkix8>
+### #563 | 2026-11-11 | <https://mond.how/topics/b0bgom18pokcdwq/qlpklogem5rkix8>
 
 **Q:** サインが欲しい、ツーショを取りたい、近くに行きたいっていうのは承認欲求なのでしょうか、、？ネットにレポや写真をあげることもありません。
 
@@ -5207,7 +5467,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #537 | 2026-11-11 | <https://mond.how/topics/zc7rzip67m711tb/hfp64zjh5u7j4yh>
+### #564 | 2026-11-11 | <https://mond.how/topics/zc7rzip67m711tb/hfp64zjh5u7j4yh>
 
 **Q:** 毎日投稿の川中子奈月心を見習って欲しい
 
@@ -5215,7 +5475,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #538 | 2026-11-11 | <https://mond.how/topics/3zu12srno4ny8fv/acj5rsjabd9g3d4>
+### #565 | 2026-11-11 | <https://mond.how/topics/3zu12srno4ny8fv/acj5rsjabd9g3d4>
 
 **Q:** センターに固定するタイプではないのかもしれないけど他メンバーが冨田に追いついてないと思います
 
@@ -5223,7 +5483,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #539 | 2026-11-11 | <https://mond.how/topics/gldd6dq5l5xe33l/qxuhx33g26jfdla>
+### #566 | 2026-11-11 | <https://mond.how/topics/gldd6dq5l5xe33l/qxuhx33g26jfdla>
 
 **Q:** 現場の価値観について、勝手ながら私見を述べさせていただきます。オンラインサイン会やツーショなどの歌唱披露のない現場に行くオタクは認知が欲しかったり、それに伴ってライブでファンサが欲しかったりと、大なり小なり承認欲求があると考えています。自分も含めてですが。そう言った感情がなく、ただアイドルとしてステージに立つ彼女達の姿を見たい、応援したいという周りのオタクはライブのみ行ってる印象です。
 
@@ -5231,7 +5491,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #540 | 2026-11-11 | <https://mond.how/topics/m64xhfvlny5yk9y/gyzcbm5m95zyya4>
+### #567 | 2026-11-11 | <https://mond.how/topics/m64xhfvlny5yk9y/gyzcbm5m95zyya4>
 
 **Q:** 人気と実力を踏まえると冨田のことを過大評価だとは全く感じませんが、確かにSNSはもっとできるだろうとは思います。本人が苦手なことを自覚しているのでファンは仕方ないねと甘やかす人が多い印象です。まぁ配信やって人気になるかと言われるとそうではないし、SNS頑張ってても肝心のパフォーマンスが全然ダメだと本末転倒ですが。個人的には鈴木谷崎は配信してる暇があるならボイトレ行ってくれと思います。
 
@@ -5241,7 +5501,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #541 | 2026-11-11 | <https://mond.how/topics/8teth14zcgxmfkv/vjm1o3tfl5ubbfi>
+### #568 | 2026-11-11 | <https://mond.how/topics/8teth14zcgxmfkv/vjm1o3tfl5ubbfi>
 
 **Q:** 古参の方で今も現場通いをしていて時には頼れるようなオタクの方は大変尊敬しています。ただ、古参かどうか知らないがたいして今は現場に通ってもない人が大口叩いてるのは見てられません。ベチュ新規でもそろそろ2年になろうかというところでちゃんと全曲、コールなども把握し、界隈のルールを守っているオタクも一定数いるかと。1番キモイのはルールも把握してないのにイキってるキラキラ新規と呪呪あたりからの自称古参、中堅だと思います。その辺まで来たら生まれ年の違いだろとしか思えません。中学生でオタクになるかって話ですしね。
 
@@ -5249,7 +5509,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #542 | 2026-11-11 | <https://mond.how/topics/2f9fsuzhsi9x1b7/cs3yk1ogz46uz6g>
+### #569 | 2026-11-11 | <https://mond.how/topics/2f9fsuzhsi9x1b7/cs3yk1ogz46uz6g>
 
 **Q:** ともこさんは、≠全員が本気でドームを目指していると思いますか？真剣にドームを目指しているという本気度を感じられていますか？
 
@@ -5257,7 +5517,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #543 | 2026-11-11 | <https://mond.how/topics/ghbwoaesa5y69ni/rp3s98c3j64ah7v>
+### #570 | 2026-11-11 | <https://mond.how/topics/ghbwoaesa5y69ni/rp3s98c3j64ah7v>
 
 **Q:** 配信をしたからSNSを頻繁に更新するからって東京ドームに行けるのか？ってのはあるけど
 
@@ -5271,7 +5531,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #544 | 2026-11-11 | <https://mond.how/topics/agynmuu289q0s0m/mod787buqb70s9g>
+### #571 | 2026-11-11 | <https://mond.how/topics/agynmuu289q0s0m/mod787buqb70s9g>
 
 **Q:** 個撮とお渡ししか興味ない、行かないやつはカス！みたいなことを周りに聞こえるように豪語されている方がお話し会の会場にいました。
 
@@ -5283,7 +5543,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #545 | 2026-11-11 | <https://mond.how/topics/x5blbt4zhff0gs2/jb83vtv9udettyy>
+### #572 | 2026-11-11 | <https://mond.how/topics/x5blbt4zhff0gs2/jb83vtv9udettyy>
 
 **Q:** ノイミーの青春路線って辞めちゃったのでしょうか…？
 
@@ -5300,7 +5560,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #546 | 2026-11-11 | <https://mond.how/topics/f7c4ga3m6wwaymu/v3cuc8qdmmxa46b>
+### #573 | 2026-11-11 | <https://mond.how/topics/f7c4ga3m6wwaymu/v3cuc8qdmmxa46b>
 
 **Q:** 菜々風推しなんですけど
 
@@ -5310,7 +5570,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #547 | 2026-11-11 | <https://mond.how/topics/kyrb63h3s32pric/6q4sj43nzpjugu8>
+### #574 | 2026-11-11 | <https://mond.how/topics/kyrb63h3s32pric/6q4sj43nzpjugu8>
 
 **Q:** 林美澪って10歳で加入してずっと好待遇だったから同期内でいじめられたりしたけど折れずに５年間前に立ち続けたし、辞めてからも15-17歳を義理立てしてるし🥲
 
@@ -5320,7 +5580,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #548 | 2026-11-11 | <https://mond.how/topics/nx153cgivashx28/zkr5dzhpqh94so7>
+### #575 | 2026-11-11 | <https://mond.how/topics/nx153cgivashx28/zkr5dzhpqh94so7>
 
 **Q:** 冨田菜々風さんって本当に過大評価だと思う。実力も人気もあるとは思うけど、センターに固定するようなタイプではない。
 
@@ -5340,7 +5600,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #549 | 2026-11-10 | <https://mond.how/topics/bnsal7ke87xk9im/x773rz8bwyo29x6>
+### #576 | 2026-11-10 | <https://mond.how/topics/bnsal7ke87xk9im/x773rz8bwyo29x6>
 
 **Q:** 代アニの複数グループを兼任しているオタクでちゃんと通ってるなっていう線引きみたいなのありますか？　それぞれの推しの個撮やスペイベに行ってるとかですか？　まずそんな人がいるかは分からないですが…
 
@@ -5348,7 +5608,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #550 | 2026-11-10 | <https://mond.how/topics/p4ug0kdxa8gp3px/o9rhcndpb6d04ch>
+### #577 | 2026-11-10 | <https://mond.how/topics/p4ug0kdxa8gp3px/o9rhcndpb6d04ch>
 
 **Q:** どうせならノイミーを踏み台にしてやる！くらいの気持ちの人に入ってほしいです。
 
@@ -5364,7 +5624,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #551 | 2026-11-10 | <https://mond.how/topics/t0qhuazgkawfwjv/2oikt9krlte9jf8>
+### #578 | 2026-11-10 | <https://mond.how/topics/t0qhuazgkawfwjv/2oikt9krlte9jf8>
 
 **Q:** SKEのオタクです
 
@@ -5376,7 +5636,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #552 | 2026-11-10 | <https://mond.how/topics/dtw43mpaivn6nwr/jp52x50hia3vnm8>
+### #579 | 2026-11-10 | <https://mond.how/topics/dtw43mpaivn6nwr/jp52x50hia3vnm8>
 
 **Q:** いつも楽しく拝見してます。ご意見聞きたいのですが毎回個撮だけ来て他スペイベ全く来ない人どう思いますか？ボーダーは上位の方のメンバーですが、イコラブではないです。色々な考えがあるかと思いますが、私的には個撮だけ連続で行ってるからといってステータス感じてる人が理解できません。スペイベも全て頑張って個撮に行っている人こそ凄いと思うのですがともこさんはどう思いますか？
 
@@ -5384,7 +5644,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #553 | 2026-11-10 | <https://mond.how/topics/vh635j2068a3szc/akx8jg2b0yb317v>
+### #580 | 2026-11-10 | <https://mond.how/topics/vh635j2068a3szc/akx8jg2b0yb317v>
 
 **Q:** 8年前に地下のオタクしてて最近復帰して、ノイミー特別公演に行ってきました。ノイミーのオタクってなんでこうも周りにとやかく言うんですか？
 
@@ -5394,7 +5654,7 @@ https://x.com/saya__sukiya/status/2122148805378519197?a=X59cDRRCntLn6jkdrkE&s=46
 
 ---
 
-### #554 | 2026-11-10 | <https://mond.how/topics/kjyj719ccjckcxw/5ob9m3m54j24qmw>
+### #581 | 2026-11-10 | <https://mond.how/topics/kjyj719ccjckcxw/5ob9m3m54j24qmw>
 
 **Q:** ともこさんは、林美澪さんに対してどう思われますか。「新メン加入」という事実に対する嫌悪感により、フラットな目で見ることができず、他者の意見をお聞きしたいです。
 
@@ -5404,7 +5664,7 @@ X見てると露骨に分かるけど瀬戸おぢ(笑)みたいな明らかこ�
 
 ---
 
-### #555 | 2026-11-10 | <https://mond.how/topics/j3n8rln1huf6rpw/85e3a6virwholgv>
+### #582 | 2026-11-10 | <https://mond.how/topics/j3n8rln1huf6rpw/85e3a6virwholgv>
 
 **Q:** ともこさんって金と時間の使ってるオタクが良いと思っていると思うんですが、たとえば学生でお金がないなりにできる範囲で全力で楽しむオタクのことはどう思うんですか？
 
@@ -5412,7 +5672,7 @@ X見てると露骨に分かるけど瀬戸おぢ(笑)みたいな明らかこ�
 
 ---
 
-### #556 | 2026-11-10 | <https://mond.how/topics/pouns21wmhcprd1/y9b7wgv0zryrqtq>
+### #583 | 2026-11-10 | <https://mond.how/topics/pouns21wmhcprd1/y9b7wgv0zryrqtq>
 
 **Q:** 林とskeオタはどう思ってるの
 
@@ -5420,7 +5680,7 @@ X見てると露骨に分かるけど瀬戸おぢ(笑)みたいな明らかこ�
 
 ---
 
-### #557 | 2026-11-09 | <https://mond.how/topics/k16khwm1jrgarqh/fd4oypj3bjvgpso>
+### #584 | 2026-11-09 | <https://mond.how/topics/k16khwm1jrgarqh/fd4oypj3bjvgpso>
 
 **Q:** 🇲🇴🐷好きでも嫌いでもないんですけど、そこそこ太そうなのに個撮に行かないのだけ不思議なんですけどなんでかわかります？
 
@@ -5428,7 +5688,7 @@ X見てると露骨に分かるけど瀬戸おぢ(笑)みたいな明らかこ�
 
 ---
 
-### #558 | 2026-11-09 | <https://mond.how/topics/lcq2s7tpbcwr6vm/b4unrfmc5kh3fqe>
+### #585 | 2026-11-09 | <https://mond.how/topics/lcq2s7tpbcwr6vm/b4unrfmc5kh3fqe>
 
 **Q:** 尾木推しどころか今ノイミーオタ全員からの嫌われ者です
 
@@ -5448,7 +5708,7 @@ https://x.com/rirai_nanamisan/status/2119733988373807590?a=fPpwRukloMyjzwc-miY&s
 
 ---
 
-### #559 | 2026-11-09 | <https://mond.how/topics/l1ow83akvbu4ekf/ijwjck58nrcj2et>
+### #586 | 2026-11-09 | <https://mond.how/topics/l1ow83akvbu4ekf/ijwjck58nrcj2et>
 
 **Q:** スペイベほぼ前方、外部イベ基本全通、お渡しor個撮で通ってます。最近お渡しと1シングルのスペイベ前方で頑張って見栄張ろうとしてるオタク流れてきて(ジャケ写を持ち歩いて写真撮影してるオタク)過去のシングルでお渡し入ったオタクからするとそんなにドヤる事か…？と思うし、お渡しにお金流すぐらいならスペイベ前方で複数入った方がコスパも良いのにと思うのですが(お渡しのコスパが悪すぎて)ともこさん的にお渡しや個撮1回だとしても太い認定ですか？
 
@@ -5456,7 +5716,7 @@ https://x.com/rirai_nanamisan/status/2119733988373807590?a=fPpwRukloMyjzwc-miY&s
 
 ---
 
-### #560 | 2026-11-09 | <https://mond.how/topics/ryaepnutffjha0v/s943r5d660c2nzv>
+### #587 | 2026-11-09 | <https://mond.how/topics/ryaepnutffjha0v/s943r5d660c2nzv>
 
 **Q:** 人気下位メンの個撮やお渡し会だけに行って、他のスペイべは行ってないのに、ドヤってるのかわいくないですか？
 
@@ -5464,7 +5724,7 @@ https://x.com/rirai_nanamisan/status/2119733988373807590?a=fPpwRukloMyjzwc-miY&s
 
 ---
 
-### #561 | 2026-11-09 | <https://mond.how/topics/bc53q2qo23v3gvh/8nolu3ikp584u8d>
+### #588 | 2026-11-09 | <https://mond.how/topics/bc53q2qo23v3gvh/8nolu3ikp584u8d>
 
 **Q:** なんでマカオの豚さんのこと嫌いなんですか？ただの疑問です
 
@@ -5472,7 +5732,7 @@ https://x.com/rirai_nanamisan/status/2119733988373807590?a=fPpwRukloMyjzwc-miY&s
 
 ---
 
-### #562 | 2026-11-09 | <https://mond.how/topics/y1qwpyow3w4e6an/zcs1nv5958ogulo>
+### #589 | 2026-11-09 | <https://mond.how/topics/y1qwpyow3w4e6an/zcs1nv5958ogulo>
 
 **Q:** 初質問失礼します
 
@@ -5493,7 +5753,7 @@ https://x.com/rirai_nanamisan/status/2119733988373807590?a=fPpwRukloMyjzwc-miY&s
 
 ---
 
-### #563 | 2026-11-07 | <https://mond.how/topics/n7aohijygla8536/xxb7fp26epxb5uo>
+### #590 | 2026-11-07 | <https://mond.how/topics/n7aohijygla8536/xxb7fp26epxb5uo>
 
 **Q:** SNSのアカウントを見るだけだと金と時間の重みって分かりにくいと思いますが、こいつはNGの判断観点があれば教えてくださいませ。
 
@@ -5503,7 +5763,7 @@ https://x.com/rirai_nanamisan/status/2119733988373807590?a=fPpwRukloMyjzwc-miY&s
 
 ---
 
-### #564 | 2026-11-05 | <https://mond.how/topics/uh632f49cgxzet7/95x9vbkp26xezxv>
+### #591 | 2026-11-05 | <https://mond.how/topics/uh632f49cgxzet7/95x9vbkp26xezxv>
 
 **Q:** よく「金と時間を使っているオタク」と仰っていますが、お金と違って「時間を使っている」が少しイメージしずらくて、具体例あれば教えていただけませんか。
 
@@ -5511,7 +5771,7 @@ https://x.com/rirai_nanamisan/status/2119733988373807590?a=fPpwRukloMyjzwc-miY&s
 
 ---
 
-### #565 | 2026-11-05 | <https://mond.how/topics/ldo2h92z01701xu/xoc4t063jxap7n2>
+### #592 | 2026-11-05 | <https://mond.how/topics/ldo2h92z01701xu/xoc4t063jxap7n2>
 
 **Q:** あの虚言レポに関してはともこ間違ってないけどな。⛰️🍑は「スタッフの声が大きくてファンの方の声が聞こえないよ」って言ったのにあいつは「バチギレ」ってはっきり表現してたからそれだと⛰️🍑の印象悪くなるなって思った。なんでキツいオタクって自分の非を素直に認めず開き直って都合のいい解釈するんだろう
 
@@ -5519,7 +5779,7 @@ https://x.com/rirai_nanamisan/status/2119733988373807590?a=fPpwRukloMyjzwc-miY&s
 
 ---
 
-### #566 | 2026-11-05 | <https://mond.how/topics/ny6avilgg5k1uem/2lznfkw1u5ncmur>
+### #593 | 2026-11-05 | <https://mond.how/topics/ny6avilgg5k1uem/2lznfkw1u5ncmur>
 
 **Q:** ともこさんがSNSを見ていてこいつはすげぇって思ったヲタクっている？
 
@@ -5527,7 +5787,7 @@ https://x.com/rirai_nanamisan/status/2119733988373807590?a=fPpwRukloMyjzwc-miY&s
 
 ---
 
-### #567 | 2026-11-04 | <https://mond.how/topics/o2hn6klgj5rm9a6/ur35a0ljbhfhf4q>
+### #594 | 2026-11-04 | <https://mond.how/topics/o2hn6klgj5rm9a6/ur35a0ljbhfhf4q>
 
 **Q:** この尾木推しいい加減きついんでなんか言ってやってください
 
@@ -5540,7 +5800,7 @@ https://x.com/rirai_nanamisan/status/2117906194690097262?a=zclP8uNMaJKRso0F3Yo&s
 
 ---
 
-### #568 | 2026-11-03 | <https://mond.how/topics/89ahxeu7xsmh67f/sftjoewjgt9hw5g>
+### #595 | 2026-11-03 | <https://mond.how/topics/89ahxeu7xsmh67f/sftjoewjgt9hw5g>
 
 **Q:** 興味本位で聞きたいだけなんだけど、
 
@@ -5550,7 +5810,7 @@ https://x.com/rirai_nanamisan/status/2117906194690097262?a=zclP8uNMaJKRso0F3Yo&s
 
 ---
 
-### #569 | 2026-11-03 | <https://mond.how/topics/q7q2hd4nqzfyw24/te1qxy5j1kyyq6a>
+### #596 | 2026-11-03 | <https://mond.how/topics/q7q2hd4nqzfyw24/te1qxy5j1kyyq6a>
 
 **Q:** 永田詩央里のオタクってなんでどいつもこいつも評論家気取りの陰キャチー牛ばっかりなんだろう
 
@@ -5560,7 +5820,7 @@ https://x.com/rirai_nanamisan/status/2117906194690097262?a=zclP8uNMaJKRso0F3Yo&s
 
 ---
 
-### #570 | 2026-11-03 | <https://mond.how/topics/n0uk249t3rmqypm/prws5kv0exkifvn>
+### #597 | 2026-11-03 | <https://mond.how/topics/n0uk249t3rmqypm/prws5kv0exkifvn>
 
 **Q:** ともこちゃんはオーディションどう見てる？前世あるやつ入ると鬱陶しいと思うんだけど…
 
@@ -5568,7 +5828,7 @@ https://x.com/rirai_nanamisan/status/2117906194690097262?a=zclP8uNMaJKRso0F3Yo&s
 
 ---
 
-### #571 | 2026-11-02 | <https://mond.how/topics/4outqui91imrc31/480u3z07xvtjahj>
+### #598 | 2026-11-02 | <https://mond.how/topics/4outqui91imrc31/480u3z07xvtjahj>
 
 **Q:** 笙古推しのオタクも晒されてましたね笑
 
@@ -5578,7 +5838,7 @@ https://x.com/rirai_nanamisan/status/2117906194690097262?a=zclP8uNMaJKRso0F3Yo&s
 
 ---
 
-### #572 | 2026-11-02 | <https://mond.how/topics/78n76ok63fwo54b/lhgoe57lkwoqbbm>
+### #599 | 2026-11-02 | <https://mond.how/topics/78n76ok63fwo54b/lhgoe57lkwoqbbm>
 
 **Q:** ともがみのアイドルの写真転載してインプ稼ぎしてるのタチ悪いから早く現場出禁か垢凍結してほしい
 
@@ -5586,7 +5846,7 @@ https://x.com/rirai_nanamisan/status/2117906194690097262?a=zclP8uNMaJKRso0F3Yo&s
 
 ---
 
-### #573 | 2026-11-02 | <https://mond.how/topics/z13rxcb2qhtegbw/8yap28owktgcwud>
+### #600 | 2026-11-02 | <https://mond.how/topics/z13rxcb2qhtegbw/8yap28owktgcwud>
 
 **Q:** オンラインお話会別端末で録画してるオタクがいるのですが(証拠🐜)、今更そんなやつ拡散しても意味無いですかね、？
 
@@ -5598,7 +5858,7 @@ https://x.com/rirai_nanamisan/status/2117906194690097262?a=zclP8uNMaJKRso0F3Yo&s
 
 ---
 
-### #574 | 2026-11-02 | <https://mond.how/topics/us08sh3iay8iyin/x21kngxohkuz51d>
+### #601 | 2026-11-02 | <https://mond.how/topics/us08sh3iay8iyin/x21kngxohkuz51d>
 
 **Q:** ふっしーはイコラブの外仕事を何度も邪魔してたりデマ流したり散々してますし、自分上手い風にカメコ論語ってるけどめちゃくちゃセンスない下手カメコなんで他界してほしいっすね。ノイジョイオタからもめっちゃ嫌われてます
 
@@ -5606,7 +5866,7 @@ https://x.com/rirai_nanamisan/status/2117906194690097262?a=zclP8uNMaJKRso0F3Yo&s
 
 ---
 
-### #575 | 2026-11-02 | <https://mond.how/topics/axaf9i05n3m8exv/wfmvwi2jfkqg1u5>
+### #602 | 2026-11-02 | <https://mond.how/topics/axaf9i05n3m8exv/wfmvwi2jfkqg1u5>
 
 **Q:** ふっしーの悪事をもっと晒してください。
 
@@ -5616,7 +5876,7 @@ https://x.com/rirai_nanamisan/status/2117906194690097262?a=zclP8uNMaJKRso0F3Yo&s
 
 ---
 
-### #576 | 2026-11-01 | <https://mond.how/topics/tjpy12m3s3wnrin/akbnt5iojbrs87e>
+### #603 | 2026-11-01 | <https://mond.how/topics/tjpy12m3s3wnrin/akbnt5iojbrs87e>
 
 **Q:** まおとかあの辺ってみんな盗撮とかルール違反してるんですか？
 
@@ -5626,7 +5886,7 @@ https://x.com/rirai_nanamisan/status/2117906194690097262?a=zclP8uNMaJKRso0F3Yo&s
 
 ---
 
-### #577 | 2026-11-01 | <https://mond.how/topics/4blld84xzsemb2g/mr1iq2cnoc0iiuc>
+### #604 | 2026-11-01 | <https://mond.how/topics/4blld84xzsemb2g/mr1iq2cnoc0iiuc>
 
 **Q:** れんぴょやってることアレだけど普通にいい写真撮るからフォローはしてる
 
@@ -5636,7 +5896,7 @@ https://x.com/rirai_nanamisan/status/2117906194690097262?a=zclP8uNMaJKRso0F3Yo&s
 
 ---
 
-### #578 | 2026-11-01 | <https://mond.how/topics/pllb43936px15pn/36wjribki26ctbp>
+### #605 | 2026-11-01 | <https://mond.how/topics/pllb43936px15pn/36wjribki26ctbp>
 
 **Q:** 逆に好きなオタクいる？
 
@@ -5644,7 +5904,7 @@ https://x.com/rirai_nanamisan/status/2117906194690097262?a=zclP8uNMaJKRso0F3Yo&s
 
 ---
 
-### #579 | 2026-11-01 | <https://mond.how/topics/7h68g1w2oqel0j2/fy0ykqy1c7eexch>
+### #606 | 2026-11-01 | <https://mond.how/topics/7h68g1w2oqel0j2/fy0ykqy1c7eexch>
 
 **Q:** コイツもどうにかしてくれん？
 
@@ -5661,7 +5921,7 @@ https://x.com/ldenxv9kpn5707/status/2116891674786074744
 
 ---
 
-### #580 | 2026-11-01 | <https://mond.how/topics/is7j8mezn68dty2/348jzc5dp0ui9e8>
+### #607 | 2026-11-01 | <https://mond.how/topics/is7j8mezn68dty2/348jzc5dp0ui9e8>
 
 **Q:** リリイベとライブは変装して外部は丸出しなところでもう察するよね
 
@@ -5673,7 +5933,7 @@ https://x.com/ldenxv9kpn5707/status/2116891674786074744
 
 ---
 
-### #581 | 2026-11-01 | <https://mond.how/topics/5ty21zyjhegjrm7/l3yeiqgnv7m6p7q>
+### #608 | 2026-11-01 | <https://mond.how/topics/5ty21zyjhegjrm7/l3yeiqgnv7m6p7q>
 
 **Q:** 出禁に相手するきあらバカ過ぎね？
 
@@ -5681,7 +5941,7 @@ https://x.com/ldenxv9kpn5707/status/2116891674786074744
 
 ---
 
-### #582 | 2026-11-01 | <https://mond.how/topics/tshzqlth2m9gfmt/a9f66ejjtzgaanz>
+### #609 | 2026-11-01 | <https://mond.how/topics/tshzqlth2m9gfmt/a9f66ejjtzgaanz>
 
 **Q:** 個撮とかｽﾍﾟｲﾍﾞオンライン行ってない時点で出禁なの丸わかりだよねw
 
@@ -5691,7 +5951,7 @@ https://x.com/ldenxv9kpn5707/status/2116891674786074744
 
 ---
 
-### #583 | 2026-11-01 | <https://mond.how/topics/2zef3gnv7j7dhde/avugafi9tnuvhy9>
+### #610 | 2026-11-01 | <https://mond.how/topics/2zef3gnv7j7dhde/avugafi9tnuvhy9>
 
 **Q:** れんぴょさんってなんで嫌われてるんですか？
 
@@ -5699,7 +5959,7 @@ https://x.com/ldenxv9kpn5707/status/2116891674786074744
 
 ---
 
-### #584 | 2026-11-01 | <https://mond.how/topics/10w446rhqngrngl/hxdwwy3yw4fsc0z>
+### #611 | 2026-11-01 | <https://mond.how/topics/10w446rhqngrngl/hxdwwy3yw4fsc0z>
 
 **Q:** 出禁なのって演者も知ってるんですか？なのに外部イベで構うんだ、、？となるし、そもそも外部イベに行くのは許されてるんですか？（笑）
 
@@ -5707,7 +5967,7 @@ https://x.com/ldenxv9kpn5707/status/2116891674786074744
 
 ---
 
-### #585 | 2026-11-01 | <https://mond.how/topics/jm6ow51i51n7seq/7diz4g3k3lv8v7r>
+### #612 | 2026-11-01 | <https://mond.how/topics/jm6ow51i51n7seq/7diz4g3k3lv8v7r>
 
 **Q:** まお出禁なの草
 
@@ -5715,7 +5975,7 @@ https://x.com/ldenxv9kpn5707/status/2116891674786074744
 
 ---
 
-### #586 | 2026-11-01 | <https://mond.how/topics/eho0761dzcbes99/zghrmknk7tgjovq>
+### #613 | 2026-11-01 | <https://mond.how/topics/eho0761dzcbes99/zghrmknk7tgjovq>
 
 **Q:** まおさんに張り付いてるアカウントあるけど、もう出禁なんだからほっとけよと思う
 
@@ -5725,7 +5985,7 @@ https://x.com/ldenxv9kpn5707/status/2116891674786074744
 
 ---
 
-### #587 | 2026-10-29 | <https://mond.how/topics/hiryf4g923iqwk7/bmisv546viq540h>
+### #614 | 2026-10-29 | <https://mond.how/topics/hiryf4g923iqwk7/bmisv546viq540h>
 
 **Q:** ともこちゃんはロゼミュ着てる男どう思う？
 
@@ -5735,7 +5995,7 @@ https://x.com/ldenxv9kpn5707/status/2116891674786074744
 
 ---
 
-### #588 | 2026-10-25 | <https://mond.how/topics/f611c7kl22we9pl/eh6yyk3dtxogfaz>
+### #615 | 2026-10-25 | <https://mond.how/topics/f611c7kl22we9pl/eh6yyk3dtxogfaz>
 
 **Q:** ともこはなんできあらのまおの事は擁護するのー？
 
@@ -5743,7 +6003,7 @@ https://x.com/ldenxv9kpn5707/status/2116891674786074744
 
 ---
 
-### #589 | 2026-10-25 | <https://mond.how/topics/g0e5tp8tb8m1iov/fkyf5xpi23t4ojw>
+### #616 | 2026-10-25 | <https://mond.how/topics/g0e5tp8tb8m1iov/fkyf5xpi23t4ojw>
 
 **Q:** ともこちゃんなんでSTUのおじさん達は厄介が多いの？😭
 
@@ -5751,7 +6011,7 @@ https://x.com/ldenxv9kpn5707/status/2116891674786074744
 
 ---
 
-### #590 | 2026-10-18 | <https://mond.how/topics/pcg1rsrmhmtk1qe/dlgrpmlmlx8yids>
+### #617 | 2026-10-18 | <https://mond.how/topics/pcg1rsrmhmtk1qe/dlgrpmlmlx8yids>
 
 **Q:** 最近カメコ写真の質が下がっているように感じます。
 
@@ -5761,7 +6021,7 @@ https://x.com/ldenxv9kpn5707/status/2116891674786074744
 
 ---
 
-### #591 | 2026-10-17 | <https://mond.how/topics/kuuyw07y2zoitk8/dpbaikzlxukwmsr>
+### #618 | 2026-10-17 | <https://mond.how/topics/kuuyw07y2zoitk8/dpbaikzlxukwmsr>
 
 **Q:** すき
 

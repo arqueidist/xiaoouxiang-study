@@ -2,7 +2,41 @@
 
 ---
 
-### #1 | 2026-12-08 | <https://mond.how/topics/j0nhwp4vfnz55xd/ibynsu4aajvbant>
+### #1 | 2026-12-09 | <https://mond.how/topics/5q04crentz5r5ml/7e4jvy5n3eu61q3>
+
+**Q:** 林美澪、林澪花のことです。
+
+元同級生ですが、あの人プロ意識低いのでノイミーに入って欲しくありませんでした。
+
+男性教師に媚び、休み時間もテスト中も貧乏ゆすりの癖が酷く、自分が1番上じゃないと、姫ポジじゃないと、無視やフキハラをします。
+
+人に褒められても、前世の経験からか、生返事をして終わりにしてしまう人です。
+
+アイドルもう一度やるなら、どう見られているかをもっと気にしたら良かったのに。
+
+しょうもない情報ですみません。ただ、｢本当の性格、本当の林さん｣が見たいファンは多いと思うので。
+
+**A:** 新メンバーまじでいらない
+
+---
+
+### #2 | 2026-12-09 | <https://mond.how/topics/n2i57noqqh2tnuf/71e4l9wq2x7jf3x>
+
+**Q:** ノイミー来年辞める人いるとしたら誰ですか？
+
+**A:** 鈴木瞳と予想
+
+---
+
+### #3 | 2026-12-09 | <https://mond.how/topics/mdp4lytdur3gwza/fd3e4j1tns76wfw>
+
+**Q:** ノイミーは特に誰すき？
+
+**A:** 誰もいない、曲推し。
+
+---
+
+### #4 | 2026-12-08 | <https://mond.how/topics/j0nhwp4vfnz55xd/ibynsu4aajvbant>
 
 **Q:** 野口衣織ちゃんの特に好きな髪型とかありますか！なんでも似合うのは大前提で
 
@@ -10,7 +44,7 @@
 
 ---
 
-### #2 | 2026-12-08 | <https://mond.how/topics/q73a3wofjecs5x6/ls6qdszowwrmqy4>
+### #5 | 2026-12-08 | <https://mond.how/topics/q73a3wofjecs5x6/ls6qdszowwrmqy4>
 
 **Q:** ノイミー好きなffが新体制納得できないから明日から曲も聴かないらしいです💧さっしーも納得してなさそうだったし誰得なんですかこれ
 
@@ -18,7 +52,7 @@
 
 ---
 
-### #3 | 2026-12-08 | <https://mond.how/topics/syy6ufixmg5p1ho/khvqci59tuhur3j>
+### #6 | 2026-12-08 | <https://mond.how/topics/syy6ufixmg5p1ho/khvqci59tuhur3j>
 
 **Q:** ノイミーを潰してください
 
@@ -26,7 +60,7 @@
 
 ---
 
-### #4 | 2026-12-06 | <https://mond.how/topics/1zgrzv4k5ig7987/fuik10nxatvmzln>
+### #7 | 2026-12-06 | <https://mond.how/topics/1zgrzv4k5ig7987/fuik10nxatvmzln>
 
 **Q:** 野口衣織好きなのは知ってるんですけど、イコラブのライブには行かないんですか？
 
@@ -34,7 +68,7 @@
 
 ---
 
-### #5 | 2026-12-02 | <https://mond.how/topics/c4akruxkv5r3ikt/xehryyjzmjdthpg>
+### #8 | 2026-12-02 | <https://mond.how/topics/c4akruxkv5r3ikt/xehryyjzmjdthpg>
 
 **Q:** 野口リールの窓に映っていた男性は、小山の旦那さんです。野口・小山・小山の旦那さんで香川へ旅行に行っていました。
 
@@ -44,7 +78,7 @@
 
 ---
 
-### #6 | 2026-12-01 | <https://mond.how/topics/d6v7u19bzz781tb/qy0twhcctp2nus5>
+### #9 | 2026-12-01 | <https://mond.how/topics/d6v7u19bzz781tb/qy0twhcctp2nus5>
 
 **Q:** それはそれでどうなんw
 
@@ -54,7 +88,7 @@
 
 ---
 
-### #7 | 2026-11-29 | <https://mond.how/topics/7bs3qxn34n3a6rm/xljy147y8byq9b5>
+### #10 | 2026-11-29 | <https://mond.how/topics/7bs3qxn34n3a6rm/xljy147y8byq9b5>
 
 **Q:** 野口衣織のインスタ投稿に男がいたと話題になっていますがメンタルは大丈夫でしょうか？
 
@@ -64,7 +98,7 @@
 
 ---
 
-### #8 | 2026-11-29 | <https://mond.how/topics/2jahsdt5ghjflo1/xhsif43xf66plpx>
+### #11 | 2026-11-29 | <https://mond.how/topics/2jahsdt5ghjflo1/xhsif43xf66plpx>
 
 **Q:** 野口衣織 男疑惑でショック受けてるのはわかるけどそろそろ更新お願いします
 
@@ -72,7 +106,7 @@
 
 ---
 
-### #9 | 2026-11-29 | <https://mond.how/topics/q84u4kd28luqpmi/dw3s7rlj3jgu21w>
+### #12 | 2026-11-29 | <https://mond.how/topics/q84u4kd28luqpmi/dw3s7rlj3jgu21w>
 
 **Q:** この回答は誰かしら(関係者等)への確認を
 
@@ -93,7 +127,7 @@
 
 ---
 
-### #10 | 2026-11-29 | <https://mond.how/topics/yy7ajdux9yfvksh/7osxnn1mrhywa3k>
+### #13 | 2026-11-29 | <https://mond.how/topics/yy7ajdux9yfvksh/7osxnn1mrhywa3k>
 
 **Q:** 野口衣織のインスタの夏リール動画で、男が写ってると出回ってますが、どう思いますか？
 
@@ -101,7 +135,7 @@
 
 ---
 
-### #11 | 2026-11-25 | <https://mond.how/topics/xpxsygpdnr0oams/o3tnxkn3rtgvk8f>
+### #14 | 2026-11-25 | <https://mond.how/topics/xpxsygpdnr0oams/o3tnxkn3rtgvk8f>
 
 **Q:** なんか野口衣織を老け顔とか言ってる垢が割といるんですけどあの人たちってロリコンとかですか？
 
@@ -113,7 +147,7 @@
 
 ---
 
-### #12 | 2026-11-25 | <https://mond.how/topics/7h5wxop1yzvq8fe/ilsvilevdn3sizj>
+### #15 | 2026-11-25 | <https://mond.how/topics/7h5wxop1yzvq8fe/ilsvilevdn3sizj>
 
 **Q:** これは覆ってほしいなあ
 
@@ -125,7 +159,7 @@
 
 ---
 
-### #13 | 2026-11-24 | <https://mond.how/topics/0hlb6vd6bhqmf9i/eks25x4icbbv3vc>
+### #16 | 2026-11-24 | <https://mond.how/topics/0hlb6vd6bhqmf9i/eks25x4icbbv3vc>
 
 **Q:** https://x.com/acac23acac/status/2125214942488121804?a=XHX2hkmeytarVbSxifw&s=46
 
@@ -137,7 +171,7 @@
 
 ---
 
-### #14 | 2026-11-24 | <https://mond.how/topics/ues4hdn0tynnd6s/75d0fk8jd3me6ip>
+### #17 | 2026-11-24 | <https://mond.how/topics/ues4hdn0tynnd6s/75d0fk8jd3me6ip>
 
 **Q:** 指原、イコラブ、小山と同じテーブルにいた男性は眼鏡をかけていたので代アニの伊藤代表だと思います。
 
@@ -145,7 +179,7 @@
 
 ---
 
-### #15 | 2026-11-23 | <https://mond.how/topics/95b4csho33k2r9u/50thh9nvq712p1b>
+### #18 | 2026-11-23 | <https://mond.how/topics/95b4csho33k2r9u/50thh9nvq712p1b>
 
 **Q:** 髙松佐々木野口は誰がセンターでも顔面、歌唱力が万人ウケしますが、樹愛羅は歌唱力はセンターの器ではないですしドパガキにしか刺さらないビジュアルで4番人気なのにごり押ししてるのが厳しいです。髙松の方がポテンシャルも人気も上なのに野口佐々木と並んでフロントの3番手が2年以上樹愛羅固定なの髙松が不遇すぎます。野口佐々木が作り上げた歌唱力と顔面の武器を樹愛羅センターの姫つくと1サビ前後樹愛羅センターの恋はじが崩壊させました
 
@@ -155,7 +189,7 @@
 
 ---
 
-### #16 | 2026-11-23 | <https://mond.how/topics/w9ar22p4r9pzgwq/6v5pl9uc89l5x0s>
+### #19 | 2026-11-23 | <https://mond.how/topics/w9ar22p4r9pzgwq/6v5pl9uc89l5x0s>
 
 **Q:** ノイミーの新メンバーの暴露は
 
@@ -167,7 +201,7 @@
 
 ---
 
-### #17 | 2026-11-23 | <https://mond.how/topics/xuh9hhu3itf4v7d/tavfld8561vrpj2>
+### #20 | 2026-11-23 | <https://mond.how/topics/xuh9hhu3itf4v7d/tavfld8561vrpj2>
 
 **Q:** エミリンの結婚式に指原、佐々木舞香、瞳、小山映ってますしかも男いる席だし、RちゃんてんちむなどYouTube軍団の席
 
@@ -175,7 +209,7 @@
 
 ---
 
-### #18 | 2026-11-23 | <https://mond.how/topics/khfkk6ygudrrwr2/au7s4746wlapikl>
+### #21 | 2026-11-23 | <https://mond.how/topics/khfkk6ygudrrwr2/au7s4746wlapikl>
 
 **Q:** イコラブに大きな悪影響が出る前にどうにかして欲しい。小山とお役立ちの中の人の一人（れんぴょ）。
 
@@ -189,7 +223,7 @@
 
 ---
 
-### #19 | 2026-11-22 | <https://mond.how/topics/4g7w50n5ceklpf9/iafosrqbgdi82ef>
+### #22 | 2026-11-22 | <https://mond.how/topics/4g7w50n5ceklpf9/iafosrqbgdi82ef>
 
 **Q:** 佐々木舞香脱退しろとか言ってる奴は普通に頭悪いでしょって思います。
 
@@ -221,7 +255,7 @@
 
 ---
 
-### #20 | 2026-11-22 | <https://mond.how/topics/xm1fed961iyeyux/ywkr8onuohddga1>
+### #23 | 2026-11-22 | <https://mond.how/topics/xm1fed961iyeyux/ywkr8onuohddga1>
 
 **Q:** <h1 style="text-align:center">itsbazooka</h1>これがインスタのIDの例のスタッフが結婚式にイコラブを呼んでパフォーマンスをした際に、みりにゃは白のドレスを着て行って炎上しました
 
@@ -235,7 +269,7 @@
 
 ---
 
-### #21 | 2026-11-22 | <https://mond.how/topics/o0t7opf8zk04856/z2aft24ej93eluv>
+### #24 | 2026-11-22 | <https://mond.how/topics/o0t7opf8zk04856/z2aft24ej93eluv>
 
 **Q:** 文春に記載された日向と舞香が出会った時期が2024/12頃
 みりにゃが小山(イコラブのスタッフ)の結婚式に行った投稿したのが2024/12/6
@@ -256,7 +290,7 @@
 
 ---
 
-### #22 | 2026-11-22 | <https://mond.how/topics/ab1a65n0vkcp1mu/fwf5otpqf7fkjql>
+### #25 | 2026-11-22 | <https://mond.how/topics/ab1a65n0vkcp1mu/fwf5otpqf7fkjql>
 
 **Q:** 佐々木舞香さっさと辞めろって言ってる野口衣織のファン本当多いですよね
 
@@ -268,7 +302,7 @@
 
 ---
 
-### #23 | 2026-11-22 | <https://mond.how/topics/ifx7jwrrd77wvyp/5cvjcjqwxmi14kn>
+### #26 | 2026-11-22 | <https://mond.how/topics/ifx7jwrrd77wvyp/5cvjcjqwxmi14kn>
 
 **Q:** ここの主さんが野口衣織神推しなのは伝わりました
 
@@ -278,7 +312,7 @@
 
 ---
 
-### #24 | 2026-11-21 | <https://mond.how/topics/nl0bm0uudjuezl1/9wj1gv05hmtpf0h>
+### #27 | 2026-11-21 | <https://mond.how/topics/nl0bm0uudjuezl1/9wj1gv05hmtpf0h>
 
 **Q:** 日向亘と佐々木舞香って本当に別れてるんですか？
 
@@ -288,7 +322,7 @@
 
 ---
 
-### #25 | 2026-11-21 | <https://mond.how/topics/d0nrw5sas6x2gw6/shbgpv0o548pu3y>
+### #28 | 2026-11-21 | <https://mond.how/topics/d0nrw5sas6x2gw6/shbgpv0o548pu3y>
 
 **Q:** https://x.com/roqzjj09/status/2123118248921301492?a=EjdkDu9y40_4586Iyi4&s=46
 
@@ -300,7 +334,7 @@
 
 ---
 
-### #26 | 2026-11-21 | <https://mond.how/topics/okok3a2gpffqy01/eh133415ntz7690>
+### #29 | 2026-11-21 | <https://mond.how/topics/okok3a2gpffqy01/eh133415ntz7690>
 
 **Q:** 野口衣織のファンがイコラブが叩かれる原因のほとんどが佐々木舞香のせいなので早く脱退しろと言っているのを見ますが同じ野口衣織のファンとしてデスドルさんも同じ意見ですか？
 
@@ -310,7 +344,7 @@
 
 ---
 
-### #27 | 2026-11-21 | <https://mond.how/topics/yax8zqa7dveiyui/v6kc66wm5di56eo>
+### #30 | 2026-11-21 | <https://mond.how/topics/yax8zqa7dveiyui/v6kc66wm5di56eo>
 
 **Q:** 舞香と日向が親密になったきっかけが、イコラブの某有名スタッフの結婚式という情報は真実でしょうか？またその結婚式でイコラブメンバーがパフォーマンスさせられた、その結婚式の2次会でメンバーが合コン気分の男を相手にさせられたという話は真実でしょうか？
 
@@ -318,7 +352,7 @@
 
 ---
 
-### #28 | 2026-11-20 | <https://mond.how/topics/2gbt3or1uoet52p/ldvp0zlofbhu31k>
+### #31 | 2026-11-20 | <https://mond.how/topics/2gbt3or1uoet52p/ldvp0zlofbhu31k>
 
 **Q:** 指原莉乃作詞してません。あらゆる人達に作詞させオーディション形式です。なぜ表に出ないかが謎です、大金積んでるとしか思えません。オタクの金がゴーストライターに流れています。
 
@@ -326,7 +360,7 @@
 
 ---
 
-### #29 | 2026-11-19 | <https://mond.how/topics/la304vaglnfwqe2/tn5ypdchdt1g1m0>
+### #32 | 2026-11-19 | <https://mond.how/topics/la304vaglnfwqe2/tn5ypdchdt1g1m0>
 
 **Q:** 野口衣織様って彼氏いると思いますか？
 
@@ -341,7 +375,7 @@
 
 ---
 
-### #30 | 2026-11-19 | <https://mond.how/topics/a4ne3cfkp51ggjo/gwh7epvkby8sisb>
+### #33 | 2026-11-19 | <https://mond.how/topics/a4ne3cfkp51ggjo/gwh7epvkby8sisb>
 
 **Q:** 最近イコラブがメンバーひとりひとり次から次へと飛び火してくかのように叩かれてて見てて辛いし、悲しいんだけどなんでなんだよ。
 
@@ -363,7 +397,7 @@
 
 ---
 
-### #31 | 2026-11-19 | <https://mond.how/topics/b37dag852ulr1yr/cfsgwppwscfv4ry>
+### #34 | 2026-11-19 | <https://mond.how/topics/b37dag852ulr1yr/cfsgwppwscfv4ry>
 
 **Q:** 実際野口衣織さんに熱愛みたいなのはあるんですか？
 
