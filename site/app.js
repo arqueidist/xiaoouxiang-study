@@ -3,7 +3,7 @@
 const byId = id => document.getElementById(id);
 const payload = JSON.parse(byId("site-data").textContent);
 const { posts, update } = payload;
-const baseData = JSON.parse(JSON.stringify({groups:payload.groups,vocab:payload.vocab,notes:payload.notes || {},feed:payload.feed || []}));
+const baseData = { groups: payload.groups, vocab: payload.vocab, notes: payload.notes || {} };
 const groups = [], vocab = [], localKey = "mond-notebook-local-patches";
 let localPatches = [];
 try { const saved = JSON.parse(localStorage.getItem(localKey) || "[]"); if (Array.isArray(saved)) localPatches = saved; } catch {}
@@ -24,7 +24,14 @@ function findMember(group,name) {
   return found[0];
 }
 function mergeOverlay(target,patch) {
-  for (const item of patch.vocab || []) if (!target.vocab.some(v=>v.word===item.word.trim())) target.vocab.push({word:item.word.trim(),reading:item.reading.trim(),meaning:item.meaning.trim(),category:item.category.trim(),added_at:new Date().toISOString().slice(0,10)});
+  for (const item of patch.vocab || []) {
+    const word = item.word.trim();
+    if (target.vocab.some(term => term.word === word)) continue;
+    target.vocab.push({
+      word, reading: item.reading.trim(), meaning: item.meaning.trim(),
+      category: item.category.trim(), added_at: new Date().toISOString().slice(0, 10), examples: []
+    });
+  }
   for (const item of patch.profiles || []) {
     const groupName=item.group.trim(), name=item.name.trim(); let group=target.groups.find(g=>g.name===groupName);
     if (!group) { group={name:groupName,members:[]}; target.groups.push(group); }
@@ -65,6 +72,7 @@ const availableMondAccounts = [...new Set([
   ...(payload.mond_accounts || []), ...feed.map(post => post.source_name)
 ].filter(Boolean))];
 const feedById = new Map(feed.map(post => [post.id, post]));
+const defaultAutoStudy = new Set(feed.filter(post => post.auto_study).map(post => post.id));
 const vocabByWord = new Map(vocab.map(term => [term.word, term]));
 const PAGE_SIZE = 16;
 const members = new Map(groups.flatMap(group => group.members.map(member => [member.id, member])));
@@ -85,6 +93,9 @@ let filtered = [];
 let history = [];
 let activePost = null;
 let definitionTrigger = null;
+let definitionTerm = null;
+let activeTab = "gossip";
+const tabScroll = new Map();
 let vocabGroup = "全部";
 let deck = [];
 let flipped = false;
@@ -159,6 +170,8 @@ function learningUrl(post) {
   }
 }
 
+const originalsByUrl = new Map(posts.filter(post => post.url).map(post => [learningUrl(post), post]));
+const legacyReadIds = new Map([...feed, ...favorites.values()].map(post => [learningUrl(post), post.id]));
 const automaticStudy = [];
 const notes = new Map();
 for (const [url, note] of Object.entries(initialData.notes || {})) {
@@ -167,8 +180,19 @@ for (const [url, note] of Object.entries(initialData.notes || {})) {
 }
 
 function refreshStudyFlags() {
-  for (const post of feed) { const note=notes.get(learningUrl(post)); if (note?.source === "curated") post.auto_study=post.group === "指原系" && note.study_worthy === true; }
-  automaticStudy.splice(0,automaticStudy.length,...feed.filter(post=>post.auto_study));
+  const selected = new Map();
+  for (const post of feed) {
+    const key = learningUrl(post);
+    const note = notes.get(key);
+    post.auto_study = note?.source === "curated" ? post.group === "指原系" && note.study_worthy === true :
+      defaultAutoStudy.has(post.id);
+    if (post.auto_study) selected.set(key, originalsByUrl.get(key) || post);
+  }
+  for (const [key, post] of originalsByUrl) {
+    const note = notes.get(key);
+    if (note?.source === "curated" && note.study_worthy === true) selected.set(key, post);
+  }
+  automaticStudy.splice(0, automaticStudy.length, ...selected.values());
 }
 refreshStudyFlags();
 function noteDetails(post) {
@@ -183,15 +207,18 @@ function noteDetails(post) {
 }
 
 function showTab(id) {
+  if (id === activeTab) return;
+  tabScroll.set(activeTab, window.scrollY);
   closeDefinition();
-  if (id === "reader" && studyDirty) filterPosts();
+  if (id === "reader" && studyDirty) filterPosts({ preferred: activePost && learningUrl(activePost) });
   for (const tab of tabs) {
     const active = tab.getAttribute("aria-controls") === id;
     byId(tab.getAttribute("aria-controls")).hidden = !active;
     tab.setAttribute("aria-selected", active);
     tab.tabIndex = active ? 0 : -1;
   }
-  window.scrollTo(0, 0);
+  activeTab = id;
+  window.scrollTo(0, tabScroll.get(id) || 0);
 }
 
 for (const [index, tab] of tabs.entries()) {
@@ -217,7 +244,20 @@ function openMember(id) {
   newOnly.checked = false;
   filterPosts();
   showTab("reader");
+  window.scrollTo(0, 0);
   memberFilter.focus({ preventScroll: true });
+}
+
+function openOriginal(post) {
+  studySource = "mond";
+  membersOnly.checked = false;
+  memberFilter.value = "";
+  newOnly.checked = false;
+  if (unknownOnly) unknownOnly.checked = false;
+  filterPosts({ preferred: learningUrl(post) });
+  showTab("reader");
+  scrollToPost();
+  byId("result-label").focus({ preventScroll: true });
 }
 
 function feedMetadata(post) {
@@ -281,6 +321,8 @@ function gossipCard(post) {
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   footer.append(star);
+  const original = originalsByUrl.get(learningUrl(post));
+  if (original) footer.append(button("精读全文", () => openOriginal(original), "secondary"));
   if (setSource(link, post.url)) footer.append(link);
   article.append(footer);
   const note = noteDetails(post);
@@ -398,7 +440,7 @@ rebuildProfileControls();
 function postKey(post) { return post.id || post.url; }
 
 function savedPosts() {
-  return [...favorites.values()].map(post => feedById.get(post.id) || post);
+  return [...favorites.values()].map(post => originalsByUrl.get(learningUrl(post)) || feedById.get(post.id) || post);
 }
 
 function hasUnknownVocab(post) {
@@ -408,7 +450,7 @@ function hasUnknownVocab(post) {
   }));
 }
 
-function filterPosts() {
+function filterPosts({ preferred = null } = {}) {
   studyDirty = false;
   setChoices(byId("study-sources"), studySource);
   byId("mond-filters").hidden = !["all", "mond"].includes(studySource);
@@ -423,7 +465,7 @@ function filterPosts() {
   filtered = [...new Map(matching.map(post => [learningUrl(post), post])).values()]
     .sort((a, b) => dateKey(b).localeCompare(dateKey(a)));
   history = [];
-  activePost = filtered[0] || null;
+  activePost = filtered.find(post => learningUrl(post) === preferred) || filtered[0] || null;
   renderPost();
 }
 
@@ -432,10 +474,12 @@ function showDefinition(term, trigger) {
   closeDefinition();
   if (alreadyOpen) return;
   definitionTrigger = trigger;
+  definitionTerm = term;
   trigger.setAttribute("aria-expanded", "true");
   byId("definition-word").textContent = term.word;
   byId("definition-reading").textContent = term.reading;
   byId("definition-meaning").textContent = term.meaning;
+  updateDefinitionProgress();
   definition.hidden = false;
   if (trigger === document.activeElement) byId("close-definition").focus({ preventScroll: true });
 }
@@ -447,6 +491,7 @@ function closeDefinition(restoreFocus = false) {
     if (restoreFocus) definitionTrigger.focus({ preventScroll: true });
   }
   definitionTrigger = null;
+  definitionTerm = null;
 }
 
 function renderOriginal(target, text, highlights = []) {
@@ -471,9 +516,14 @@ function renderOriginal(target, text, highlights = []) {
 }
 
 function updatePostProgress() {
-  const done = read.has(postKey(activePost));
+  const done = postReadKeys(activePost).some(key => read.has(key));
   byId("post-progress").textContent = done ? "已读 / 已掌握" : "标为已读/已掌握";
   byId("post-progress").setAttribute("aria-pressed", done);
+}
+
+function postReadKeys(post) {
+  const key = learningUrl(post);
+  return [postKey(post), legacyReadIds.get(key)].filter(Boolean);
 }
 
 function renderPost() {
@@ -512,7 +562,7 @@ function renderPost() {
   byId("reader-note")?.replaceChildren(...(note ? [note] : []));
   byId("post-link").hidden = !setSource(byId("post-link"), activePost.url);
   byId("previous").disabled = !history.length && filtered.indexOf(activePost) === 0;
-  byId("next").disabled = filtered.length < 2;
+  byId("next").disabled = filtered.indexOf(activePost) === filtered.length - 1;
   updatePostProgress();
 }
 
@@ -536,9 +586,9 @@ byId("previous").addEventListener("click", () => {
   scrollToPost();
 });
 byId("post-progress").addEventListener("click", () => {
-  const key = postKey(activePost);
-  if (read.has(key)) read.delete(key);
-  else read.add(key);
+  const keys = postReadKeys(activePost);
+  if (keys.some(key => read.has(key))) keys.forEach(key => read.delete(key));
+  else read.add(keys[0]);
   saveProgress("read", read);
   updatePostProgress();
 });
@@ -548,8 +598,29 @@ for (const control of byId("study-sources").children) control.addEventListener("
   studySource = control.dataset.choice;
   filterPosts();
 });
-for (const id of ["random", "next"]) byId(id).addEventListener("click", randomPost);
+byId("random").addEventListener("click", randomPost);
+byId("next").addEventListener("click", () => {
+  const next = filtered[filtered.indexOf(activePost) + 1];
+  if (!next) return;
+  history = [];
+  activePost = next;
+  renderPost();
+  scrollToPost();
+});
 byId("close-definition").addEventListener("click", () => closeDefinition(true));
+function updateDefinitionProgress() {
+  const known = remembered.has(definitionTerm.word);
+  const control = byId("definition-progress");
+  control.textContent = known ? "已记住 · 标为还不熟" : "还不熟 · 标为已记住";
+}
+
+byId("definition-progress").addEventListener("click", () => {
+  if (!definitionTerm) return;
+  const { word } = definitionTerm;
+  setVocabProgress(word, !remembered.has(word));
+  selectVocabGroup(vocabGroup);
+  updateDefinitionProgress();
+});
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !definition.hidden) closeDefinition(true);
 });
@@ -577,6 +648,8 @@ function renderFlashSide() {
     link.rel = "noopener noreferrer";
     if (setSource(link, example.url)) {
       const caption = element("figcaption", "", `${example.collection} · `);
+      const original = originalsByUrl.get(learningUrl(example));
+      if (original) caption.append(button("站内精读", () => openOriginal(original), "secondary"), " ");
       caption.append(link);
       figure.append(caption);
     }
@@ -602,12 +675,16 @@ function selectVocabGroup(group) {
   renderDeck();
 }
 
-function advanceFlash(known) {
-  const term = deck.shift();
-  if (known) remembered.add(term.word);
-  else remembered.delete(term.word);
+function setVocabProgress(word, known) {
+  if (known) remembered.add(word);
+  else remembered.delete(word);
   saveProgress("vocab", remembered);
   if (unknownOnly?.checked) studyDirty = true;
+}
+
+function advanceFlash(known) {
+  const term = deck.shift();
+  setVocabProgress(term.word, known);
   if (!(known && vocabGroup === "未掌握")) deck.push(term);
   renderDeck();
   if (!deck.length) byId("vocab-groups").querySelector('[aria-pressed="true"]').focus();
@@ -642,7 +719,7 @@ const patchBridge={
     groups.splice(0,groups.length,...next.groups); vocab.splice(0,vocab.length,...next.vocab); vocabByWord.clear(); vocab.forEach(v=>vocabByWord.set(v.word,v));
     members.clear(); memberCounts.clear(); for(const g of groups) for(const m of g.members){members.set(m.id,m); memberCounts.set(m.id,0);} for(const p of posts) for(const tag of p.tags) if(memberCounts.has(tag)) memberCounts.set(tag,memberCounts.get(tag)+1);
     notes.clear(); for(const [url,n] of Object.entries(next.notes)){const key=learningUrl({url}); if(!notes.has(key) || n.source==="curated") notes.set(key,n);}
-    for(const post of feed){const original=baseData.feed.find(p=>p.id===post.id); if(original) post.auto_study=original.auto_study;} refreshStudyFlags();
+    refreshStudyFlags();
     profileGroup=Math.min(profileGroup,groups.length-1); rebuildProfileControls(); rebuildVocabControls(); renderProfiles(); renderGossip(); filterPosts(); selectVocabGroup(vocabGroup); document.dispatchEvent(new Event("mond-patches-changed"));
   }
 };

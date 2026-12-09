@@ -3,7 +3,7 @@
 const byId = id => document.getElementById(id);
 const payload = JSON.parse(byId("site-data").textContent);
 const { posts, update } = payload;
-const baseData = JSON.parse(JSON.stringify({groups:payload.groups,vocab:payload.vocab,notes:payload.notes || {},feed:payload.feed || []}));
+const baseData = { groups: payload.groups, vocab: payload.vocab, notes: payload.notes || {} };
 const groups = [], vocab = [], localKey = "mond-notebook-local-patches";
 let localPatches = [];
 try { const saved = JSON.parse(localStorage.getItem(localKey) || "[]"); if (Array.isArray(saved)) localPatches = saved; } catch {}
@@ -24,7 +24,14 @@ function findMember(group,name) {
   return found[0];
 }
 function mergeOverlay(target,patch) {
-  for (const item of patch.vocab || []) if (!target.vocab.some(v=>v.word===item.word.trim())) target.vocab.push({word:item.word.trim(),reading:item.reading.trim(),meaning:item.meaning.trim(),category:item.category.trim(),added_at:new Date().toISOString().slice(0,10)});
+  for (const item of patch.vocab || []) {
+    const word = item.word.trim();
+    if (target.vocab.some(term => term.word === word)) continue;
+    target.vocab.push({
+      word, reading: item.reading.trim(), meaning: item.meaning.trim(),
+      category: item.category.trim(), added_at: new Date().toISOString().slice(0, 10), examples: []
+    });
+  }
   for (const item of patch.profiles || []) {
     const groupName=item.group.trim(), name=item.name.trim(); let group=target.groups.find(g=>g.name===groupName);
     if (!group) { group={name:groupName,members:[]}; target.groups.push(group); }
@@ -65,6 +72,7 @@ const availableMondAccounts = [...new Set([
   ...(payload.mond_accounts || []), ...feed.map(post => post.source_name)
 ].filter(Boolean))];
 const feedById = new Map(feed.map(post => [post.id, post]));
+const defaultAutoStudy = new Set(feed.filter(post => post.auto_study).map(post => post.id));
 const vocabByWord = new Map(vocab.map(term => [term.word, term]));
 const PAGE_SIZE = 16;
 const members = new Map(groups.flatMap(group => group.members.map(member => [member.id, member])));
@@ -85,6 +93,9 @@ let filtered = [];
 let history = [];
 let activePost = null;
 let definitionTrigger = null;
+let definitionTerm = null;
+let activeTab = "gossip";
+const tabScroll = new Map();
 let vocabGroup = "全部";
 let deck = [];
 let flipped = false;
@@ -159,6 +170,8 @@ function learningUrl(post) {
   }
 }
 
+const originalsByUrl = new Map(posts.filter(post => post.url).map(post => [learningUrl(post), post]));
+const legacyReadIds = new Map([...feed, ...favorites.values()].map(post => [learningUrl(post), post.id]));
 const automaticStudy = [];
 const notes = new Map();
 for (const [url, note] of Object.entries(initialData.notes || {})) {
@@ -167,8 +180,19 @@ for (const [url, note] of Object.entries(initialData.notes || {})) {
 }
 
 function refreshStudyFlags() {
-  for (const post of feed) { const note=notes.get(learningUrl(post)); if (note?.source === "curated") post.auto_study=post.group === "指原系" && note.study_worthy === true; }
-  automaticStudy.splice(0,automaticStudy.length,...feed.filter(post=>post.auto_study));
+  const selected = new Map();
+  for (const post of feed) {
+    const key = learningUrl(post);
+    const note = notes.get(key);
+    post.auto_study = note?.source === "curated" ? post.group === "指原系" && note.study_worthy === true :
+      defaultAutoStudy.has(post.id);
+    if (post.auto_study) selected.set(key, originalsByUrl.get(key) || post);
+  }
+  for (const [key, post] of originalsByUrl) {
+    const note = notes.get(key);
+    if (note?.source === "curated" && note.study_worthy === true) selected.set(key, post);
+  }
+  automaticStudy.splice(0, automaticStudy.length, ...selected.values());
 }
 refreshStudyFlags();
 function noteDetails(post) {
@@ -183,15 +207,18 @@ function noteDetails(post) {
 }
 
 function showTab(id) {
+  if (id === activeTab) return;
+  tabScroll.set(activeTab, window.scrollY);
   closeDefinition();
-  if (id === "reader" && studyDirty) filterPosts();
+  if (id === "reader" && studyDirty) filterPosts({ preferred: activePost && learningUrl(activePost) });
   for (const tab of tabs) {
     const active = tab.getAttribute("aria-controls") === id;
     byId(tab.getAttribute("aria-controls")).hidden = !active;
     tab.setAttribute("aria-selected", active);
     tab.tabIndex = active ? 0 : -1;
   }
-  window.scrollTo(0, 0);
+  activeTab = id;
+  window.scrollTo(0, tabScroll.get(id) || 0);
 }
 
 for (const [index, tab] of tabs.entries()) {
@@ -217,7 +244,20 @@ function openMember(id) {
   newOnly.checked = false;
   filterPosts();
   showTab("reader");
+  window.scrollTo(0, 0);
   memberFilter.focus({ preventScroll: true });
+}
+
+function openOriginal(post) {
+  studySource = "mond";
+  membersOnly.checked = false;
+  memberFilter.value = "";
+  newOnly.checked = false;
+  if (unknownOnly) unknownOnly.checked = false;
+  filterPosts({ preferred: learningUrl(post) });
+  showTab("reader");
+  scrollToPost();
+  byId("result-label").focus({ preventScroll: true });
 }
 
 function feedMetadata(post) {
@@ -281,6 +321,8 @@ function gossipCard(post) {
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   footer.append(star);
+  const original = originalsByUrl.get(learningUrl(post));
+  if (original) footer.append(button("精读全文", () => openOriginal(original), "secondary"));
   if (setSource(link, post.url)) footer.append(link);
   article.append(footer);
   const note = noteDetails(post);
@@ -398,7 +440,7 @@ rebuildProfileControls();
 function postKey(post) { return post.id || post.url; }
 
 function savedPosts() {
-  return [...favorites.values()].map(post => feedById.get(post.id) || post);
+  return [...favorites.values()].map(post => originalsByUrl.get(learningUrl(post)) || feedById.get(post.id) || post);
 }
 
 function hasUnknownVocab(post) {
@@ -408,7 +450,7 @@ function hasUnknownVocab(post) {
   }));
 }
 
-function filterPosts() {
+function filterPosts({ preferred = null } = {}) {
   studyDirty = false;
   setChoices(byId("study-sources"), studySource);
   byId("mond-filters").hidden = !["all", "mond"].includes(studySource);
@@ -423,7 +465,7 @@ function filterPosts() {
   filtered = [...new Map(matching.map(post => [learningUrl(post), post])).values()]
     .sort((a, b) => dateKey(b).localeCompare(dateKey(a)));
   history = [];
-  activePost = filtered[0] || null;
+  activePost = filtered.find(post => learningUrl(post) === preferred) || filtered[0] || null;
   renderPost();
 }
 
@@ -432,10 +474,12 @@ function showDefinition(term, trigger) {
   closeDefinition();
   if (alreadyOpen) return;
   definitionTrigger = trigger;
+  definitionTerm = term;
   trigger.setAttribute("aria-expanded", "true");
   byId("definition-word").textContent = term.word;
   byId("definition-reading").textContent = term.reading;
   byId("definition-meaning").textContent = term.meaning;
+  updateDefinitionProgress();
   definition.hidden = false;
   if (trigger === document.activeElement) byId("close-definition").focus({ preventScroll: true });
 }
@@ -447,6 +491,7 @@ function closeDefinition(restoreFocus = false) {
     if (restoreFocus) definitionTrigger.focus({ preventScroll: true });
   }
   definitionTrigger = null;
+  definitionTerm = null;
 }
 
 function renderOriginal(target, text, highlights = []) {
@@ -471,9 +516,14 @@ function renderOriginal(target, text, highlights = []) {
 }
 
 function updatePostProgress() {
-  const done = read.has(postKey(activePost));
+  const done = postReadKeys(activePost).some(key => read.has(key));
   byId("post-progress").textContent = done ? "已读 / 已掌握" : "标为已读/已掌握";
   byId("post-progress").setAttribute("aria-pressed", done);
+}
+
+function postReadKeys(post) {
+  const key = learningUrl(post);
+  return [postKey(post), legacyReadIds.get(key)].filter(Boolean);
 }
 
 function renderPost() {
@@ -512,7 +562,7 @@ function renderPost() {
   byId("reader-note")?.replaceChildren(...(note ? [note] : []));
   byId("post-link").hidden = !setSource(byId("post-link"), activePost.url);
   byId("previous").disabled = !history.length && filtered.indexOf(activePost) === 0;
-  byId("next").disabled = filtered.length < 2;
+  byId("next").disabled = filtered.indexOf(activePost) === filtered.length - 1;
   updatePostProgress();
 }
 
@@ -536,9 +586,9 @@ byId("previous").addEventListener("click", () => {
   scrollToPost();
 });
 byId("post-progress").addEventListener("click", () => {
-  const key = postKey(activePost);
-  if (read.has(key)) read.delete(key);
-  else read.add(key);
+  const keys = postReadKeys(activePost);
+  if (keys.some(key => read.has(key))) keys.forEach(key => read.delete(key));
+  else read.add(keys[0]);
   saveProgress("read", read);
   updatePostProgress();
 });
@@ -548,8 +598,29 @@ for (const control of byId("study-sources").children) control.addEventListener("
   studySource = control.dataset.choice;
   filterPosts();
 });
-for (const id of ["random", "next"]) byId(id).addEventListener("click", randomPost);
+byId("random").addEventListener("click", randomPost);
+byId("next").addEventListener("click", () => {
+  const next = filtered[filtered.indexOf(activePost) + 1];
+  if (!next) return;
+  history = [];
+  activePost = next;
+  renderPost();
+  scrollToPost();
+});
 byId("close-definition").addEventListener("click", () => closeDefinition(true));
+function updateDefinitionProgress() {
+  const known = remembered.has(definitionTerm.word);
+  const control = byId("definition-progress");
+  control.textContent = known ? "已记住 · 标为还不熟" : "还不熟 · 标为已记住";
+}
+
+byId("definition-progress").addEventListener("click", () => {
+  if (!definitionTerm) return;
+  const { word } = definitionTerm;
+  setVocabProgress(word, !remembered.has(word));
+  selectVocabGroup(vocabGroup);
+  updateDefinitionProgress();
+});
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !definition.hidden) closeDefinition(true);
 });
@@ -577,6 +648,8 @@ function renderFlashSide() {
     link.rel = "noopener noreferrer";
     if (setSource(link, example.url)) {
       const caption = element("figcaption", "", `${example.collection} · `);
+      const original = originalsByUrl.get(learningUrl(example));
+      if (original) caption.append(button("站内精读", () => openOriginal(original), "secondary"), " ");
       caption.append(link);
       figure.append(caption);
     }
@@ -602,12 +675,16 @@ function selectVocabGroup(group) {
   renderDeck();
 }
 
-function advanceFlash(known) {
-  const term = deck.shift();
-  if (known) remembered.add(term.word);
-  else remembered.delete(term.word);
+function setVocabProgress(word, known) {
+  if (known) remembered.add(word);
+  else remembered.delete(word);
   saveProgress("vocab", remembered);
   if (unknownOnly?.checked) studyDirty = true;
+}
+
+function advanceFlash(known) {
+  const term = deck.shift();
+  setVocabProgress(term.word, known);
   if (!(known && vocabGroup === "未掌握")) deck.push(term);
   renderDeck();
   if (!deck.length) byId("vocab-groups").querySelector('[aria-pressed="true"]').focus();
@@ -642,7 +719,7 @@ const patchBridge={
     groups.splice(0,groups.length,...next.groups); vocab.splice(0,vocab.length,...next.vocab); vocabByWord.clear(); vocab.forEach(v=>vocabByWord.set(v.word,v));
     members.clear(); memberCounts.clear(); for(const g of groups) for(const m of g.members){members.set(m.id,m); memberCounts.set(m.id,0);} for(const p of posts) for(const tag of p.tags) if(memberCounts.has(tag)) memberCounts.set(tag,memberCounts.get(tag)+1);
     notes.clear(); for(const [url,n] of Object.entries(next.notes)){const key=learningUrl({url}); if(!notes.has(key) || n.source==="curated") notes.set(key,n);}
-    for(const post of feed){const original=baseData.feed.find(p=>p.id===post.id); if(original) post.auto_study=original.auto_study;} refreshStudyFlags();
+    refreshStudyFlags();
     profileGroup=Math.min(profileGroup,groups.length-1); rebuildProfileControls(); rebuildVocabControls(); renderProfiles(); renderGossip(); filterPosts(); selectVocabGroup(vocabGroup); document.dispatchEvent(new Event("mond-patches-changed"));
   }
 };
@@ -865,88 +942,114 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
   byId("build-time").textContent = payload.build_time.label;
   byId("build-time").dateTime = payload.build_time.iso;
   byId("sync-mond-count").textContent = `${posts.length} 条`;
-  const pendingItems = Array.isArray(payload.pending_items) ? [...payload.pending_items] : [];
   const copyPending = byId("copy-pending");
   if (copyPending) {
     const range = byId("export-range"), from = byId("export-date-from"), to = byId("export-date-to");
     const source = byId("export-source");
     const list = byId("export-list"), fallback = byId("copy-fallback"), status = byId("copy-status");
     const selected = new Set();
-    const postByUrl = new Map(posts.map(post => [post.url, post]));
-    const sourceName = item => item.source_name || item.source?.replace(/^Mond · /, "") || "tomoko_equall";
+    const pendingByUrl = new Map();
+    for (const post of posts) {
+      if (!post.url) continue;
+      const key = learningUrl(post);
+      if (pendingByUrl.has(key)) continue;
+      const stamp = post.created_at?.trim() || "";
+      const date = Date.parse(/[zZ]$|[+-]\d{2}:?\d{2}$/.test(stamp) || !stamp.includes("T") ? stamp : stamp + "Z");
+      const local = Number.isFinite(date) ? new Date(date + 8 * 3600000).toISOString() : "";
+      const label = local ? local.slice(0, 16).replace("T", " ") : "日期不详";
+      pendingByUrl.set(key, {
+        key, post, date, day: local.slice(0, 10), label,
+        account: post.source_name || "tomoko_equall"
+      });
+    }
+    const candidates = [...pendingByUrl.values()];
     if (source) {
-      const accounts = [...new Set([...availableMondAccounts, ...pendingItems.map(sourceName)])];
+      const accounts = [...new Set([...availableMondAccounts, ...candidates.map(item => item.account)])];
       byId("export-source-filter").hidden = accounts.length <= 1;
       source.append(...accounts.map(account => new Option(account, account)));
     }
     let visible = [];
-    const fullText = item => {
-      const post = postByUrl.get(item.url);
-      return [post?.question || item.title || "", post?.answer || item.text || ""];
-    };
+    let pending = [];
     const format = items => {
-      const lines = [`# 近期 Mond 新帖 · 待精读（已选 ${items.length} 条）`, "",
+      const lines = [`# Mond 帖子 · 待精读（已选 ${items.length} 条）`, "",
         "请按固定四步顺序分析（先讲瓜 → 再拆词 → 更新成员档案 → 最后给 JSON 代码块）。只记录偶像本人。", "现有团名必须准确使用：≠ME 现役、选秀候选生（名無しのシンデレラ）、姐妹团小瓜。", "词库 category 只能是 饭圈黑话 或 SNS高频词。只输出有内容的项目，不能输出空补丁；日期须为有效 YYYY-MM-DD；notes 键须为原帖完整 http(s) URL。", 'patch.json 精确结构：{"vocab":[{"word":"词","reading":"读音","meaning":"中文含义","category":"饭圈黑话"}],"profiles":[{"group":"≠ME 现役","name":"成员姓名","aliases":["别名"],"bio":"新成员初始简介（可选）","update":{"date":"2026-01-01","text":"更新内容"}}],"notes":{"https://example.com/post":{"zh_summary":"中文摘要","gossip_point":"瓜点（可为空字符串）","study_worthy":true}}}。aliases 和 bio 可省略。顶层只允许 vocab、profiles、notes。', ""];
-      items.forEach((item, i) => lines.push(`## ${i + 1}. ${item.source} · ${item.date_full}`, "", `原帖 URL：${item.url}`, "", ...fullText(item).flatMap(text => [text, ""])));
+      items.forEach((item, i) => {
+        const date = item.day ? `${item.label}（北京时间）` : item.label;
+        lines.push(`## ${i + 1}. Mond · ${item.account} · ${date}`, "", `原帖 URL：${item.post.url}`,
+          "", item.post.question, "", item.post.answer, "");
+      });
       return `${lines.join("\n").trimEnd()}\n`;
     };
     const refreshStatus = () => {
-      const chosen = visible.filter(item => selected.has(item.url));
-      byId("export-selected-count").textContent = `已选 ${chosen.length} / 当前范围 ${visible.length} 条（约 ${chosen.length ? format(chosen).length : 0} 字）`;
-      copyPending.disabled = !chosen.length;
-      copyPending.textContent = `📋 复制已选帖子（${chosen.length} 条）`;
+      const inView = visible.filter(item => selected.has(item.key)).length;
+      let characters = 0;
+      for (const key of selected) {
+        const { post } = pendingByUrl.get(key);
+        characters += post.question.length + post.answer.length;
+      }
+      const length = selected.size ? ` · 原文约 ${characters.toLocaleString()} 字` : "";
+      byId("export-selected-count").textContent = `共选 ${selected.size} 条 · 当前范围 ${inView}/${visible.length} 条${length}`;
+      copyPending.disabled = !selected.size;
+      copyPending.textContent = `📋 复制已选帖子（${selected.size} 条）`;
     };
     const inRange = item => {
       if (range.value === "all") return true;
-      if (range.value === "custom") return Boolean(item.date_day) && (!from.value || item.date_day >= from.value) && (!to.value || item.date_day <= to.value);
-      return item.date_ts != null && item.date_ts >= Date.now() - Number(range.value) * 86400000 && item.date_ts <= Date.now();
+      if (range.value === "custom") return Boolean(item.day) && (!from.value || item.day >= from.value) && (!to.value || item.day <= to.value);
+      return item.date >= Date.now() - Number(range.value) * 86400000 && item.date <= Date.now();
     };
     const render = () => {
       byId("export-custom-dates").hidden = range.value !== "custom";
-      const uncurated = pendingItems.filter(item => patchBridge.notes.get(patchBridge.url(item.url))?.source !== "curated");
-      visible = uncurated.filter(item => inRange(item) && (!source?.value || sourceName(item) === source.value));
-      byId("export-summary").textContent = `📋 选帖导出（待精读 ${uncurated.length} 条）`;
-      selected.clear();
-      list.replaceChildren();
+      pending = candidates.filter(item => notes.get(item.key)?.source !== "curated");
+      visible = pending.filter(item => inRange(item) && (!source?.value || item.account === source.value));
+      byId("export-summary").textContent = `📋 选帖导出（待精读 ${pending.length} 条）`;
+      for (const key of selected) if (notes.get(key)?.source === "curated") selected.delete(key);
+      const rows = document.createDocumentFragment();
       for (const item of visible) {
         const row = element("label", "export-item"), input = document.createElement("input");
         input.type = "checkbox";
-        input.addEventListener("change", () => { if (input.checked) selected.add(item.url); else selected.delete(item.url); fallback.hidden = true; status.textContent = ""; refreshStatus(); });
+        input.checked = selected.has(item.key);
+        input.addEventListener("change", () => { if (input.checked) selected.add(item.key); else selected.delete(item.key); fallback.hidden = true; status.textContent = ""; refreshStatus(); });
         const body = element("span", "export-item-body"), meta = element("span", "export-meta");
-        meta.append(element("span", "export-date", item.date_label));
-        const account = sourceName(item);
+        meta.append(element("span", "export-date", item.label));
+        const account = item.account;
         if (account !== "tomoko_equall") {
           meta.append(element("span", "export-badge mond-source", account));
-          if (item.matched_keywords?.length) {
-            meta.append(element("span", "keyword-badge", `命中：${item.matched_keywords[0]}`));
+          if (item.post.matched_keywords?.length) {
+            meta.append(element("span", "keyword-badge", `命中：${item.post.matched_keywords[0]}`));
           }
         }
-        if (item.is_recent) meta.append(element("span", "export-badge export-badge-recent", "近7天"));
-        if (item.has_api_note) meta.append(element("span", "export-badge", "已 AI 初译"));
-        for (const name of (item.tags || []).slice(0, 3)) meta.append(element("span", "export-badge export-badge-member", name));
-        const preview = element("span", "export-preview", item.title || ""); preview.lang = "ja";
-        body.append(meta, preview); row.append(input, body); list.append(row);
-        input.dataset.url = item.url;
+        if (item.date >= Date.now() - 7 * 86400000 && item.date <= Date.now()) meta.append(element("span", "export-badge export-badge-recent", "近7天"));
+        if (notes.get(item.key)?.source === "api") meta.append(element("span", "export-badge", "已 AI 初译"));
+        for (const id of item.post.tags.slice(0, 3)) {
+          const member = members.get(id);
+          if (member) meta.append(element("span", "export-badge export-badge-member", member.name));
+        }
+        const preview = element("span", "export-preview", item.post.question || item.post.answer); preview.lang = "ja";
+        body.append(meta, preview); row.append(input, body); rows.append(row);
+        input.dataset.key = item.key;
       }
+      if (!visible.length) rows.append(element("p", "empty", "这个范围内没有待精读帖子。"));
+      list.replaceChildren(rows);
       fallback.hidden = true; status.textContent = ""; refreshStatus();
     };
-    const choose = items => {
-      selected.clear(); items.forEach(item => selected.add(item.url));
-      list.querySelectorAll("input[type=checkbox]").forEach(input => { input.checked = selected.has(input.dataset.url); });
+    const choose = (items, clearAll = false) => {
+      if (clearAll) selected.clear();
+      else for (const item of visible) selected.delete(item.key);
+      for (const item of items) selected.add(item.key);
+      list.querySelectorAll("input[type=checkbox]").forEach(input => { input.checked = selected.has(input.dataset.key); });
       fallback.hidden = true; status.textContent = ""; refreshStatus();
     };
-    byId("export-summary").textContent = `📋 选帖导出（待精读 ${pendingItems.length} 条）`;
-    if (!pendingItems.some(inRange)) range.value = "all";
+    if (!candidates.some(item => inRange(item) && notes.get(item.key)?.source !== "curated")) range.value = "all";
     [range, from, to, source].forEach(control => control?.addEventListener("change", render));
     [20, 50, 100].forEach(n => byId(`export-select-${n}`).addEventListener("click", () => choose(visible.slice(0, n))));
     byId("export-select-all").addEventListener("click", () => choose(visible));
-    byId("export-select-members").addEventListener("click", () => choose(visible.filter(item => item.tags?.length)));
-    byId("export-clear").addEventListener("click", () => choose([]));
+    byId("export-select-members").addEventListener("click", () => choose(visible.filter(item => item.post.tags.length)));
+    byId("export-clear").addEventListener("click", () => choose([], true));
     document.addEventListener("mond-patches-changed", render);
     render();
     choose(visible.slice(0, 20));
     copyPending.addEventListener("click", async () => {
-      const chosen = visible.filter(item => selected.has(item.url));
+      const chosen = pending.filter(item => selected.has(item.key));
       if (!chosen.length) return;
       const text = format(chosen); fallback.hidden = true;
       try { await navigator.clipboard.writeText(text); status.textContent = `已复制 ${chosen.length} 条选中帖子，可直接粘贴给 AI 精读。`; }
