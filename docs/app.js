@@ -638,7 +638,8 @@ function renderFlashSide() {
   if (!flipped) return;
   byId("flash-reading").textContent = term.reading;
   byId("flash-meaning").textContent = term.meaning;
-  const examples = term.examples.map(example => {
+  const entries = Array.isArray(term.examples) ? term.examples : [];
+  const examples = entries.filter(example => typeof example?.text === "string" && example.text.trim()).map(example => {
     const figure = element("figure");
     const quote = element("blockquote", "", example.text);
     quote.lang = "ja";
