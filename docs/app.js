@@ -1,5 +1,135 @@
 "use strict";
 
+function learningUrl(post) {
+  try {
+    const url = new URL(post.url);
+    url.hash = "";
+    url.pathname = url.pathname.replace(/\/+$/, "");
+    for (const key of [...url.searchParams.keys()]) {
+      if (/^(utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key);
+    }
+    url.searchParams.sort();
+    return url.href;
+  } catch {
+    return post.id || post.url;
+  }
+}
+
+function postTime(post) {
+  const stamp = post.created_at?.trim() || "";
+  const date = Date.parse(/[zZ]$|[+-]\d{2}:?\d{2}$/.test(stamp) || !stamp.includes("T") ? stamp : stamp + "Z");
+  const local = Number.isFinite(date) ? new Date(date + 8 * 3600000).toISOString() : "";
+  return { date, day: local.slice(0, 10), label: local ? local.slice(0, 16).replace("T", " ") : "日期不详" };
+}
+
+function formatAnalysis(posts, members) {
+  const seen = new Set(), ids = new Set(), sections = [];
+  for (const post of posts) {
+    const key = learningUrl(post);
+    if (seen.has(key) || (post.id && ids.has(post.id))) continue;
+    seen.add(key);
+    ids.add(post.id);
+    const { day, label } = postTime(post);
+    const names = (post.tags || []).map(id => members.get(id)?.name || id);
+    sections.push([
+      `## ${sections.length + 1}. ID：${post.id || key}`,
+      `来源：Mond · ${post.source_name || "tomoko_equall"}`,
+      `时间：${label}${day ? "（北京时间）" : ""}`,
+      `成员标签：${names.join("、") || "无"}`,
+      `原帖 URL：${post.url}`, "", "原提问：", post.question, "", "回答全文：", post.answer
+    ].join("\n"));
+  }
+  return [
+    `# Mond 精读分析包（已选 ${sections.length} 条）`,
+    "请按四步分析：先讲瓜 → 再拆词 → 更新成员档案 → 最后给 patch.json。",
+    "用中文说明背景与语气，按饭圈黑话、SNS高频词列出假名、释义和原句。只记录偶像本人，不做粉丝画像。",
+    "沿用团名 ≠ME 现役、选秀候选生（名無しのシンデレラ）、姐妹团小瓜。仅输出有内容的项目，notes 用原帖完整 URL 作键。",
+    '末尾用 JSON 代码块，格式如 {"vocab":[{"word":"词","reading":"读音","meaning":"中文含义","category":"饭圈黑话"}],"profiles":[{"group":"≠ME 现役","name":"成员姓名","aliases":["别名"],"bio":"简介","update":{"date":"2026-01-01","text":"更新内容"}}],"notes":{"https://example.com/post":{"zh_summary":"中文摘要","gossip_point":"瓜点","study_worthy":true}}}。aliases 和 bio 可省略。',
+    "", sections.join("\n\n"), ""
+  ].join("\n");
+}
+
+const SRS_KEY = "mond-notebook-flash-srs-v1";
+const MASTER_DAYS = [3, 7, 14, 30];
+const DAY = 86400000;
+const MAX_PROGRESS_BYTES = 2 * 1024 * 1024;
+
+function masteryDays(card) {
+  return MASTER_DAYS[Math.min(card?.step || 0, MASTER_DAYS.length - 1)];
+}
+
+function schedule(card, grade, now) {
+  const step = grade === 3 ? Math.min((card?.step || 0) + 1, MASTER_DAYS.length) : 0;
+  const delay = grade === 1 ? 600000 : grade === 2 ? DAY : masteryDays(card) * DAY;
+  return { step, due: now + delay, reviewed: now };
+}
+
+function reviewQueue(terms, cards, remembered, now, all) {
+  const overdue = [], fresh = [], later = [];
+  for (const term of terms) {
+    const card = cards.get(term.word);
+    if (card && card.due <= now) overdue.push(term);
+    else if (!card && !remembered.has(term.word)) fresh.push(term);
+    else if (all) later.push(term);
+  }
+  overdue.sort((a, b) => cards.get(a.word).due - cards.get(b.word).due);
+  return [...overdue, ...fresh, ...later];
+}
+
+function flashStats(terms, cards, remembered, now) {
+  const today = new Date(now).toDateString();
+  let due = 0, reviewed = 0, known = 0;
+  for (const { word } of terms) {
+    const card = cards.get(word);
+    if (card?.due <= now) due++;
+    if (card?.reviewed && new Date(card.reviewed).toDateString() === today) reviewed++;
+    if (remembered.has(word)) known++;
+  }
+  return { due, reviewed, known };
+}
+
+function encodeProgress(cards, remembered) {
+  return JSON.stringify({ version: 1, cards: [...cards].map(([word, card]) => ({ word, ...card })),
+    remembered: [...remembered] });
+}
+
+function decodeProgress(text) {
+  const invalid = () => { throw Error("闪卡进度格式错误或版本不支持"); };
+  if (typeof text !== "string" || text.length > MAX_PROGRESS_BYTES) invalid();
+  const value = JSON.parse(text);
+  const validWord = word => typeof word === "string" && word.trim() && word.length <= 512;
+  const validTime = time => Number.isSafeInteger(time) && time >= 0 && time < 253402300800000;
+  if (value?.version !== 1 || Object.keys(value).length !== 3 ||
+      !Array.isArray(value.cards) || !Array.isArray(value.remembered) ||
+      !value.remembered.every(validWord)) invalid();
+  const remembered = new Set(value.remembered), cards = new Map();
+  if (remembered.size !== value.remembered.length) invalid();
+  for (const row of value.cards) {
+    if (!row || Object.keys(row).length !== 4) invalid();
+    const { word, step, due, reviewed } = row;
+    if (!validWord(word) || cards.has(word) || !Number.isInteger(step) || step < 0 || step > MASTER_DAYS.length ||
+        !validTime(due) || !validTime(reviewed) || due < reviewed || remembered.has(word) !== (step > 0)) invalid();
+    cards.set(word, { step, due, reviewed });
+  }
+  return { cards, remembered };
+}
+
+function loadFlashProgress(legacy, getItem) {
+  const fallback = { cards: new Map(), remembered: new Set(legacy.filter(word => typeof word === "string" && word.trim())) };
+  try {
+    const text = getItem(SRS_KEY);
+    return text === null ? fallback : decodeProgress(text);
+  } catch {
+    return { ...fallback, warning: "无法读取闪卡进度，已回退到原有已掌握记录。可从备份恢复。" };
+  }
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { formatAnalysis, schedule, reviewQueue, flashStats, encodeProgress, decodeProgress, loadFlashProgress };
+}
+
+"use strict";
+
 const byId = id => document.getElementById(id);
 const payload = JSON.parse(byId("site-data").textContent);
 const { posts, update } = payload;
@@ -127,7 +257,9 @@ function saveProgress(key, values) {
 }
 
 const read = loadProgress("read");
-const remembered = loadProgress("vocab");
+const progress = loadFlashProgress(readStorage("vocab"), key => localStorage.getItem(key));
+let { cards, remembered } = progress;
+byId("storage-warning").textContent = progress.warning || "";
 const favorites = new Map(readStorage("favorites").filter(isFeedPost).map(post => [post.id, post]));
 
 function element(tag, className = "", content = "") {
@@ -152,21 +284,6 @@ function setSource(link, source) {
     return true;
   } catch {
     return false;
-  }
-}
-
-function learningUrl(post) {
-  try {
-    const url = new URL(post.url);
-    url.hash = "";
-    url.pathname = url.pathname.replace(/\/+$/, "");
-    for (const key of [...url.searchParams.keys()]) {
-      if (/^(utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key);
-    }
-    url.searchParams.sort();
-    return url.href;
-  } catch {
-    return postKey(post);
   }
 }
 
@@ -218,6 +335,7 @@ function showTab(id) {
     tab.tabIndex = active ? 0 : -1;
   }
   activeTab = id;
+  if (id === "flashcards") selectVocabGroup(vocabGroup);
   window.scrollTo(0, tabScroll.get(id) || 0);
 }
 
@@ -296,9 +414,89 @@ function toggleFavorite(post, control) {
   updateStar(control, post);
 }
 
+async function copyAnalysis(chosen, fallback, status) {
+  if (!chosen.length) return;
+  const text = formatAnalysis(chosen, members);
+  fallback.hidden = true;
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent = `已复制 ${chosen.length} 条选中帖子，可直接粘贴给 AI 精读。`;
+  } catch {
+    status.textContent = "无法访问剪贴板，请长按复制下方文本。";
+    fallback.value = text;
+    fallback.hidden = false;
+    fallback.focus();
+    fallback.select();
+  }
+}
+
+let selecting = false;
+const selectedUrls = new Set();
+const selectionBar = byId("selection-bar");
+const selectionFallback = byId("selection-fallback");
+const selectionStatus = byId("selection-status");
+
+function matchingFeed() {
+  return feed.filter(post => (feedGroup === "全部" || post.group === feedGroup) &&
+    (feedSource === "全部" || post.source_name === feedSource));
+}
+
+function updateSelection() {
+  const copy = byId("copy-selection");
+  copy.textContent = `复制选中帖（${selectedUrls.size} 条）`;
+  copy.disabled = !selectedUrls.size;
+  selectionFallback.hidden = true;
+  selectionStatus.textContent = "";
+}
+
+function selectMatching(predicate) {
+  selectedUrls.clear();
+  for (const post of matchingFeed()) {
+    const key = learningUrl(post);
+    const original = originalsByUrl.get(key);
+    if (original && predicate(original, key)) selectedUrls.add(key);
+  }
+  for (const input of byId("gossip-list").querySelectorAll(".post-select")) {
+    input.checked = selectedUrls.has(input.value);
+  }
+  updateSelection();
+}
+
+byId("toggle-selection").addEventListener("click", event => {
+  selecting = !selecting;
+  event.currentTarget.setAttribute("aria-pressed", selecting);
+  event.currentTarget.textContent = selecting ? "退出勾选" : "勾选导出";
+  selectionBar.hidden = !selecting;
+  if (!selecting) selectedUrls.clear();
+  updateSelection();
+  renderGossip();
+});
+byId("select-filtered").addEventListener("click", () => selectMatching(() => true));
+byId("select-pending").addEventListener("click", () => selectMatching((post, key) => notes.get(key)?.source !== "curated"));
+byId("select-members").addEventListener("click", () => selectMatching(post => post.tags.length > 0));
+byId("clear-selection").addEventListener("click", () => selectMatching(() => false));
+byId("copy-selection").addEventListener("click", () => {
+  copyAnalysis([...selectedUrls].map(key => originalsByUrl.get(key)), selectionFallback, selectionStatus);
+});
+
 function gossipCard(post) {
   const highlights = post.highlights || {};
   const article = element("article", "card gossip-card");
+  const key = learningUrl(post);
+  const original = originalsByUrl.get(key);
+  if (selecting && original) {
+    const input = element("input", "post-select");
+    input.type = "checkbox";
+    input.value = key;
+    input.checked = selectedUrls.has(key);
+    input.setAttribute("aria-label", `勾选帖子 ${original.question.slice(0, 30)}`);
+    input.addEventListener("change", () => {
+      if (input.checked) selectedUrls.add(key);
+      else selectedUrls.delete(key);
+      updateSelection();
+    });
+    article.append(input);
+  }
   const meta = element("div", "post-meta");
   meta.append(...feedMetadata(post));
   for (const keyword of (post.matched_keywords || []).slice(0, 2)) {
@@ -321,7 +519,6 @@ function gossipCard(post) {
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   footer.append(star);
-  const original = originalsByUrl.get(learningUrl(post));
   if (original) footer.append(button("精读全文", () => openOriginal(original), "secondary"));
   if (setSource(link, post.url)) footer.append(link);
   article.append(footer);
@@ -332,8 +529,7 @@ function gossipCard(post) {
 
 function renderGossip(append = false) {
   closeDefinition();
-  const matches = feed.filter(post => (feedGroup === "全部" || post.group === feedGroup) &&
-    (feedSource === "全部" || post.source_name === feedSource));
+  const matches = matchingFeed();
   const list = byId("gossip-list");
   if (append) list.append(...matches.slice(shownFeed - PAGE_SIZE, shownFeed).map(gossipCard));
   else list.replaceChildren(...matches.slice(0, shownFeed).map(gossipCard));
@@ -617,7 +813,12 @@ function updateDefinitionProgress() {
 byId("definition-progress").addEventListener("click", () => {
   if (!definitionTerm) return;
   const { word } = definitionTerm;
-  setVocabProgress(word, !remembered.has(word));
+  const known = !remembered.has(word);
+  const previous = cards.get(word);
+  // Word popovers change mastery without counting as a flashcard review.
+  cards.set(word, { step: known ? 1 : 0, due: Date.now() + (known ? MASTER_DAYS[0] * DAY : 0),
+    reviewed: previous?.reviewed || 0 });
+  setVocabProgress(word, known);
   selectVocabGroup(vocabGroup);
   updateDefinitionProgress();
 });
@@ -635,6 +836,8 @@ function renderFlashSide() {
   byId("flash-hint").hidden = flipped;
   byId("flash-back").hidden = !flipped;
   byId("flash-examples").hidden = !flipped;
+  byId("flash-grades").hidden = !flipped;
+  byId("next-interval").textContent = `${masteryDays(cards.get(term.word))} 天后`;
   if (!flipped) return;
   byId("flash-reading").textContent = term.reading;
   byId("flash-meaning").textContent = term.meaning;
@@ -660,36 +863,129 @@ function renderFlashSide() {
   byId("flash-examples").replaceChildren(element("h2", "", "原帖例句"), ...examples);
 }
 
+let flashMode = "due";
+let refreshTimer;
+
+function updateFlashStats() {
+  const now = Date.now();
+  const { due, reviewed, known } = flashStats(vocab, cards, remembered, now);
+  const rate = Math.round(known * 100 / (vocab.length || 1));
+  byId("flash-due").textContent = due;
+  byId("flash-reviewed").textContent = reviewed;
+  byId("flash-rate").textContent = `${rate}%`;
+  byId("flash-progress").value = rate;
+  byId("flash-status").textContent = `当前 ${deck.length} 张 · 已掌握 ${known}/${vocab.length} 个词`;
+
+  // Wake up at the next deadline or at local midnight, even with an empty deck.
+  clearTimeout(refreshTimer);
+  const midnight = new Date(now);
+  let wake = midnight.setHours(24, 0, 0, 0);
+  for (const { due } of cards.values()) if (due > now) wake = Math.min(wake, due);
+  refreshTimer = setTimeout(() => {
+    if (activeTab !== "flashcards") return;
+    if (flipped) updateFlashStats();
+    else selectVocabGroup(vocabGroup);
+  }, wake - now + 1);
+}
+
 function renderDeck() {
   flipped = false;
   byId("flash-body").hidden = !deck.length;
   byId("no-flash").hidden = Boolean(deck.length);
-  byId("flash-status").textContent = `当前 ${deck.length} 张 · 已记住 ${vocab.filter(term => remembered.has(term.word)).length}/${vocab.length} 个词`;
+  byId("flash-grades").hidden = true;
+  updateFlashStats();
   if (deck.length) renderFlashSide();
+}
+
+function matchesGroup(term) {
+  return vocabGroup === "全部" || term.category === vocabGroup ||
+    (vocabGroup === "未掌握" && !remembered.has(term.word));
 }
 
 function selectVocabGroup(group) {
   vocabGroup = group;
-  deck = vocab.filter(term => group === "全部" || term.category === group ||
-    group === "未掌握" && !remembered.has(term.word));
+  deck = reviewQueue(vocab.filter(matchesGroup), cards, remembered, Date.now(), flashMode === "all");
+  setChoices(byId("flash-modes"), flashMode);
   setChoices(byId("vocab-groups"), group);
   renderDeck();
+}
+
+function persistProgress(nextCards, nextRemembered) {
+  // One authoritative write keeps the schedule and the mastery set consistent.
+  localStorage.setItem(SRS_KEY, encodeProgress(nextCards, nextRemembered));
+  saveProgress("vocab", nextRemembered);
+  byId("storage-warning").textContent = "";
 }
 
 function setVocabProgress(word, known) {
   if (known) remembered.add(word);
   else remembered.delete(word);
-  saveProgress("vocab", remembered);
+  try {
+    persistProgress(cards, remembered);
+  } catch {
+    byId("storage-warning").textContent = "进度仅在本次打开期间有效，请导出备份。";
+  }
   if (unknownOnly?.checked) studyDirty = true;
 }
 
-function advanceFlash(known) {
-  const term = deck.shift();
-  setVocabProgress(term.word, known);
-  if (!(known && vocabGroup === "未掌握")) deck.push(term);
-  renderDeck();
-  if (!deck.length) byId("vocab-groups").querySelector('[aria-pressed="true"]').focus();
+function advanceFlash(grade) {
+  if (!flipped || !deck.length) return;
+  const { word } = deck[0];
+  cards.set(word, schedule(cards.get(word), grade, Date.now()));
+  setVocabProgress(word, grade === 3);
+  if (flashMode === "all") {
+    // Rotate free practice so early reviews cannot keep the same word on top.
+    const current = deck.shift();
+    if (matchesGroup(current)) deck.push(current);
+    deck = reviewQueue(deck, cards, remembered, Date.now(), true);
+    renderDeck();
+  } else {
+    selectVocabGroup(vocabGroup);
+  }
+  if (deck.length) byId("flash-card").focus({ preventScroll: true });
+  else byId("flash-modes").querySelector('[aria-pressed="true"]').focus();
 }
+
+byId("open-backup").addEventListener("click", event => {
+  const panel = byId("flash-backup");
+  panel.hidden = !panel.hidden;
+  event.currentTarget.setAttribute("aria-expanded", !panel.hidden);
+});
+byId("export-progress").addEventListener("click", () => {
+  const blob = new Blob([encodeProgress(cards, remembered)], { type: "application/json" });
+  const link = element("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `mond-progress-${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
+byId("import-progress").addEventListener("click", () => byId("progress-file").click());
+byId("progress-file").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  event.target.value = "";
+  const status = byId("backup-status");
+  status.textContent = "";
+  let next;
+  try {
+    if (file.size > MAX_PROGRESS_BYTES) throw Error();
+    next = decodeProgress(await file.text());
+  } catch {
+    status.textContent = "无法导入，请选择有效的 v1 闪卡备份（最大 2 MB）。原进度已保留。";
+    return;
+  }
+  if (!confirm(`备份含 ${next.cards.size} 条调度记录、${next.remembered.size} 个已掌握词。替换本机闪卡进度？`)) return;
+  try {
+    persistProgress(next.cards, next.remembered);
+  } catch {
+    status.textContent = "无法写入浏览器存储，原进度已保留。";
+    return;
+  }
+  ({ cards, remembered } = next);
+  studyDirty = true;
+  selectVocabGroup(vocabGroup);
+  status.textContent = "已恢复闪卡进度。";
+});
 
 function rebuildVocabControls() {
   byId("vocab-groups").replaceChildren();
@@ -700,10 +996,29 @@ byId("flash-card").addEventListener("click", () => {
   flipped = !flipped;
   renderFlashSide();
 });
-byId("again").addEventListener("click", () => advanceFlash(false));
-byId("remember").addEventListener("click", () => advanceFlash(true));
+for (const control of byId("flash-modes").children) {
+  control.addEventListener("click", () => {
+    flashMode = control.dataset.choice;
+    selectVocabGroup(vocabGroup);
+  });
+}
+["again", "fuzzy", "remember"].forEach((id, index) => {
+  byId(id).addEventListener("click", () => advanceFlash(index + 1));
+});
+document.addEventListener("keydown", event => {
+  if (activeTab !== "flashcards" || !deck.length || event.defaultPrevented || event.isComposing ||
+      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.isContentEditable ||
+      event.target.closest("input, textarea, select, dialog, [role=textbox]") || byId("sync-sheet").open) return;
+  if (event.code === "Space" || event.key === " ") {
+    event.preventDefault();
+    if (!event.repeat) byId("flash-card").click();
+  } else if (flipped && ["1", "2", "3"].includes(event.key)) {
+    event.preventDefault();
+    if (!event.repeat) advanceFlash(Number(event.key));
+  }
+});
 
-byId("update-label").textContent = update.updated_at_local ? `更新于 ${update.updated_at_local} | Mond 共 ${posts.length} 条` : `Mond 共 ${posts.length} 条`;
+byId("update-label").textContent = update.updated_at_local ? `更新 ${update.updated_at_local} · Mond ${posts.length} 条` : `Mond 共 ${posts.length} 条`;
 byId("new-count").textContent = `本次新增 ${update.new_count} 条`;
 byId("batch-label").textContent = update.latest_batch_at_local ? `${update.latest_batch_at_local} · ${latestBatch.size} 条` : "暂无增量批次";
 renderProfiles();
@@ -954,13 +1269,8 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
       if (!post.url) continue;
       const key = learningUrl(post);
       if (pendingByUrl.has(key)) continue;
-      const stamp = post.created_at?.trim() || "";
-      const date = Date.parse(/[zZ]$|[+-]\d{2}:?\d{2}$/.test(stamp) || !stamp.includes("T") ? stamp : stamp + "Z");
-      const local = Number.isFinite(date) ? new Date(date + 8 * 3600000).toISOString() : "";
-      const label = local ? local.slice(0, 16).replace("T", " ") : "日期不详";
       pendingByUrl.set(key, {
-        key, post, date, day: local.slice(0, 10), label,
-        account: post.source_name || "tomoko_equall"
+        key, post, ...postTime(post), account: post.source_name || "tomoko_equall"
       });
     }
     const candidates = [...pendingByUrl.values()];
@@ -971,16 +1281,6 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
     }
     let visible = [];
     let pending = [];
-    const format = items => {
-      const lines = [`# Mond 帖子 · 待精读（已选 ${items.length} 条）`, "",
-        "请按固定四步顺序分析（先讲瓜 → 再拆词 → 更新成员档案 → 最后给 JSON 代码块）。只记录偶像本人。", "现有团名必须准确使用：≠ME 现役、选秀候选生（名無しのシンデレラ）、姐妹团小瓜。", "词库 category 只能是 饭圈黑话 或 SNS高频词。只输出有内容的项目，不能输出空补丁；日期须为有效 YYYY-MM-DD；notes 键须为原帖完整 http(s) URL。", 'patch.json 精确结构：{"vocab":[{"word":"词","reading":"读音","meaning":"中文含义","category":"饭圈黑话"}],"profiles":[{"group":"≠ME 现役","name":"成员姓名","aliases":["别名"],"bio":"新成员初始简介（可选）","update":{"date":"2026-01-01","text":"更新内容"}}],"notes":{"https://example.com/post":{"zh_summary":"中文摘要","gossip_point":"瓜点（可为空字符串）","study_worthy":true}}}。aliases 和 bio 可省略。顶层只允许 vocab、profiles、notes。', ""];
-      items.forEach((item, i) => {
-        const date = item.day ? `${item.label}（北京时间）` : item.label;
-        lines.push(`## ${i + 1}. Mond · ${item.account} · ${date}`, "", `原帖 URL：${item.post.url}`,
-          "", item.post.question, "", item.post.answer, "");
-      });
-      return `${lines.join("\n").trimEnd()}\n`;
-    };
     const refreshStatus = () => {
       const inView = visible.filter(item => selected.has(item.key)).length;
       let characters = 0;
@@ -991,6 +1291,7 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
       const length = selected.size ? ` · 原文约 ${characters.toLocaleString()} 字` : "";
       byId("export-selected-count").textContent = `共选 ${selected.size} 条 · 当前范围 ${inView}/${visible.length} 条${length}`;
       copyPending.disabled = !selected.size;
+      byId("copy-new").disabled = !visible.length;
       copyPending.textContent = `📋 复制已选帖子（${selected.size} 条）`;
     };
     const inRange = item => {
@@ -1049,12 +1350,11 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
     document.addEventListener("mond-patches-changed", render);
     render();
     choose(visible.slice(0, 20));
-    copyPending.addEventListener("click", async () => {
-      const chosen = pending.filter(item => selected.has(item.key));
-      if (!chosen.length) return;
-      const text = format(chosen); fallback.hidden = true;
-      try { await navigator.clipboard.writeText(text); status.textContent = `已复制 ${chosen.length} 条选中帖子，可直接粘贴给 AI 精读。`; }
-      catch { fallback.value = text; fallback.hidden = false; fallback.focus(); fallback.select(); status.textContent = "无法访问剪贴板，请复制下方已选中的文本。"; }
+    copyPending.addEventListener("click", () => {
+      copyAnalysis(pending.filter(item => selected.has(item.key)).map(item => item.post), fallback, status);
+    });
+    byId("copy-new").addEventListener("click", () => {
+      copyAnalysis(visible.slice(0, 20).map(item => item.post), fallback, status);
     });
   }
   const feedCountsEl = byId("sync-feed-counts");

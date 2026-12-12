@@ -127,7 +127,9 @@ function saveProgress(key, values) {
 }
 
 const read = loadProgress("read");
-const remembered = loadProgress("vocab");
+const progress = loadFlashProgress(readStorage("vocab"), key => localStorage.getItem(key));
+let { cards, remembered } = progress;
+byId("storage-warning").textContent = progress.warning || "";
 const favorites = new Map(readStorage("favorites").filter(isFeedPost).map(post => [post.id, post]));
 
 function element(tag, className = "", content = "") {
@@ -152,21 +154,6 @@ function setSource(link, source) {
     return true;
   } catch {
     return false;
-  }
-}
-
-function learningUrl(post) {
-  try {
-    const url = new URL(post.url);
-    url.hash = "";
-    url.pathname = url.pathname.replace(/\/+$/, "");
-    for (const key of [...url.searchParams.keys()]) {
-      if (/^(utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key);
-    }
-    url.searchParams.sort();
-    return url.href;
-  } catch {
-    return postKey(post);
   }
 }
 
@@ -218,6 +205,7 @@ function showTab(id) {
     tab.tabIndex = active ? 0 : -1;
   }
   activeTab = id;
+  if (id === "flashcards") selectVocabGroup(vocabGroup);
   window.scrollTo(0, tabScroll.get(id) || 0);
 }
 
@@ -296,9 +284,89 @@ function toggleFavorite(post, control) {
   updateStar(control, post);
 }
 
+async function copyAnalysis(chosen, fallback, status) {
+  if (!chosen.length) return;
+  const text = formatAnalysis(chosen, members);
+  fallback.hidden = true;
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent = `已复制 ${chosen.length} 条选中帖子，可直接粘贴给 AI 精读。`;
+  } catch {
+    status.textContent = "无法访问剪贴板，请长按复制下方文本。";
+    fallback.value = text;
+    fallback.hidden = false;
+    fallback.focus();
+    fallback.select();
+  }
+}
+
+let selecting = false;
+const selectedUrls = new Set();
+const selectionBar = byId("selection-bar");
+const selectionFallback = byId("selection-fallback");
+const selectionStatus = byId("selection-status");
+
+function matchingFeed() {
+  return feed.filter(post => (feedGroup === "全部" || post.group === feedGroup) &&
+    (feedSource === "全部" || post.source_name === feedSource));
+}
+
+function updateSelection() {
+  const copy = byId("copy-selection");
+  copy.textContent = `复制选中帖（${selectedUrls.size} 条）`;
+  copy.disabled = !selectedUrls.size;
+  selectionFallback.hidden = true;
+  selectionStatus.textContent = "";
+}
+
+function selectMatching(predicate) {
+  selectedUrls.clear();
+  for (const post of matchingFeed()) {
+    const key = learningUrl(post);
+    const original = originalsByUrl.get(key);
+    if (original && predicate(original, key)) selectedUrls.add(key);
+  }
+  for (const input of byId("gossip-list").querySelectorAll(".post-select")) {
+    input.checked = selectedUrls.has(input.value);
+  }
+  updateSelection();
+}
+
+byId("toggle-selection").addEventListener("click", event => {
+  selecting = !selecting;
+  event.currentTarget.setAttribute("aria-pressed", selecting);
+  event.currentTarget.textContent = selecting ? "退出勾选" : "勾选导出";
+  selectionBar.hidden = !selecting;
+  if (!selecting) selectedUrls.clear();
+  updateSelection();
+  renderGossip();
+});
+byId("select-filtered").addEventListener("click", () => selectMatching(() => true));
+byId("select-pending").addEventListener("click", () => selectMatching((post, key) => notes.get(key)?.source !== "curated"));
+byId("select-members").addEventListener("click", () => selectMatching(post => post.tags.length > 0));
+byId("clear-selection").addEventListener("click", () => selectMatching(() => false));
+byId("copy-selection").addEventListener("click", () => {
+  copyAnalysis([...selectedUrls].map(key => originalsByUrl.get(key)), selectionFallback, selectionStatus);
+});
+
 function gossipCard(post) {
   const highlights = post.highlights || {};
   const article = element("article", "card gossip-card");
+  const key = learningUrl(post);
+  const original = originalsByUrl.get(key);
+  if (selecting && original) {
+    const input = element("input", "post-select");
+    input.type = "checkbox";
+    input.value = key;
+    input.checked = selectedUrls.has(key);
+    input.setAttribute("aria-label", `勾选帖子 ${original.question.slice(0, 30)}`);
+    input.addEventListener("change", () => {
+      if (input.checked) selectedUrls.add(key);
+      else selectedUrls.delete(key);
+      updateSelection();
+    });
+    article.append(input);
+  }
   const meta = element("div", "post-meta");
   meta.append(...feedMetadata(post));
   for (const keyword of (post.matched_keywords || []).slice(0, 2)) {
@@ -321,7 +389,6 @@ function gossipCard(post) {
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   footer.append(star);
-  const original = originalsByUrl.get(learningUrl(post));
   if (original) footer.append(button("精读全文", () => openOriginal(original), "secondary"));
   if (setSource(link, post.url)) footer.append(link);
   article.append(footer);
@@ -332,8 +399,7 @@ function gossipCard(post) {
 
 function renderGossip(append = false) {
   closeDefinition();
-  const matches = feed.filter(post => (feedGroup === "全部" || post.group === feedGroup) &&
-    (feedSource === "全部" || post.source_name === feedSource));
+  const matches = matchingFeed();
   const list = byId("gossip-list");
   if (append) list.append(...matches.slice(shownFeed - PAGE_SIZE, shownFeed).map(gossipCard));
   else list.replaceChildren(...matches.slice(0, shownFeed).map(gossipCard));
@@ -617,7 +683,12 @@ function updateDefinitionProgress() {
 byId("definition-progress").addEventListener("click", () => {
   if (!definitionTerm) return;
   const { word } = definitionTerm;
-  setVocabProgress(word, !remembered.has(word));
+  const known = !remembered.has(word);
+  const previous = cards.get(word);
+  // Word popovers change mastery without counting as a flashcard review.
+  cards.set(word, { step: known ? 1 : 0, due: Date.now() + (known ? MASTER_DAYS[0] * DAY : 0),
+    reviewed: previous?.reviewed || 0 });
+  setVocabProgress(word, known);
   selectVocabGroup(vocabGroup);
   updateDefinitionProgress();
 });
@@ -635,6 +706,8 @@ function renderFlashSide() {
   byId("flash-hint").hidden = flipped;
   byId("flash-back").hidden = !flipped;
   byId("flash-examples").hidden = !flipped;
+  byId("flash-grades").hidden = !flipped;
+  byId("next-interval").textContent = `${masteryDays(cards.get(term.word))} 天后`;
   if (!flipped) return;
   byId("flash-reading").textContent = term.reading;
   byId("flash-meaning").textContent = term.meaning;
@@ -660,36 +733,129 @@ function renderFlashSide() {
   byId("flash-examples").replaceChildren(element("h2", "", "原帖例句"), ...examples);
 }
 
+let flashMode = "due";
+let refreshTimer;
+
+function updateFlashStats() {
+  const now = Date.now();
+  const { due, reviewed, known } = flashStats(vocab, cards, remembered, now);
+  const rate = Math.round(known * 100 / (vocab.length || 1));
+  byId("flash-due").textContent = due;
+  byId("flash-reviewed").textContent = reviewed;
+  byId("flash-rate").textContent = `${rate}%`;
+  byId("flash-progress").value = rate;
+  byId("flash-status").textContent = `当前 ${deck.length} 张 · 已掌握 ${known}/${vocab.length} 个词`;
+
+  // Wake up at the next deadline or at local midnight, even with an empty deck.
+  clearTimeout(refreshTimer);
+  const midnight = new Date(now);
+  let wake = midnight.setHours(24, 0, 0, 0);
+  for (const { due } of cards.values()) if (due > now) wake = Math.min(wake, due);
+  refreshTimer = setTimeout(() => {
+    if (activeTab !== "flashcards") return;
+    if (flipped) updateFlashStats();
+    else selectVocabGroup(vocabGroup);
+  }, wake - now + 1);
+}
+
 function renderDeck() {
   flipped = false;
   byId("flash-body").hidden = !deck.length;
   byId("no-flash").hidden = Boolean(deck.length);
-  byId("flash-status").textContent = `当前 ${deck.length} 张 · 已记住 ${vocab.filter(term => remembered.has(term.word)).length}/${vocab.length} 个词`;
+  byId("flash-grades").hidden = true;
+  updateFlashStats();
   if (deck.length) renderFlashSide();
+}
+
+function matchesGroup(term) {
+  return vocabGroup === "全部" || term.category === vocabGroup ||
+    (vocabGroup === "未掌握" && !remembered.has(term.word));
 }
 
 function selectVocabGroup(group) {
   vocabGroup = group;
-  deck = vocab.filter(term => group === "全部" || term.category === group ||
-    group === "未掌握" && !remembered.has(term.word));
+  deck = reviewQueue(vocab.filter(matchesGroup), cards, remembered, Date.now(), flashMode === "all");
+  setChoices(byId("flash-modes"), flashMode);
   setChoices(byId("vocab-groups"), group);
   renderDeck();
+}
+
+function persistProgress(nextCards, nextRemembered) {
+  // One authoritative write keeps the schedule and the mastery set consistent.
+  localStorage.setItem(SRS_KEY, encodeProgress(nextCards, nextRemembered));
+  saveProgress("vocab", nextRemembered);
+  byId("storage-warning").textContent = "";
 }
 
 function setVocabProgress(word, known) {
   if (known) remembered.add(word);
   else remembered.delete(word);
-  saveProgress("vocab", remembered);
+  try {
+    persistProgress(cards, remembered);
+  } catch {
+    byId("storage-warning").textContent = "进度仅在本次打开期间有效，请导出备份。";
+  }
   if (unknownOnly?.checked) studyDirty = true;
 }
 
-function advanceFlash(known) {
-  const term = deck.shift();
-  setVocabProgress(term.word, known);
-  if (!(known && vocabGroup === "未掌握")) deck.push(term);
-  renderDeck();
-  if (!deck.length) byId("vocab-groups").querySelector('[aria-pressed="true"]').focus();
+function advanceFlash(grade) {
+  if (!flipped || !deck.length) return;
+  const { word } = deck[0];
+  cards.set(word, schedule(cards.get(word), grade, Date.now()));
+  setVocabProgress(word, grade === 3);
+  if (flashMode === "all") {
+    // Rotate free practice so early reviews cannot keep the same word on top.
+    const current = deck.shift();
+    if (matchesGroup(current)) deck.push(current);
+    deck = reviewQueue(deck, cards, remembered, Date.now(), true);
+    renderDeck();
+  } else {
+    selectVocabGroup(vocabGroup);
+  }
+  if (deck.length) byId("flash-card").focus({ preventScroll: true });
+  else byId("flash-modes").querySelector('[aria-pressed="true"]').focus();
 }
+
+byId("open-backup").addEventListener("click", event => {
+  const panel = byId("flash-backup");
+  panel.hidden = !panel.hidden;
+  event.currentTarget.setAttribute("aria-expanded", !panel.hidden);
+});
+byId("export-progress").addEventListener("click", () => {
+  const blob = new Blob([encodeProgress(cards, remembered)], { type: "application/json" });
+  const link = element("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `mond-progress-${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
+byId("import-progress").addEventListener("click", () => byId("progress-file").click());
+byId("progress-file").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  event.target.value = "";
+  const status = byId("backup-status");
+  status.textContent = "";
+  let next;
+  try {
+    if (file.size > MAX_PROGRESS_BYTES) throw Error();
+    next = decodeProgress(await file.text());
+  } catch {
+    status.textContent = "无法导入，请选择有效的 v1 闪卡备份（最大 2 MB）。原进度已保留。";
+    return;
+  }
+  if (!confirm(`备份含 ${next.cards.size} 条调度记录、${next.remembered.size} 个已掌握词。替换本机闪卡进度？`)) return;
+  try {
+    persistProgress(next.cards, next.remembered);
+  } catch {
+    status.textContent = "无法写入浏览器存储，原进度已保留。";
+    return;
+  }
+  ({ cards, remembered } = next);
+  studyDirty = true;
+  selectVocabGroup(vocabGroup);
+  status.textContent = "已恢复闪卡进度。";
+});
 
 function rebuildVocabControls() {
   byId("vocab-groups").replaceChildren();
@@ -700,10 +866,29 @@ byId("flash-card").addEventListener("click", () => {
   flipped = !flipped;
   renderFlashSide();
 });
-byId("again").addEventListener("click", () => advanceFlash(false));
-byId("remember").addEventListener("click", () => advanceFlash(true));
+for (const control of byId("flash-modes").children) {
+  control.addEventListener("click", () => {
+    flashMode = control.dataset.choice;
+    selectVocabGroup(vocabGroup);
+  });
+}
+["again", "fuzzy", "remember"].forEach((id, index) => {
+  byId(id).addEventListener("click", () => advanceFlash(index + 1));
+});
+document.addEventListener("keydown", event => {
+  if (activeTab !== "flashcards" || !deck.length || event.defaultPrevented || event.isComposing ||
+      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.isContentEditable ||
+      event.target.closest("input, textarea, select, dialog, [role=textbox]") || byId("sync-sheet").open) return;
+  if (event.code === "Space" || event.key === " ") {
+    event.preventDefault();
+    if (!event.repeat) byId("flash-card").click();
+  } else if (flipped && ["1", "2", "3"].includes(event.key)) {
+    event.preventDefault();
+    if (!event.repeat) advanceFlash(Number(event.key));
+  }
+});
 
-byId("update-label").textContent = update.updated_at_local ? `更新于 ${update.updated_at_local} | Mond 共 ${posts.length} 条` : `Mond 共 ${posts.length} 条`;
+byId("update-label").textContent = update.updated_at_local ? `更新 ${update.updated_at_local} · Mond ${posts.length} 条` : `Mond 共 ${posts.length} 条`;
 byId("new-count").textContent = `本次新增 ${update.new_count} 条`;
 byId("batch-label").textContent = update.latest_batch_at_local ? `${update.latest_batch_at_local} · ${latestBatch.size} 条` : "暂无增量批次";
 renderProfiles();

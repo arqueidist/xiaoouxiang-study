@@ -25,7 +25,10 @@
 
     <main>
       <section id="gossip" role="tabpanel" aria-labelledby="tab-gossip">
-        <h1>吃瓜</h1>
+        <div class="import-heading">
+          <h1>吃瓜</h1>
+          <button type="button" id="toggle-selection" class="secondary" aria-pressed="false" aria-controls="selection-bar">勾选导出</button>
+        </div>
         <div id="feed-groups" class="choices filter-strip" role="group" aria-label="阵营"></div>
         <div id="feed-sources" class="choices filter-strip source-strip" role="group" aria-label="来源"></div>
         <p id="feed-status" class="reader-status" aria-live="polite">正在加载吃瓜话题…</p>
@@ -35,6 +38,17 @@
           <button type="button" id="reset-feed" class="secondary">重置筛选</button>
         </div>
         <button type="button" id="more-gossip" class="secondary more-gossip" hidden>加载更多</button>
+        <div id="selection-bar" class="card" role="group" aria-label="选帖操作" hidden>
+          <div class="selection-actions">
+            <button type="button" class="secondary" id="select-filtered">全选当前筛出</button>
+            <button type="button" class="secondary" id="select-pending">仅选未精读</button>
+            <button type="button" class="secondary" id="select-members">仅选含成员帖</button>
+            <button type="button" class="secondary" id="clear-selection">清空勾选</button>
+          </div>
+          <button type="button" id="copy-selection" class="primary" disabled>复制选中帖（0 条）</button>
+          <p id="selection-status" class="sync-note" role="status"></p>
+          <textarea id="selection-fallback" rows="4" aria-label="选中帖精读分析包" readonly hidden></textarea>
+        </div>
       </section>
 
       <section id="profiles" role="tabpanel" aria-labelledby="tab-profiles" hidden>
@@ -86,7 +100,30 @@
       </section>
 
       <section id="flashcards" role="tabpanel" aria-labelledby="tab-flashcards" hidden>
-        <h1>闪卡</h1>
+        <div class="import-heading">
+          <h1>闪卡</h1>
+          <button type="button" id="open-backup" class="secondary" aria-expanded="false" aria-controls="flash-backup">进度备份</button>
+        </div>
+        <div class="card" id="flash-backup" hidden>
+          <p class="sync-note">仅备份闪卡评分和已掌握词。导入会替换本机闪卡进度，建议先导出。</p>
+          <div class="import-actions">
+            <button type="button" id="export-progress" class="secondary">导出 JSON</button>
+            <button type="button" id="import-progress" class="secondary">导入 JSON</button>
+            <input type="file" id="progress-file" accept=".json,application/json" hidden>
+          </div>
+          <p id="backup-status" class="sync-note" role="status"></p>
+        </div>
+        <p id="storage-warning" class="sync-note" role="alert"></p>
+        <div class="flash-stats">
+          <span>今日到期 <b id="flash-due"></b></span>
+          <span>今日已刷 <b id="flash-reviewed"></b></span>
+          <span>总掌握率 <b id="flash-rate"></b></span>
+        </div>
+        <progress id="flash-progress" aria-label="总掌握率" max="100" value="0"></progress>
+        <div class="choices" id="flash-modes" role="group" aria-label="复习范围">
+          <button type="button" data-choice="due">仅刷今日到期 / 生词</button>
+          <button type="button" data-choice="all">全部词卡</button>
+        </div>
         <div class="choices" id="vocab-groups" role="group" aria-label="词汇分类"></div>
         <p id="flash-status" class="reader-status" aria-live="polite"></p>
         <div id="flash-body">
@@ -96,12 +133,13 @@
             <span id="flash-back" hidden><span id="flash-reading" lang="ja"></span><span id="flash-meaning"></span></span>
           </button>
           <div id="flash-examples" class="card examples" hidden></div>
-          <div class="action-row">
-            <button type="button" id="again" class="secondary">还不熟（稍后再考）</button>
-            <button type="button" id="remember" class="primary">已记住</button>
+          <div class="action-row" id="flash-grades" hidden>
+            <button type="button" id="again" class="secondary" aria-keyshortcuts="1">不认识<small>10 分钟后重出</small></button>
+            <button type="button" id="fuzzy" class="secondary" aria-keyshortcuts="2">有点模糊<small>1 天后</small></button>
+            <button type="button" id="remember" class="primary" aria-keyshortcuts="3">已掌握<small id="next-interval"></small></button>
           </div>
         </div>
-        <div id="no-flash" class="card empty" hidden>这个分类的词都记住了。可以切回「全部」继续复习。</div>
+        <div id="no-flash" class="card empty" hidden>当前没有待刷词卡。可以切换分类或选择「全部词卡」。</div>
       </section>
     </main>
     <noscript><p class="card empty">请启用 JavaScript 以浏览档案和问答。</p></noscript>
@@ -166,6 +204,7 @@
         <div id="export-list" class="export-list" role="group" aria-label="待精读新帖列表"></div>
       </div>
       <button type="button" id="copy-pending" class="primary">📋 复制已选帖子</button>
+      <button type="button" id="copy-new" class="secondary">一键复制未精读新帖（当前范围最新 20 条）</button>
       <p id="copy-status" class="sync-note" role="status" aria-live="polite"></p>
       <textarea id="copy-fallback" rows="5" aria-label="已选待精读新帖原文" readonly hidden></textarea>
     </details>

@@ -232,7 +232,7 @@ def build():
                          ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     html = (SOURCE / "index.html").read_text(encoding="utf-8")
     css = (SOURCE / "styles.css").read_text(encoding="utf-8")
-    script = "\n".join((SOURCE / name).read_text(encoding="utf-8") for name in ("app.js", "sync.js"))
+    script = "\n".join((SOURCE / name).read_text(encoding="utf-8") for name in ("learning.js", "app.js", "sync.js"))
     html = html.replace("<!-- SITE_STYLES -->", css).replace("<!-- SITE_SCRIPT -->", script).replace("<!-- SITE_DATA -->", payload)
     manifest = {
         "name": "推し手帖 · 吃瓜与日语学习", "short_name": "推し手帖", "lang": "zh-CN",

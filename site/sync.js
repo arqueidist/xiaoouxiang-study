@@ -222,13 +222,8 @@
       if (!post.url) continue;
       const key = learningUrl(post);
       if (pendingByUrl.has(key)) continue;
-      const stamp = post.created_at?.trim() || "";
-      const date = Date.parse(/[zZ]$|[+-]\d{2}:?\d{2}$/.test(stamp) || !stamp.includes("T") ? stamp : stamp + "Z");
-      const local = Number.isFinite(date) ? new Date(date + 8 * 3600000).toISOString() : "";
-      const label = local ? local.slice(0, 16).replace("T", " ") : "日期不详";
       pendingByUrl.set(key, {
-        key, post, date, day: local.slice(0, 10), label,
-        account: post.source_name || "tomoko_equall"
+        key, post, ...postTime(post), account: post.source_name || "tomoko_equall"
       });
     }
     const candidates = [...pendingByUrl.values()];
@@ -239,16 +234,6 @@
     }
     let visible = [];
     let pending = [];
-    const format = items => {
-      const lines = [`# Mond 帖子 · 待精读（已选 ${items.length} 条）`, "",
-        "请按固定四步顺序分析（先讲瓜 → 再拆词 → 更新成员档案 → 最后给 JSON 代码块）。只记录偶像本人。", "现有团名必须准确使用：≠ME 现役、选秀候选生（名無しのシンデレラ）、姐妹团小瓜。", "词库 category 只能是 饭圈黑话 或 SNS高频词。只输出有内容的项目，不能输出空补丁；日期须为有效 YYYY-MM-DD；notes 键须为原帖完整 http(s) URL。", 'patch.json 精确结构：{"vocab":[{"word":"词","reading":"读音","meaning":"中文含义","category":"饭圈黑话"}],"profiles":[{"group":"≠ME 现役","name":"成员姓名","aliases":["别名"],"bio":"新成员初始简介（可选）","update":{"date":"2026-01-01","text":"更新内容"}}],"notes":{"https://example.com/post":{"zh_summary":"中文摘要","gossip_point":"瓜点（可为空字符串）","study_worthy":true}}}。aliases 和 bio 可省略。顶层只允许 vocab、profiles、notes。', ""];
-      items.forEach((item, i) => {
-        const date = item.day ? `${item.label}（北京时间）` : item.label;
-        lines.push(`## ${i + 1}. Mond · ${item.account} · ${date}`, "", `原帖 URL：${item.post.url}`,
-          "", item.post.question, "", item.post.answer, "");
-      });
-      return `${lines.join("\n").trimEnd()}\n`;
-    };
     const refreshStatus = () => {
       const inView = visible.filter(item => selected.has(item.key)).length;
       let characters = 0;
@@ -259,6 +244,7 @@
       const length = selected.size ? ` · 原文约 ${characters.toLocaleString()} 字` : "";
       byId("export-selected-count").textContent = `共选 ${selected.size} 条 · 当前范围 ${inView}/${visible.length} 条${length}`;
       copyPending.disabled = !selected.size;
+      byId("copy-new").disabled = !visible.length;
       copyPending.textContent = `📋 复制已选帖子（${selected.size} 条）`;
     };
     const inRange = item => {
@@ -317,12 +303,11 @@
     document.addEventListener("mond-patches-changed", render);
     render();
     choose(visible.slice(0, 20));
-    copyPending.addEventListener("click", async () => {
-      const chosen = pending.filter(item => selected.has(item.key));
-      if (!chosen.length) return;
-      const text = format(chosen); fallback.hidden = true;
-      try { await navigator.clipboard.writeText(text); status.textContent = `已复制 ${chosen.length} 条选中帖子，可直接粘贴给 AI 精读。`; }
-      catch { fallback.value = text; fallback.hidden = false; fallback.focus(); fallback.select(); status.textContent = "无法访问剪贴板，请复制下方已选中的文本。"; }
+    copyPending.addEventListener("click", () => {
+      copyAnalysis(pending.filter(item => selected.has(item.key)).map(item => item.post), fallback, status);
+    });
+    byId("copy-new").addEventListener("click", () => {
+      copyAnalysis(visible.slice(0, 20).map(item => item.post), fallback, status);
     });
   }
   const feedCountsEl = byId("sync-feed-counts");
