@@ -4,7 +4,18 @@
 
 请按固定四步顺序分析（先讲瓜 → 再拆词 → 更新成员档案 → 最后给标准格式 patch.json，包含 vocab、profiles 和 notes，按原帖 URL 索引）。
 
-## 1. Mond · DEATHDOL_NOTE · 2026-12-11 11:32（北京时间）
+## 1. Mond · DEATHDOL_NOTE · 2026-12-12 14:33（北京时间）
+
+原帖 URL：https://mond.how/topics/uj8eizdtjvcwo81/xoqe4ty2dp9jd58
+
+舞香ちゃんと日向亘さんの熱愛に関する記事をネット上から跡形もなく消し去るには、おいくらほど用意すれば可能でしょうか😭？？
+
+
+
+
+不可能です
+
+## 2. Mond · DEATHDOL_NOTE · 2026-12-11 11:32（北京时间）
 
 原帖 URL：https://mond.how/topics/b5v7u8kudrhpfw0/gns8znux220fyrm
 
@@ -12,7 +23,7 @@
 
 真相はわからないです
 
-## 2. Mond · DEATHDOL_NOTE · 2026-12-10 13:21（北京时间）
+## 3. Mond · DEATHDOL_NOTE · 2026-12-10 13:21（北京时间）
 
 原帖 URL：https://mond.how/topics/figytkalbqji47s/i3fml9k2bdznkme
 
@@ -20,7 +31,7 @@
 
 イコラブに迷惑がかかるからです。
 
-## 3. Mond · tomoko_equall · 2026-12-09 18:02（北京时间）
+## 4. Mond · tomoko_equall · 2026-12-09 18:02（北京时间）
 
 原帖 URL：https://mond.how/topics/8piawhfxpf53qi2/z0iappjsm6ejfko
 
@@ -32,7 +43,7 @@ FNSめちゃくちゃ良かったんだけど、ちょこもなかのいちゃ�
 
 私は要らない派♫もう飽きた
 
-## 4. Mond · tomoko_equall · 2026-12-09 18:01（北京时间）
+## 5. Mond · tomoko_equall · 2026-12-09 18:01（北京时间）
 
 原帖 URL：https://mond.how/topics/o6wph8wuf9fp0an/zwsmjhfygtre6pr
 
@@ -44,7 +55,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 宮野ちゃんとももきゅんのハモリで震えたwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
 
-## 5. Mond · tomoko_equall · 2026-12-09 17:47（北京时间）
+## 6. Mond · tomoko_equall · 2026-12-09 17:47（北京时间）
 
 原帖 URL：https://mond.how/topics/94xs7zi8omqxf91/dkednnm4a07nipw
 
@@ -58,7 +69,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 宮野ちゃん今でもめちゃくちゃ可愛いのにこれからアイドル業界に揉まれてどれだけ可愛くなるのか天井見えなくて怖いよねw歌唱力も群を抜いてるし愛嬌もあって楽しみ
 
-## 6. Mond · tomoko_equall · 2026-12-09 17:43（北京时间）
+## 7. Mond · tomoko_equall · 2026-12-09 17:43（北京时间）
 
 原帖 URL：https://mond.how/topics/7gag8tghhotvx1q/vuz9xtiuws9ue5o
 
@@ -72,7 +83,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 私接触したことないんだよねー、ご存知の方教えてあげてください。
 
-## 7. Mond · tomoko_equall · 2026-12-09 17:42（北京时间）
+## 8. Mond · tomoko_equall · 2026-12-09 17:42（北京时间）
 
 原帖 URL：https://mond.how/topics/lleavfpv9rkiw4b/pvxfr6pxklfj1m4
 
@@ -80,7 +91,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 ひれ伏す。まず今金使ってる奴が偉いから。
 
-## 8. Mond · tomoko_equall · 2026-12-08 14:27（北京时间）
+## 9. Mond · tomoko_equall · 2026-12-08 14:27（北京时间）
 
 原帖 URL：https://mond.how/topics/vecgc92rh3m7hcr/6v1t5pt9di22u9p
 
@@ -88,7 +99,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 今でもっていうかずーーっと私がオタクをしてる一番は推しだよ。推しが好きだからこそ推しが大切に思ってるグループも好き。もっといえば推しがいないグループは興味なくなるかなー。
 
-## 9. Mond · tomoko_equall · 2026-12-08 14:24（北京时间）
+## 10. Mond · tomoko_equall · 2026-12-08 14:24（北京时间）
 
 原帖 URL：https://mond.how/topics/ko4pgbd2ebq8wii/hm4max2y8gjvguo
 
@@ -96,7 +107,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 好きでも嫌いでもない。好きなグループのプロデューサーってだけ。
 
-## 10. Mond · tomoko_equall · 2026-12-08 14:24（北京时间）
+## 11. Mond · tomoko_equall · 2026-12-08 14:24（北京时间）
 
 原帖 URL：https://mond.how/topics/l0ek7g7o8vcgorb/agtoyq5m1gd45a8
 
@@ -108,7 +119,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 うん。ちゃんと現場通い続けてメンバーやグループと向き合ってきた層と綺麗に反応分かれてて今まで目にも入らなかったような要らない自称ファンが炙り出されて面白いよね。
 
-## 11. Mond · tomoko_equall · 2026-12-08 14:21（北京时间）
+## 12. Mond · tomoko_equall · 2026-12-08 14:21（北京时间）
 
 原帖 URL：https://mond.how/topics/xo9hgzbulgim6cm/9x3m7kaudqhrzjm
 
@@ -118,7 +129,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 思わない。イノジ通ってる層が新メンバー推し始める程度の所詮イノジ村の中での動きだろうなー。新規メンというよりこの番組をきっかけにノイミーを知った層がオリメンに興味持ってくれたらそれだけで大成功なレベルだと思う。
 
-## 12. Mond · tomoko_equall · 2026-12-08 14:18（北京时间）
+## 13. Mond · tomoko_equall · 2026-12-08 14:18（北京时间）
 
 原帖 URL：https://mond.how/topics/q0aejobcl5fm176/w3tfi12b88w6u7u
 
@@ -128,7 +139,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 立ち姿が綺麗で品もあって(過去のグラビアは置いといて)スタイルも良くて素敵な子だなーって思ったよ。ただ公録収録の最終オーディションの時に思ったより目を惹かなかったのが残念で、他の子の方が私は印象に残ったかなー。
 
-## 13. Mond · tomoko_equall · 2026-12-08 14:16（北京时间）
+## 14. Mond · tomoko_equall · 2026-12-08 14:16（北京时间）
 
 原帖 URL：https://mond.how/topics/gqn6cepyr39ztdm/sekict7lwl3y3au
 
@@ -136,7 +147,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立ってたね
 
-## 14. Mond · tomoko_equall · 2026-12-08 14:10（北京时间）
+## 15. Mond · tomoko_equall · 2026-12-08 14:10（北京时间）
 
 原帖 URL：https://mond.how/topics/g6m68bcku9nepre/5eydigf21fgx5hc
 
@@ -144,7 +155,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 名前ってその子のアイデンティティなのにそれを変えなきゃいけないと運営側や本人にまで思わせるくらい追い込んできた奴らってどれだけ立派にノイミーを追いかけてきた方々なんだろうね。こんな気持ち悪い人達が同じ会場にいるんだって思うと吐き気するわ。
 
-## 15. Mond · tomoko_equall · 2026-12-08 14:04（北京时间）
+## 16. Mond · tomoko_equall · 2026-12-08 14:04（北京时间）
 
 原帖 URL：https://mond.how/topics/nfv4kesp4dnktmo/g5m85edqtg7dbr5
 
@@ -152,7 +163,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 私のお友達も同じこと言ってた この子動いてる方が可愛いよね あと黒髪にしなさい
 
-## 16. Mond · DEATHDOL_NOTE · 2026-12-08 11:12（北京时间）
+## 17. Mond · DEATHDOL_NOTE · 2026-12-08 11:12（北京时间）
 
 原帖 URL：https://mond.how/topics/j0nhwp4vfnz55xd/ibynsu4aajvbant
 
@@ -160,7 +171,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 金髪
 
-## 17. Mond · DEATHDOL_NOTE · 2026-12-08 11:12（北京时间）
+## 18. Mond · DEATHDOL_NOTE · 2026-12-08 11:12（北京时间）
 
 原帖 URL：https://mond.how/topics/q73a3wofjecs5x6/ls6qdszowwrmqy4
 
@@ -168,7 +179,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 来年、辞めるメンバーが決まってるから新メンバーを入れたと予想してます。
 
-## 18. Mond · DEATHDOL_NOTE · 2026-12-08 11:10（北京时间）
+## 19. Mond · DEATHDOL_NOTE · 2026-12-08 11:10（北京时间）
 
 原帖 URL：https://mond.how/topics/syy6ufixmg5p1ho/khvqci59tuhur3j
 
@@ -176,7 +187,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 新メンバー以外は守ります。
 
-## 19. Mond · tomoko_equall · 2026-12-07 00:25（北京时间）
+## 20. Mond · tomoko_equall · 2026-12-07 00:25（北京时间）
 
 原帖 URL：https://mond.how/topics/cp6ezl4tbd02vl9/cu9sowwhi51fj1p
 
@@ -184,7 +195,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 これよくここで言われてるけどそうなんだ。良い表情してるオタク覗きたいから名前教えてください(^ ^)
 
-## 20. Mond · tomoko_equall · 2026-12-07 00:23（北京时间）
+## 21. Mond · tomoko_equall · 2026-12-07 00:23（北京时间）
 
 原帖 URL：https://mond.how/topics/hsoeub2y38b4ho6/rda4bkaobt703n7
 
@@ -196,7 +207,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 これ書かれた側気持ち良いだろうな 嫉妬されてるってことじゃん。
 
-## 21. Mond · tomoko_equall · 2026-12-07 00:22（北京时间）
+## 22. Mond · tomoko_equall · 2026-12-07 00:22（北京时间）
 
 原帖 URL：https://mond.how/topics/c4d6z9nspna0xe0/8h78d4o6dwujkvh
 
@@ -204,7 +215,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 イコもジョイも見てるくらいだけど推してるとは言えないから何も言う権利ない(^ ^)でもキモいオタクはいつまで経ってもキモいなーと思う
 
-## 22. Mond · tomoko_equall · 2026-12-07 00:18（北京时间）
+## 23. Mond · tomoko_equall · 2026-12-07 00:18（北京时间）
 
 原帖 URL：https://mond.how/topics/umgfcyr1r33a07o/t3c8ujc00mukqk2
 
@@ -212,7 +223,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 外向けだよねー。無理とまではいかないけど、使ってるなーって思うよね。
 
-## 23. Mond · tomoko_equall · 2026-12-07 00:16（北京时间）
+## 24. Mond · tomoko_equall · 2026-12-07 00:16（北京时间）
 
 原帖 URL：https://mond.how/topics/j1cz09640kh9is2/m9i5qd5r6ih662i
 
@@ -220,7 +231,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 オタク原因でオタク辞めるとかオタクですら淘汰されるってリアルでどれだけ弱いんだよって心配になる
 
-## 24. Mond · tomoko_equall · 2026-12-07 00:13（北京时间）
+## 25. Mond · tomoko_equall · 2026-12-07 00:13（北京时间）
 
 原帖 URL：https://mond.how/topics/y8as0iwadj3eecs/3imi5qrpqys3b0g
 
@@ -228,7 +239,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 印象に残ってないか(数枚出しで)話す時間が限られてるかそれより推しがその瞬間あなたに話したいことがあるか。
 
-## 25. Mond · tomoko_equall · 2026-12-07 00:12（北京时间）
+## 26. Mond · tomoko_equall · 2026-12-07 00:12（北京时间）
 
 原帖 URL：https://mond.how/topics/xsbs9m2dn07k59v/gw8t5ikbcz9ff6p
 
@@ -238,7 +249,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 まず男苦手みたいなの間に受けない方がいいよー。間違えた距離感じゃなければちゃんと楽しい時間になるよ。認知ないなら期待しすぎない方がいいかも。気をつけることかー、時間も限られてるし伝えたいことは決めておくくらい？
 
-## 26. Mond · tomoko_equall · 2026-12-07 00:08（北京时间）
+## 27. Mond · tomoko_equall · 2026-12-07 00:08（北京时间）
 
 原帖 URL：https://mond.how/topics/34ishm0mzbx9cf2/28hgwreery6riqy
 
@@ -246,7 +257,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 周りからの印象とかどうでもいいよー。自分宛って分かりやすいしいいんじゃない？私は自分から言うのダサいからお願いしたことないけど周りにはいるよ。今からだとメンバーから負荷に思われないか心配だけどね
 
-## 27. Mond · DEATHDOL_NOTE · 2026-12-06 23:58（北京时间）
+## 28. Mond · DEATHDOL_NOTE · 2026-12-06 23:58（北京时间）
 
 原帖 URL：https://mond.how/topics/1zgrzv4k5ig7987/fuik10nxatvmzln
 
@@ -254,7 +265,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 変装していってますよ
 
-## 28. Mond · tomoko_equall · 2026-12-06 14:44（北京时间）
+## 29. Mond · tomoko_equall · 2026-12-06 14:44（北京时间）
 
 原帖 URL：https://mond.how/topics/g0tsksogm0vn42p/v0icttkrg3erdxv
 
@@ -262,7 +273,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 私も運だと思うwだからレスがあるないで病まないかな
 
-## 29. Mond · tomoko_equall · 2026-12-06 14:41（北京时间）
+## 30. Mond · tomoko_equall · 2026-12-06 14:41（北京时间）
 
 原帖 URL：https://mond.how/topics/471jqrp1hjd465h/omi3wvigngnieyf
 
@@ -270,7 +281,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 オタクが原因で降りる奴はその程度の元から必要のない自称ファンです(^ ^)こういう奴ら大体自分は必要と勘違いしてるんだけど代わりはいくらでもいるし他人のせいにしてどの現場行っても同じ目に遭って下さい♫
 
-## 30. Mond · tomoko_equall · 2026-12-06 14:36（北京时间）
+## 31. Mond · tomoko_equall · 2026-12-06 14:36（北京时间）
 
 原帖 URL：https://mond.how/topics/63m6y4ivl9vbggg/xgerfqodv2hgd9c
 
@@ -278,7 +289,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 「ツイートしてる層は余裕のない視野の狭い方たち」←これは言い過ぎだけど私も鍵だけど言いたくなる派なんだよね だからこそ表に出さず自分の心の中だけで完結できる人たち尊敬するwww
 
-## 31. Mond · tomoko_equall · 2026-12-06 14:32（北京时间）
+## 32. Mond · tomoko_equall · 2026-12-06 14:32（北京时间）
 
 原帖 URL：https://mond.how/topics/ox1jy4bgkg5oh70/b386zqbhl2z8l7t
 
@@ -286,7 +297,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 他のメンバーもこういうのあったら知りたい(^ ^)
 
-## 32. Mond · tomoko_equall · 2026-12-06 00:42（北京时间）
+## 33. Mond · tomoko_equall · 2026-12-06 00:42（北京时间）
 
 原帖 URL：https://mond.how/topics/nhatibvj215v10y/bmhz7i4d7bxvwqn
 
@@ -294,7 +305,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 ほんとだwwwwwwwwwwww
 
-## 33. Mond · tomoko_equall · 2026-12-06 00:02（北京时间）
+## 34. Mond · tomoko_equall · 2026-12-06 00:02（北京时间）
 
 原帖 URL：https://mond.how/topics/fjmw6n1s3ye5xlf/whn93vn2qwc23jx
 
@@ -302,7 +313,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 わかるwww同担なら尚更わかるよね。今あの人に向けてレスしたんだろうなみたいな。
 
-## 34. Mond · tomoko_equall · 2026-12-05 23:59（北京时间）
+## 35. Mond · tomoko_equall · 2026-12-05 23:59（北京时间）
 
 原帖 URL：https://mond.how/topics/3malk2rysmyjgl4/ataojs7fcwccswl
 
@@ -310,7 +321,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 SNSバズるとかは知らないけど個撮写真とかこの子との楽しそうだなとか冨田も蟹沢も全然あるけどね、どっちも女の子だけど。
 
-## 35. Mond · tomoko_equall · 2026-12-05 23:22（北京时间）
+## 36. Mond · tomoko_equall · 2026-12-05 23:22（北京时间）
 
 原帖 URL：https://mond.how/topics/5j51dxeps0zetsu/rlyrrzq5mym1tsc
 
@@ -318,7 +329,7 @@ SNSバズるとかは知らないけど個撮写真とかこの子との楽し�
 
 大体書くと特定されるからこんなところに書かないよ
 
-## 36. Mond · tomoko_equall · 2026-12-05 23:19（北京时间）
+## 37. Mond · tomoko_equall · 2026-12-05 23:19（北京时间）
 
 原帖 URL：https://mond.how/topics/279o3vzh7tu7vx6/yfovijs3deqvbe4
 
@@ -326,7 +337,7 @@ SNSバズるとかは知らないけど個撮写真とかこの子との楽し�
 
 無理に好きになる必要ないんじゃない？グループ全員を好きでいたいって気持ちは良いことじゃん。それで好きになれないメンバーネガキャンし始めたらキモいけど。
 
-## 37. Mond · tomoko_equall · 2026-12-05 23:15（北京时间）
+## 38. Mond · tomoko_equall · 2026-12-05 23:15（北京时间）
 
 原帖 URL：https://mond.how/topics/iaj2gmjjoet4w5h/tonomeimnegnfiw
 
@@ -334,7 +345,7 @@ SNSで声が大きいオタクは嫌われますよね。最近だと、なか�
 
 正確に言えば認知があってSNSで声が大きい(ネガディブな発言をする)オタクは好かれることはないかな。多分そいつは認知すらないから好かれるとか嫌われる以前の問題だと思う。空気。
 
-## 38. Mond · tomoko_equall · 2026-12-05 23:14（北京时间）
+## 39. Mond · tomoko_equall · 2026-12-05 23:14（北京时间）
 
 原帖 URL：https://mond.how/topics/da75zl5jsoafv9v/04gkkb922e4bw2k
 
@@ -348,7 +359,7 @@ SNSで声が大きいオタクは嫌われますよね。最近だと、なか�
 
 眩しい
 
-## 39. Mond · tomoko_equall · 2026-12-05 22:01（北京时间）
+## 40. Mond · tomoko_equall · 2026-12-05 22:01（北京时间）
 
 原帖 URL：https://mond.how/topics/6vc556kly0cs9pn/p4huboq3pwfy76q
 
@@ -356,7 +367,7 @@ SNSで声が大きいオタクは嫌われますよね。最近だと、なか�
 
 全然そういうのあるよね。だから自分は推されてます特別扱いされてますみたいなオタク見るたびにこの人他の人がもっと良い対応されてるの知らないんだろうな世界狭くて幸せ者だなって思う。
 
-## 40. Mond · tomoko_equall · 2026-12-05 21:58（北京时间）
+## 41. Mond · tomoko_equall · 2026-12-05 21:58（北京时间）
 
 原帖 URL：https://mond.how/topics/rvgkcdy0yp230xs/zfh2cmn4yheofz6
 
@@ -370,7 +381,7 @@ SNSで声が大きいオタクは嫌われますよね。最近だと、なか�
 
 私は永田男嫌い説疑ってるよwもちろん距離感間違えてたり俺おもろいやろみたいな痛いオタクは苦手だと思うけど
 
-## 41. Mond · tomoko_equall · 2026-12-05 21:56（北京时间）
+## 42. Mond · tomoko_equall · 2026-12-05 21:56（北京时间）
 
 原帖 URL：https://mond.how/topics/gyxjxzcwyexke9r/pr0bdp9fc3b9s9h
 
@@ -378,7 +389,7 @@ SNSで声が大きいオタクは嫌われますよね。最近だと、なか�
 
 私の周りにいるのは市原、大西、高橋。
 
-## 42. Mond · tomoko_equall · 2026-12-05 21:25（北京时间）
+## 43. Mond · tomoko_equall · 2026-12-05 21:25（北京时间）
 
 原帖 URL：https://mond.how/topics/cxjk9fsefxz1tj9/wy5mok1nnh1dinq
 
@@ -386,7 +397,7 @@ SNSで声が大きいオタクは嫌われますよね。最近だと、なか�
 
 女は蟹沢、男は尾木
 
-## 43. Mond · tomoko_equall · 2026-12-05 21:24（北京时间）
+## 44. Mond · tomoko_equall · 2026-12-05 21:24（北京时间）
 
 原帖 URL：https://mond.how/topics/3lumgr8odvbs0it/jf6mjn8gtqbgzw2
 
@@ -394,7 +405,7 @@ SNSで声が大きいオタクは嫌われますよね。最近だと、なか�
 
 可愛いって色んな意味があるよね、楽しそうにしてるのもオタクからしたら可愛いし、良い表情してるのも可愛いし、盛れてるのも可愛いし、どっちなんだろうどっちもあり得そうだよね(答えになって無し)
 
-## 44. Mond · tomoko_equall · 2026-12-05 21:11（北京时间）
+## 45. Mond · tomoko_equall · 2026-12-05 21:11（北京时间）
 
 原帖 URL：https://mond.how/topics/li50mjeg0z8hcgj/b3s2kviaf8xzl5w
 
@@ -406,7 +417,7 @@ SNSで声が大きいオタクは嫌われますよね。最近だと、なか�
 
 知らないけど大切に幸せにしてくれると思うよ
 
-## 45. Mond · tomoko_equall · 2026-12-05 21:08（北京时间）
+## 46. Mond · tomoko_equall · 2026-12-05 21:08（北京时间）
 
 原帖 URL：https://mond.how/topics/u8d6om04suztux7/exihynmg7nlbqs8
 
@@ -425,7 +436,7 @@ SNSで声が大きいオタクは嫌われますよね。最近だと、なか�
 
 それくらいで推し変するなよwってのは置いといて大好きなぶん見せつけられたら萎える気持ちもわかるよーでもやっぱそれで推し変できるならきっと貴方と合うアイドルが他にいるよ
 
-## 46. Mond · tomoko_equall · 2026-12-05 20:43（北京时间）
+## 47. Mond · tomoko_equall · 2026-12-05 20:43（北京时间）
 
 原帖 URL：https://mond.how/topics/wncm4wypkvf5tos/gr1ckrmn9kev9o4
 
@@ -433,7 +444,7 @@ SNSで声が大きいオタクは嫌われますよね。最近だと、なか�
 
 シンプルに後者は(オタク側が)SNSで表に出してないだけあとは小規模だったり鍵垢だったり でも対面イベとかサイン会とかのリアクションで分かるよね
 
-## 47. Mond · tomoko_equall · 2026-12-05 20:28（北京时间）
+## 48. Mond · tomoko_equall · 2026-12-05 20:28（北京时间）
 
 原帖 URL：https://mond.how/topics/cjaor3yd4ywjcys/w38rzxpfurtk6bn
 
@@ -441,7 +452,7 @@ SNSで声が大きいオタクは嫌われますよね。最近だと、なか�
 
 書きたくなる気持ちもわかるよー嬉しいし脳汁ヤバいからねーでもそれ書いちゃうんだってメンバーが思うと今後使って貰いにくくなるかもしれないから難しいよねー
 
-## 48. Mond · tomoko_equall · 2026-12-05 20:26（北京时间）
+## 49. Mond · tomoko_equall · 2026-12-05 20:26（北京时间）
 
 原帖 URL：https://mond.how/topics/udo0k6h2tts5o12/0h98kpgbpq5bzo4
 
@@ -454,22 +465,10 @@ SNSで声が大きいオタクは嫌われますよね。最近だと、なか�
 
 オタクをありがたがってるオタクって一番ダサいよなw
 
-## 49. Mond · tomoko_equall · 2026-12-05 20:23（北京时间）
+## 50. Mond · tomoko_equall · 2026-12-05 20:23（北京时间）
 
 原帖 URL：https://mond.how/topics/tj14icuz6a83rwi/w6ybomuaizbbthh
 
 メンバーからしたらカメコってありがたいんですかね？そもそもカメラ構えてる状態でオタクの認識って出来るんでしょうか？
 
 ありがたいと思うよ！無料で自分を広めてくれる広告じゃん！カメラ構えてる状態での認識は(トロッコ目の前以外)ありません♫目線きてる""風""の写真ばかり載せてるカメコは自分を大きく見せたいだけの承認欲求カメコです♫
-
-## 50. Mond · tomoko_equall · 2026-12-05 15:15（北京时间）
-
-原帖 URL：https://mond.how/topics/2fpiwg08qpdtmdr/xv7qo7at5s84ked
-
-他界隈のオタクです。
-
-たぬき的なところでオキニと言われてるオタクが古参のオタクの悪口をたまに鍵パカで話してます。
-
-オキニってそんなに余裕がないものなんですか？
-
-私は表アカで他のオタクdisったり不満言ったりは絶対しないwwwあとXで他のオタクと喧嘩するのもそれダサくない？って思うwwww
