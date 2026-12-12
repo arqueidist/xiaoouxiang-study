@@ -82,3 +82,4 @@
 
 - 未经作者明确指令，禁止自动执行 `git commit`、`git checkout`、`git reset`、`git rebase`。 按上文同步远端数据时，同样遵守这条操作授权边界。
 - `H:\gachi\software\` 和 `H:\gachi\model\` 内供其他项目使用的本地依赖保持原地。在 `xiaoouxiang-study` 任务中，禁止清理、移动这些依赖或将其纳入 Git 跟踪。
+- Git 直连超时并改用 GitHub 连接器更新远端后，本地提交 SHA 和远端 SHA 可能不同，`origin/main` 也可能过期。下一次本地推送前先运行 `git fetch origin main`，核对双方提交和文件差异，保留远端新改动并安全对齐历史。若 fetch 仍失败，先通过连接器核对远端 main；禁止按旧引用直接推送或强推。
