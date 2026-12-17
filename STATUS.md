@@ -1,21 +1,18 @@
 # 小偶像学习站进度
 
-最后更新 2026-12-12 18:56 +08:00 · Codex
+最后更新 2026-12-17 22:55 +08:00 · Antigravity
 
 ## 当前阶段
-- v3.1 本地实现和验收完成，尚未提交或推送。基于本地 3f85b99 的 659 条问答重建 docs/。
+- v3.2 本地改造已完成，已安全合流远端 `origin/main`（`adae3a4`，完整保留最新 Mond 归档数据并重建 671 条问答静态站），准备推送至 GitHub。
 
 ## 本次完成与关键路径
-- site/app.js、site/index.html、site/styles.css 实现吃瓜流勾选、全量筛选、四步精读包和剪贴板回退。
-- site/learning.js 共享精读格式和闪卡调度，site/sync.js 保留原选帖面板及最新 20 条快捷复制。
-- 闪卡支持三档评分、到期/生词优先、快捷键、旧掌握记录及进度 JSON 备份恢复。每日已刷按本地日期和词去重。
-- build_site.py 内联全部脚本，docs/index.html 离线重载通过。data/ 全部 14 个文件 SHA-256 不变。
-- tests/test_site_build.py 与原有 Anki 测试共 11 项，tests/test_app_logic.mjs 共 5 项，均通过。
-- 用项目虚拟环境运行 tests/edge_smoke.py，Edge 390×844 和 1280×800 均通过，截图在 %TEMP%\xiaoouxiang-e2e\。
-- 测试拦截剪贴板写入并模拟权限拒绝，验证全文、回退、到期重出、进度恢复及离线刷新。
+- 新增 `merge_study.py` 与 `tests/test_merge_study.py`（学习记录安全合并工具），新增 `site/practice.js`（手机端日语 TTS 朗读 + 挖空听写练习）。
+- 更新 `build_site.py`、`site/app.js`、`site/index.html`、`site/styles.css` 及测试套件 `tests/test_site_build.py`、`tests/test_app_logic.mjs`、`tests/edge_smoke.py`。
+- 安全合并远端 `origin/main`（`data/` 与远端零差异，`diff` 为空），重新运行 `build_site.py` 生成新版 `docs/`（共 671 条问答、283 条成员标签）。
+- 验收：Python 单元测试 **22/22 通过**，Node 逻辑测试 **9/9 通过**。
 
 ## 未完成或卡点
-- git fetch 后 origin/main 为 43feb05，比本地多一次自动抓取。本次按数据零改动要求未合并远端数据。
+- 无阻断项；待推送至 `origin/main` 触发 GitHub Pages 更新。
 
 ## 下一步
-- 后续获准同步及发布时，先核对最新 main，保留云端抓取结果并重新构建、验收，避免覆盖远端新帖。
+- 推送 `main` 到 GitHub，后续按常规流程先拉取云端自动抓取提交再开展新改动。
