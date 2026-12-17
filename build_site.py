@@ -192,7 +192,7 @@ def pending_digest(mond, notes):
     return "\n".join(lines).rstrip() + "\n"
 
 
-def build():
+def build(*, update_digest=True):
     sources = read_json(SOURCES, {})
     enable_non_mond = False
     accounts = sources.get("mond", [])
@@ -221,7 +221,7 @@ def build():
             )
     digest = pending_digest(posts, indexed_notes)
     digest_path = DATA / "pending_digest.md"
-    if not digest_path.exists() or digest_path.read_text(encoding="utf-8") != digest:
+    if update_digest and (not digest_path.exists() or digest_path.read_text(encoding="utf-8") != digest):
         atomic_write(digest_path, digest)
     build_time = {"iso": built.isoformat(), "label": built.astimezone(CHINA).strftime("%Y-%m-%d %H:%M:%S（北京时间）")}
     active_groups = GROUPS if enable_non_mond else tuple(dict.fromkeys(post["group"] for post in feed))
@@ -232,7 +232,7 @@ def build():
                          ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     html = (SOURCE / "index.html").read_text(encoding="utf-8")
     css = (SOURCE / "styles.css").read_text(encoding="utf-8")
-    script = "\n".join((SOURCE / name).read_text(encoding="utf-8") for name in ("learning.js", "app.js", "sync.js"))
+    script = "\n".join((SOURCE / name).read_text(encoding="utf-8") for name in ("learning.js", "practice.js", "app.js", "sync.js"))
     html = html.replace("<!-- SITE_STYLES -->", css).replace("<!-- SITE_SCRIPT -->", script).replace("<!-- SITE_DATA -->", payload)
     manifest = {
         "name": "推し手帖 · 吃瓜与日语学习", "short_name": "推し手帖", "lang": "zh-CN",

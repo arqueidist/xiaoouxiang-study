@@ -284,3 +284,32 @@ blockquote { margin: 0; }
 .import-file { display: inline-block; cursor: pointer; padding: .5rem .8rem; border: 1px solid currentColor; border-radius: .6rem; }
 .import-file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 #import-preview, #import-local-bar { padding: .7rem; border: 1px solid #ddd; border-radius: .6rem; margin: .7rem 0; }
+
+/* Reading and dictation */
+.audio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; margin-block: .35rem; }
+.audio-controls button {
+  min-height: 40px; padding: .35rem .75rem; border: 0; border-radius: 2rem;
+  color: var(--primary); background: var(--soft); font-size: .875rem; font-weight: 650;
+}
+.audio-controls .speech-speed[aria-pressed="false"] { color: var(--muted); background: transparent; }
+.audio-status { color: var(--muted); font-size: .85rem; }
+.audio-status:empty, #dictation-result:empty { display: none; }
+#practice-modes { margin: .65rem 0; padding: .2rem; border-radius: 1rem; background: var(--soft); gap: .2rem; }
+#practice-modes button { flex: 1; border: none; border-radius: .8rem; }
+#practice-modes button[aria-pressed="false"] { background: transparent; }
+#flash-audio .audio-controls { justify-content: center; }
+#dictation { padding: .95rem; overflow-wrap: anywhere; }
+#dictation-quote { font-size: 1.2rem; line-height: 1.65; font-weight: 600; }
+#dictation-meaning { margin-block: .55rem; color: var(--muted); line-height: 1.5; }
+.answer-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .4rem; }
+.answer-row button { padding-inline: .6rem; }
+#dictation-input {
+  min-width: 0; width: 100%; font: inherit; font-size: 1rem; padding: .5rem;
+  border: 1px solid var(--line); border-radius: .65rem; background: var(--page); color: var(--text);
+}
+#dictation-result { margin-top: .65rem; padding: .65rem; border-radius: .65rem; color: var(--primary); background: var(--soft); }
+#dictation-result.miss { background: var(--yellow); color: var(--on-yellow); }
+@media (max-width: 360px) {
+  .answer-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #dictation-input { grid-column: 1 / -1; min-height: 44px; }
+}

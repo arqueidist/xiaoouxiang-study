@@ -83,8 +83,10 @@
           <article>
             <h2><span id="question-icon" class="qa">Q</span> <span id="question-label">提问</span></h2>
             <div id="question" class="original" lang="ja"></div>
+            <div id="question-audio"></div>
             <h2><span id="answer-icon" class="qa answer-icon">A</span> <span id="answer-label">回答</span></h2>
             <div id="answer" class="original" lang="ja"></div>
+            <div id="answer-audio"></div>
           </article>
           <footer class="post-footer">
             <button type="button" id="post-progress" class="secondary" aria-pressed="false">标为已读/已掌握</button>
@@ -120,6 +122,10 @@
           <span>总掌握率 <b id="flash-rate"></b></span>
         </div>
         <progress id="flash-progress" aria-label="总掌握率" max="100" value="0"></progress>
+        <div class="choices" id="practice-modes" role="group" aria-label="练习方式">
+          <button type="button" data-choice="flip">翻卡模式</button>
+          <button type="button" data-choice="dictate">挖空听写</button>
+        </div>
         <div class="choices" id="flash-modes" role="group" aria-label="复习范围">
           <button type="button" data-choice="due">仅刷今日到期 / 生词</button>
           <button type="button" data-choice="all">全部词卡</button>
@@ -132,6 +138,18 @@
             <span id="flash-hint" class="flash-hint">点按翻面</span>
             <span id="flash-back" hidden><span id="flash-reading" lang="ja"></span><span id="flash-meaning"></span></span>
           </button>
+          <div id="flash-audio"></div>
+          <form id="dictation" class="card" hidden>
+            <p id="dictation-quote" lang="ja"></p>
+            <p id="dictation-meaning"></p>
+            <div id="dictation-audio"></div>
+            <div class="answer-row">
+              <input id="dictation-input" lang="ja" aria-label="填写挖空词" placeholder="输入原词或假名" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="256">
+              <button type="submit" class="primary">核对</button>
+              <button type="button" class="secondary" id="reveal-answer">看答案</button>
+            </div>
+            <p id="dictation-result" role="status"></p>
+          </form>
           <div id="flash-examples" class="card examples" hidden></div>
           <div class="action-row" id="flash-grades" hidden>
             <button type="button" id="again" class="secondary" aria-keyshortcuts="1">不认识<small>10 分钟后重出</small></button>
@@ -160,6 +178,7 @@
       <button type="button" id="close-definition" aria-label="关闭词义">×</button>
     </div>
     <p id="definition-meaning"></p>
+    <div id="definition-audio"></div>
     <button type="button" id="definition-progress" class="secondary"></button>
   </aside>
 

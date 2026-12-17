@@ -71,3 +71,61 @@ test("backup roundtrip restores only flash data and rejects malformed or contrad
   assert.throws(() => decodeProgress('{"version":1,"cards":[],"remembered":[],"__proto__":{}}'));
   assert.throws(() => decodeProgress("broken"));
 });
+
+import practice from "../site/practice.js";
+
+test("dictation accepts word and kana, normalizes spaces, width, voiced kana and checks first difference", () => {
+  const term = { word: "ゴリ押し", reading: "ごりおし" };
+  for (const input of ["ゴリ押し", " ｺﾞﾘ　押し ", "ご りおし", "ゴリオシ"]) {
+    assert.equal(practice.checkAnswer(term, input).correct, true);
+  }
+  assert.equal(practice.checkAnswer(term, "ごりお").difference, 4);
+  assert.equal(practice.checkAnswer(term, "ごりえし").difference, 3);
+  assert.equal(practice.checkAnswer(term, "ごりおしし").difference, 5);
+  assert.deepEqual(practice.checkAnswer(term, "　"), { correct: false, difference: 0 });
+  assert.equal(practice.checkAnswer({word: "DD"}, "ｄＤ").correct, true);
+});
+
+test("cloze masks repeated literal occurrences, skips unusable quotes, preserves spoken original", () => {
+  const text = "Ａ＋とA+が好き";
+  assert.deepEqual(practice.makeCloze({ word: "A+", examples: [
+    null, {text: "A+！"}, {text: "AAが好き"}, {text}
+  ] }), { text, masked: "____と____が好き" });
+  assert.equal(practice.makeCloze({word: "降りる", examples: [{text: "昨日降りた"}]}), null);
+  assert.equal(practice.makeCloze({word: "降りる"}), null);
+});
+
+test("speech degrades on unsupported, missing, offline or broken voices", () => {
+  const messages = [];
+  for (const host of [{}, ...[() => [], () => [{lang: "en-US"}], () => [{lang: "ja-JP", localService: false}],
+    () => { throw Error("blocked"); }].map(getVoices => ({
+    speechSynthesis: { getVoices, speak: assert.fail }, navigator: {onLine: false},
+    SpeechSynthesisUtterance: class {}
+  }))]) {
+    practice.createSpeaker(host).speak("声", false, m => messages.push(m));
+  }
+  assert.equal(messages.length, 5);
+  assert.match(messages[0], /不支持/);
+  assert.match(messages[3], /离线/);
+  assert.match(messages[4], /无法/);
+});
+
+test("speech rechecks late voices, prefers local ja-JP, handles cancellation and playback errors", () => {
+  const voices = [], spoken = [], messages = [];
+  const speaker = practice.createSpeaker({
+    speechSynthesis: { getVoices: () => voices, speak: u => spoken.push(u), cancel: () => spoken.at(-1).onerror() },
+    SpeechSynthesisUtterance: class { constructor(text) { this.text = text; } }
+  });
+  const notify = m => messages.push(m);
+  speaker.speak("声", true, notify);
+  assert.match(messages.pop(), /日语语音/);
+  voices.push({lang: "ja"}, {lang: "ja-JP"}, {lang: "ja-JP", localService: true});
+  speaker.speak("声", true, notify);
+  speaker.speak("原句", false, notify);
+  assert.equal(spoken[0].voice, voices[2]);
+  assert.equal(spoken[0].lang, "ja-JP");
+  assert.deepEqual(spoken.map(u => [u.text, u.rate]), [["声", .8], ["原句", 1]]);
+  assert.equal(messages.length, 0);
+  spoken[1].onerror();
+  assert.match(messages.pop(), /失败/);
+});

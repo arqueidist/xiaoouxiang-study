@@ -130,6 +130,99 @@ if (typeof module !== "undefined" && module.exports) {
 
 "use strict";
 
+function normalizeAnswer(value) {
+  return (value || "").normalize("NFKC").replace(/\s+/gu, "").toLowerCase()
+    .replace(/[ァ-ヶ]/gu, c => String.fromCodePoint(c.codePointAt(0) - 96));
+}
+
+function checkAnswer(term, input) {
+  const answer = normalizeAnswer(input);
+  const choices = [term.word, term.reading].filter(Boolean).map(normalizeAnswer);
+  if (!answer) return { correct: false, difference: 0 };
+  if (choices.includes(answer)) return { correct: true, difference: 0 };
+  let prefix = 0;
+  for (const expected of choices) {
+    const chars = [...expected];
+    let i = 0;
+    for (const c of answer) {
+      if (c !== chars[i]) break;
+      i++;
+    }
+    prefix = Math.max(prefix, i);
+  }
+  return { correct: false, difference: prefix + 1 };
+}
+
+function makeCloze(term) {
+  // Only use quotes where the dictionary form fits the blank (no guessed inflections).
+  const word = term.word?.normalize("NFKC").trim();
+  if (!word || !Array.isArray(term.examples)) return null;
+  const pattern = new RegExp(word.replace(/[.*+?^$()|[\]\\]/g, "\\$&"), "giu");
+  for (const example of term.examples) {
+    const text = example?.text;
+    if (typeof text !== "string") continue;
+    const sentence = text.normalize("NFKC");
+    const masked = sentence.replace(pattern, "____");
+    if (masked !== sentence && /[\p{L}\p{N}]/u.test(sentence.replace(pattern, ""))) {
+      return { text, masked };
+    }
+  }
+  return null;
+}
+
+function japaneseVoice(voices, offline) {
+  const japanese = voices.filter(v => /^ja(?:[-_]|$)/i.test(v.lang) && (!offline || v.localService));
+  const exact = japanese.filter(v => /^ja[-_]jp$/i.test(v.lang));
+  const pool = exact.length ? exact : japanese;
+  return pool.find(v => v.localService) || pool[0];
+}
+
+function createSpeaker(host) {
+  let current;
+  function stop() {
+    if (!current) return;
+    current = null;
+    try { host.speechSynthesis.cancel(); } catch {}
+  }
+  function speak(text, slow, notify) {
+    stop();
+    try {
+      const synth = host.speechSynthesis;
+      if (!synth?.getVoices || !synth.speak || !host.SpeechSynthesisUtterance) {
+        return notify("此浏览器不支持朗读，仍可看例句练习。");
+      }
+      const offline = host.navigator?.onLine === false;
+      const voice = japaneseVoice(synth.getVoices(), offline);
+      if (!voice) return notify(offline ? "离线朗读需要安装本机日语语音。" :
+        "暂未找到日语语音，请稍后重试或在系统中安装日语语音。");
+      const utterance = new host.SpeechSynthesisUtterance(text);
+      utterance.lang = "ja-JP";
+      utterance.voice = voice;
+      utterance.rate = slow ? 0.8 : 1;
+      utterance.onend = () => { if (current === utterance) current = null; };
+      utterance.onerror = () => {
+        if (current !== utterance) return;
+        current = null;
+        notify("朗读失败，请检查日语语音包或网络后重试。");
+      };
+      current = utterance;
+      synth.speak(utterance);
+    } catch {
+      current = null;
+      notify("暂时无法朗读，请检查浏览器和系统语音设置。");
+    }
+  }
+  // Some engines populate voices asynchronously. Refresh the list on each tap.
+  try { host.speechSynthesis?.getVoices(); } catch {}
+  return { speak, stop };
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { normalizeAnswer, checkAnswer, makeCloze, japaneseVoice, createSpeaker };
+}
+
+"use strict";
+
 const byId = id => document.getElementById(id);
 const payload = JSON.parse(byId("site-data").textContent);
 const { posts, update } = payload;
@@ -276,6 +369,33 @@ function button(label, handler, className = "") {
   return control;
 }
 
+const speaker = createSpeaker(window);
+let slowSpeech = false;
+window.addEventListener("pagehide", speaker.stop);
+
+function showSpeed(control) {
+  control.textContent = slowSpeech ? "0.8x 慢速" : "1.0x 常速";
+  control.setAttribute("aria-pressed", slowSpeech);
+}
+
+function audioControls(text, label = "朗读") {
+  const row = element("div", "audio-controls");
+  const status = element("span", "audio-status");
+  status.setAttribute("role", "status");
+  const play = button("▶ " + label, () => {
+    status.textContent = "";
+    speaker.speak(text, slowSpeech, message => { status.textContent = message; });
+  }, "listen");
+  const speed = button("", () => {
+    slowSpeech = !slowSpeech;
+    document.querySelectorAll(".speech-speed").forEach(showSpeed);
+  }, "speech-speed");
+  speed.setAttribute("aria-label", "慢速朗读");
+  showSpeed(speed);
+  row.append(play, speed, status);
+  return row;
+}
+
 function setSource(link, source) {
   try {
     const url = new URL(source);
@@ -325,6 +445,7 @@ function noteDetails(post) {
 
 function showTab(id) {
   if (id === activeTab) return;
+  speaker.stop();
   tabScroll.set(activeTab, window.scrollY);
   closeDefinition();
   if (id === "reader" && studyDirty) filterPosts({ preferred: activePost && learningUrl(activePost) });
@@ -512,6 +633,7 @@ function gossipCard(post) {
     renderOriginal(snippet, post.snippet, highlights.snippet);
     article.append(snippet);
   }
+  article.append(audioControls([post.title, post.snippet].filter(Boolean).join("\n")));
   const footer = element("footer", "post-footer");
   const star = button("", () => toggleFavorite(post, star), "secondary");
   updateStar(star, post);
@@ -675,6 +797,7 @@ function showDefinition(term, trigger) {
   byId("definition-word").textContent = term.word;
   byId("definition-reading").textContent = term.reading;
   byId("definition-meaning").textContent = term.meaning;
+  byId("definition-audio").replaceChildren(audioControls(term.reading || term.word));
   updateDefinitionProgress();
   definition.hidden = false;
   if (trigger === document.activeElement) byId("close-definition").focus({ preventScroll: true });
@@ -754,6 +877,10 @@ function renderPost() {
   const highlights = activePost.highlights || {};
   renderOriginal(byId("question"), isGossip ? activePost.title : activePost.question, highlights[isGossip ? "title" : "question"]);
   renderOriginal(byId("answer"), isGossip ? activePost.snippet : activePost.answer, highlights[isGossip ? "snippet" : "answer"]);
+  for (const id of ["question", "answer"]) {
+    const text = byId(id).textContent;
+    byId(id + "-audio").replaceChildren(...(text ? [audioControls(text)] : []));
+  }
   const note = noteDetails(activePost);
   byId("reader-note")?.replaceChildren(...(note ? [note] : []));
   byId("post-link").hidden = !setSource(byId("post-link"), activePost.url);
@@ -829,6 +956,46 @@ document.addEventListener("pointerdown", event => {
   if (!definition.hidden && !definition.contains(event.target) && !event.target.closest(".word-hit")) closeDefinition();
 });
 
+let dictating = false;
+const answerInput = byId("dictation-input");
+const result = byId("dictation-result");
+
+function renderDictation(term) {
+  const quote = makeCloze(term);
+  byId("dictation-quote").textContent = quote.masked;
+  byId("dictation-meaning").textContent = term.meaning;
+  byId("dictation-audio").replaceChildren(audioControls(quote.text, "朗读原句"));
+  answerInput.value = "";
+  result.textContent = "";
+}
+
+function showAnswer(reveal) {
+  if (!dictating || !deck.length) return;
+  const term = deck[0];
+  const { correct, difference } = checkAnswer(term, answerInput.value);
+  if (!reveal && !correct && !difference) {
+    result.textContent = "请先输入原词或假名。";
+    return;
+  }
+  const hint = reveal ? "答案" : correct ? "答对了" : `从第 ${difference} 个字符起不同`;
+  result.textContent = `${hint} · ${term.word}（${term.reading}）`;
+  result.classList.toggle("miss", !reveal && !correct);
+  flipped = true;
+  byId("flash-grades").hidden = false;
+  answerInput.blur();
+}
+
+byId("dictation").addEventListener("submit", event => {
+  event.preventDefault();
+  showAnswer(false);
+});
+byId("reveal-answer").addEventListener("click", () => showAnswer(true));
+answerInput.addEventListener("input", () => {
+  result.textContent = "";
+  flipped = false;
+  byId("flash-grades").hidden = true;
+});
+
 function renderFlashSide() {
   const term = deck[0];
   byId("flash-card").setAttribute("aria-expanded", flipped);
@@ -837,7 +1004,6 @@ function renderFlashSide() {
   byId("flash-back").hidden = !flipped;
   byId("flash-examples").hidden = !flipped;
   byId("flash-grades").hidden = !flipped;
-  byId("next-interval").textContent = `${masteryDays(cards.get(term.word))} 天后`;
   if (!flipped) return;
   byId("flash-reading").textContent = term.reading;
   byId("flash-meaning").textContent = term.meaning;
@@ -846,7 +1012,7 @@ function renderFlashSide() {
     const figure = element("figure");
     const quote = element("blockquote", "", example.text);
     quote.lang = "ja";
-    figure.append(quote);
+    figure.append(quote, audioControls(example.text, "朗读原句"));
     const link = element("a", "", "查看原帖");
     link.target = "_blank";
     link.rel = "noopener noreferrer";
@@ -883,7 +1049,7 @@ function updateFlashStats() {
   for (const { due } of cards.values()) if (due > now) wake = Math.min(wake, due);
   refreshTimer = setTimeout(() => {
     if (activeTab !== "flashcards") return;
-    if (flipped) updateFlashStats();
+    if (flipped || (dictating && (answerInput.value || document.activeElement === answerInput))) updateFlashStats();
     else selectVocabGroup(vocabGroup);
   }, wake - now + 1);
 }
@@ -894,7 +1060,22 @@ function renderDeck() {
   byId("no-flash").hidden = Boolean(deck.length);
   byId("flash-grades").hidden = true;
   updateFlashStats();
-  if (deck.length) renderFlashSide();
+  speaker.stop();
+  byId("no-flash").textContent = dictating
+    ? "当前范围没有可挖空的原句。试试「全部词卡」或切回翻卡模式。"
+    : "当前没有待刷词卡。可以切换分类或选择「全部词卡」。";
+  if (!deck.length) return;
+  const term = deck[0];
+  byId("dictation").hidden = !dictating;
+  byId("flash-card").hidden = dictating;
+  byId("flash-audio").hidden = dictating;
+  byId("flash-examples").hidden = true;
+  byId("next-interval").textContent = `${masteryDays(cards.get(term.word))} 天后`;
+  if (dictating) renderDictation(term);
+  else {
+    byId("flash-audio").replaceChildren(audioControls(term.reading || term.word));
+    renderFlashSide();
+  }
 }
 
 function matchesGroup(term) {
@@ -904,7 +1085,9 @@ function matchesGroup(term) {
 
 function selectVocabGroup(group) {
   vocabGroup = group;
-  deck = reviewQueue(vocab.filter(matchesGroup), cards, remembered, Date.now(), flashMode === "all");
+  const terms = vocab.filter(term => matchesGroup(term) && (!dictating || makeCloze(term)));
+  deck = reviewQueue(terms, cards, remembered, Date.now(), flashMode === "all");
+  setChoices(byId("practice-modes"), dictating ? "dictate" : "flip");
   setChoices(byId("flash-modes"), flashMode);
   setChoices(byId("vocab-groups"), group);
   renderDeck();
@@ -942,7 +1125,7 @@ function advanceFlash(grade) {
   } else {
     selectVocabGroup(vocabGroup);
   }
-  if (deck.length) byId("flash-card").focus({ preventScroll: true });
+  if (deck.length) (dictating ? answerInput : byId("flash-card")).focus({ preventScroll: true });
   else byId("flash-modes").querySelector('[aria-pressed="true"]').focus();
 }
 
@@ -992,6 +1175,12 @@ function rebuildVocabControls() {
   for(const group of ["全部",...new Set(vocab.map(term=>term.category)),"未掌握"]) {const choice=button(group,()=>selectVocabGroup(group)); choice.dataset.choice=group; byId("vocab-groups").append(choice);}
 }
 rebuildVocabControls();
+for (const control of byId("practice-modes").children) {
+  control.addEventListener("click", () => {
+    dictating = control.dataset.choice === "dictate";
+    selectVocabGroup(vocabGroup);
+  });
+}
 byId("flash-card").addEventListener("click", () => {
   flipped = !flipped;
   renderFlashSide();
@@ -1009,7 +1198,7 @@ document.addEventListener("keydown", event => {
   if (activeTab !== "flashcards" || !deck.length || event.defaultPrevented || event.isComposing ||
       event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.isContentEditable ||
       event.target.closest("input, textarea, select, dialog, [role=textbox]") || byId("sync-sheet").open) return;
-  if (event.code === "Space" || event.key === " ") {
+  if (!dictating && !event.target.closest(".audio-controls") && (event.code === "Space" || event.key === " ")) {
     event.preventDefault();
     if (!event.repeat) byId("flash-card").click();
   } else if (flipped && ["1", "2", "3"].includes(event.key)) {

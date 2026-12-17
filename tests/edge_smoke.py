@@ -38,13 +38,22 @@ def check_viewport(browser, url, width, height):
         window.copied = text;
       }
     }});""")
+    # Capture requested audio without speaking through the user's speakers.
+    page.add_init_script("""window.spoken = [];
+      Object.defineProperty(window, 'speechSynthesis', {value: {
+        getVoices: () => window.noVoices ? [] : [{lang: 'ja-JP', localService: true}],
+        speak: u => spoken.push([u.text, u.lang, u.rate]), cancel: () => {}
+      }});
+      Object.defineProperty(window, 'SpeechSynthesisUtterance', {value: class {
+        constructor(text) { this.text = text; }
+      }});""")
     page.goto(url)
     loc = page.locator
     click = page.tap if mobile else page.click
 
     def check(name, screenshot=False):
         client, scroll = page.evaluate("() => [document.documentElement.clientWidth, document.documentElement.scrollWidth]")
-        assert client == width and scroll <= client + 2, (name, client, scroll)
+        assert client == width and scroll <= client, (name, client, scroll)
         assert not errors, errors
         if screenshot:
             if mobile:
@@ -63,6 +72,12 @@ def check_viewport(browser, url, width, height):
     originals = {p["url"]: p for p in payload["posts"]}
     feed = payload["feed"]
     assert len(originals) >= 659
+    click(".gossip-card .listen")
+    assert page.evaluate("spoken.at(-1)[1]") == "ja-JP"
+    click(".gossip-card .word-hit")
+    click("#definition-audio .listen")
+    assert page.evaluate("spoken.at(-1)[0]") == loc("#definition-reading").inner_text()
+    click("#close-definition")
     click("#toggle-selection")
     inputs = loc(".post-select")
     box = inputs.first.bounding_box()
@@ -106,6 +121,10 @@ def check_viewport(browser, url, width, height):
     check("quick-copy")
     click("#close-sync")
     click("#tab-flashcards")
+    click("#flash-audio .speech-speed")
+    click("#flash-audio .listen")
+    assert page.evaluate("spoken.at(-1)[2]") == 0.8
+    loc("#tab-flashcards").focus()
     for index, grade in enumerate(("again", "fuzzy", "remember")):
         assert not loc("#flash-grades").is_visible()
         if mobile:
@@ -113,6 +132,9 @@ def check_viewport(browser, url, width, height):
         else:
             page.keyboard.press("Space")
         assert loc("#flash-grades").is_visible()
+        if index == 0:
+            click("#flash-audio .listen")
+            assert page.evaluate("spoken.at(-1)[0]") == loc("#flash-reading").inner_text()
         check("answer", index == 0)
         if mobile:
             click("#" + grade)
@@ -161,6 +183,33 @@ def check_viewport(browser, url, width, height):
     page.keyboard.type("1 23")
     assert loc("#import-input").input_value() == "1 23" and state() == backup
     click("#close-sync")
+    click('#practice-modes [data-choice="dictate"]')
+    assert "____" in loc("#dictation-quote").inner_text()
+    assert not loc("#flash-card").is_visible() and not loc("#flash-grades").is_visible()
+    page.evaluate("window.noVoices = true")
+    click("#dictation-audio .listen")
+    assert "日语" in loc("#dictation-audio .audio-status").inner_text()
+    page.evaluate("window.noVoices = false")
+    click("#dictation-audio .listen")
+    sentence = page.evaluate("spoken.at(-1)[0]")
+    term = next(t for t in payload["vocab"] if t["meaning"] == loc("#dictation-meaning").inner_text()
+                and any(e["text"] == sentence for e in t["examples"]))
+    field = loc("#dictation-input")
+    field.fill("1 23")
+    field.press("Enter")
+    assert "不同" in loc("#dictation-result").inner_text() and state() == backup
+    check("dictation-miss", True)
+    field.fill("　" + term["reading"] + " ")
+    assert not loc("#flash-grades").is_visible()
+    click("#dictation button[type=submit]")
+    assert "答对了" in loc("#dictation-result").inner_text()
+    check("dictation", True)
+    click("#remember")
+    assert term["word"] in state()["remembered"] and field.input_value() == ""
+    click("#reveal-answer")
+    assert loc("#flash-grades").is_visible()
+    click('#practice-modes [data-choice="flip"]')
+    assert loc("#flash-card").is_visible() and not loc("#flash-grades").is_visible()
     legacy = payload["vocab"][0]["word"]
     page.evaluate("""([key, word]) => {
         localStorage.setItem('mond-notebook-vocab', JSON.stringify([word]));
@@ -174,7 +223,7 @@ def check_viewport(browser, url, width, height):
     assert legacy in state()["remembered"] and len(state()["remembered"]) == 2
     check("finished")
     context.close()
-    print(f"{width}x{height}: four tabs, two posts, fallback, SRS, restore, offline reload OK. "
+    print(f"{width}x{height}: four tabs, two posts, fallback, SRS, restore, offline reload, speech controls, dictation OK. "
           "No page/console errors or horizontal overflow.")
 
 

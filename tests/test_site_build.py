@@ -29,7 +29,7 @@ class SiteBuildTests(unittest.TestCase):
                 real_write(path, content)
 
             with patch.object(site, "OUTPUT", output), patch.object(site, "atomic_write", write_docs_only):
-                site.build()
+                site.build(update_digest=False)
             self.assertEqual(before, snapshot())
             sources = site.read_json(site.SOURCES, {})
             archive, _ = site.load_mond(sources["mond"])
@@ -37,7 +37,7 @@ class SiteBuildTests(unittest.TestCase):
             # Allow the scheduled crawler to append posts after the v3.1 baseline.
             self.assertGreaterEqual(len(expected), 659)
             script = "\n".join((site.SOURCE / name).read_text(encoding="utf8")
-                               for name in ("learning.js", "app.js", "sync.js"))
+                               for name in ("learning.js", "practice.js", "app.js", "sync.js"))
             css = (site.SOURCE / "styles.css").read_text(encoding="utf8")
             for directory in (output, site.OUTPUT):
                 with self.subTest(directory=directory):
