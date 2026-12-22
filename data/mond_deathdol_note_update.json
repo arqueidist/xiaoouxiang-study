@@ -1,11 +1,14 @@
 {
-  "latest_batch_at": "2026-12-20T16:39:20+00:00",
+  "latest_batch_at": "2026-12-22T18:37:39+00:00",
   "latest_batch_ids": [
-    "ls5rtmvnkd33s58"
+    "wr1ygkr0iqsxysc"
   ],
-  "updated_at": "2026-12-22T05:08:01+00:00",
-  "new_count": 0,
+  "updated_at": "2026-12-22T18:37:39+00:00",
+  "new_count": 1,
   "seen_ids": [
+    "wr1ygkr0iqsxysc",
+    "hpvhf5phr8219g0",
+    "hojtg9ohth1yoyr",
     "mkbwdb8n2sykxxt",
     "ag32ba5hqy6c48t",
     "eolyjzm003bt7o0",
@@ -202,9 +205,6 @@
     "e1nv2z2mdbz3le9",
     "1av5w2wintogrfi",
     "wth3ujeuuvw4eng",
-    "0s2etaug16e7n0q",
-    "og4cvbp3urf6l7h",
-    "k15nybesqkn2nzo",
-    "eks25x4icbbv3vc"
+    "0s2etaug16e7n0q"
   ]
 }
