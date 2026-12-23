@@ -213,10 +213,12 @@
   byId("sync-mond-count").textContent = `${posts.length} 条`;
   const copyPending = byId("copy-pending");
   if (copyPending) {
+    const panel = byId("export-panel");
     const range = byId("export-range"), from = byId("export-date-from"), to = byId("export-date-to");
     const source = byId("export-source");
     const list = byId("export-list"), fallback = byId("copy-fallback"), status = byId("copy-status");
     const selected = new Set();
+    let listDirty = true;
     const pendingByUrl = new Map();
     for (const post of posts) {
       if (!post.url) continue;
@@ -252,12 +254,7 @@
       if (range.value === "custom") return Boolean(item.day) && (!from.value || item.day >= from.value) && (!to.value || item.day <= to.value);
       return item.date >= Date.now() - Number(range.value) * 86400000 && item.date <= Date.now();
     };
-    const render = () => {
-      byId("export-custom-dates").hidden = range.value !== "custom";
-      pending = candidates.filter(item => notes.get(item.key)?.source !== "curated");
-      visible = pending.filter(item => inRange(item) && (!source?.value || item.account === source.value));
-      byId("export-summary").textContent = `📋 选帖导出（待精读 ${pending.length} 条）`;
-      for (const key of selected) if (notes.get(key)?.source === "curated") selected.delete(key);
+    const renderList = () => {
       const rows = document.createDocumentFragment();
       for (const item of visible) {
         const row = element("label", "export-item"), input = document.createElement("input");
@@ -275,7 +272,7 @@
         }
         if (item.date >= Date.now() - 7 * 86400000 && item.date <= Date.now()) meta.append(element("span", "export-badge export-badge-recent", "近7天"));
         if (notes.get(item.key)?.source === "api") meta.append(element("span", "export-badge", "已 AI 初译"));
-        for (const id of item.post.tags.slice(0, 3)) {
+        for (const id of (item.post.tags || []).slice(0, 3)) {
           const member = members.get(id);
           if (member) meta.append(element("span", "export-badge export-badge-member", member.name));
         }
@@ -285,16 +282,29 @@
       }
       if (!visible.length) rows.append(element("p", "empty", "这个范围内没有待精读帖子。"));
       list.replaceChildren(rows);
+      listDirty = false;
+    };
+    const render = () => {
+      byId("export-custom-dates").hidden = range.value !== "custom";
+      pending = candidates.filter(item => notes.get(item.key)?.source !== "curated");
+      visible = pending.filter(item => inRange(item) && (!source?.value || item.account === source.value));
+      byId("export-summary").textContent = `📋 选帖导出（待精读 ${pending.length} 条）`;
+      for (const key of selected) if (notes.get(key)?.source === "curated") selected.delete(key);
+      if (!panel || panel.open) renderList();
+      else listDirty = true;
       fallback.hidden = true; status.textContent = ""; refreshStatus();
     };
     const choose = (items, clearAll = false) => {
       if (clearAll) selected.clear();
       else for (const item of visible) selected.delete(item.key);
       for (const item of items) selected.add(item.key);
-      list.querySelectorAll("input[type=checkbox]").forEach(input => { input.checked = selected.has(input.dataset.key); });
+      if (!listDirty) {
+        list.querySelectorAll("input[type=checkbox]").forEach(input => { input.checked = selected.has(input.dataset.key); });
+      }
       fallback.hidden = true; status.textContent = ""; refreshStatus();
     };
     if (!candidates.some(item => inRange(item) && notes.get(item.key)?.source !== "curated")) range.value = "all";
+    panel?.addEventListener("toggle", () => { if (panel.open && listDirty) renderList(); });
     [range, from, to, source].forEach(control => control?.addEventListener("change", render));
     [20, 50, 100].forEach(n => byId(`export-select-${n}`).addEventListener("click", () => choose(visible.slice(0, n))));
     byId("export-select-all").addEventListener("click", () => choose(visible));

@@ -18,18 +18,7 @@ ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "site"
 OUTPUT = ROOT / "docs"
 SENTENCE = re.compile(r"[^。！？!?\n]+[。！？!?]*")
-WORD_VARIANTS = {
-    "リンク": ["LINK"],
-    "当たり障りの無い": ["当たり障りのない"],
-    "降りる": ["降りた", "降りて"],
-    "積む": ["積んだ", "積んで", "積まない"],
-    "調子に乗る": ["調子に乗って", "調子に乗った"],
-    "蔑ろにする": ["蔑ろにされる", "蔑ろにしすぎ", "蔑ろにして", "蔑ろにした"],
-    "イキる": ["イキって", "イキった"],
-    "物申す": ["物申して", "物申した"],
-    "全握 / 個握": ["全握", "個握"],
-    "ひらがな": ["ひなた坂46"],
-}
+WORD_VARIANTS = json.loads((SOURCE / "word_variants.json").read_text(encoding="utf-8"))
 MEMBER_PATTERNS = {
     # The shortest nicknames need context to avoid words such as ももか and もったいない.
     "もも": r"もも(?=[\s、。！？!?,・／/）)]|$|ちゃん|さん|推し|[がはをにのも](?![ぁ-ゖ]))",
@@ -58,8 +47,16 @@ def member_patterns(groups):
 
 
 def vocabulary_pattern(vocab):
-    variants = [(term, i) for i, entry in enumerate(vocab)
-                for term in [entry["word"], *WORD_VARIANTS.get(entry["word"], [])]]
+    variants = []
+    for i, entry in enumerate(vocab):
+        word = entry["word"]
+        forms = dict.fromkeys([
+            word,
+            *(part.strip() for part in word.split(" / ") if part.strip()),
+            *WORD_VARIANTS.get(word, []),
+        ])
+        for term in forms:
+            variants.append((term, i))
     variants.sort(key=lambda item: len(item[0]), reverse=True)
     lookup = {f"term{i}": index for i, (_, index) in enumerate(variants)}
     pattern = re.compile("|".join(
@@ -211,21 +208,33 @@ def build(*, update_digest=True):
     built = datetime.now(timezone.utc).replace(microsecond=0)
     notes = read_json(NOTES, {})
     indexed_notes = notes_by_url(notes)
+    posts_by_url = {post_url(post["url"]): post for post in posts if post.get("url")}
+    compact_feed = []
     for post in feed:
-        note = indexed_notes.get(post_url(post["url"])) if post["url"] else None
+        key = post_url(post["url"]) if post.get("url") else ""
+        note = indexed_notes.get(key) if key else None
+        original = posts_by_url.get(key) if key else None
+        has_highlights = bool(original["highlights"]) if original is not None else bool(post["highlights"])
         if note is not None and note.get("source") == "curated":
             post["auto_study"] = post["group"] == SASHIHARA_GROUP and (note["study_worthy"] is True)
         else:
             post["auto_study"] = post["group"] == SASHIHARA_GROUP and (
-                bool(post["highlights"]) or (note is not None and note["study_worthy"] is True)
+                has_highlights or (note is not None and note["study_worthy"] is True)
             )
+        if original is not None and post.get("source_type") == "Mond":
+            slim = {k: v for k, v in post.items() if k not in ("title", "snippet", "highlights", "tags", "has_member")}
+            slim["post_id"] = original["id"]
+            compact_feed.append(slim)
+        else:
+            compact_feed.append(post)
     digest = pending_digest(posts, indexed_notes)
     digest_path = DATA / "pending_digest.md"
     if update_digest and (not digest_path.exists() or digest_path.read_text(encoding="utf-8") != digest):
         atomic_write(digest_path, digest)
     build_time = {"iso": built.isoformat(), "label": built.astimezone(CHINA).strftime("%Y-%m-%d %H:%M:%S（北京时间）")}
     active_groups = GROUPS if enable_non_mond else tuple(dict.fromkeys(post["group"] for post in feed))
-    payload = json.dumps({"posts": posts, "feed": feed, "feed_groups": active_groups, "groups": groups, "vocab": vocab,
+    payload = json.dumps({"posts": posts, "feed": compact_feed, "feed_groups": active_groups, "groups": groups, "vocab": vocab,
+                          "word_variants": WORD_VARIANTS,
                           "update": update, "build_time": build_time, "notes": notes,
                           "mond_accounts": mond_accounts,
                           "enable_non_mond_feeds": enable_non_mond},
@@ -243,7 +252,7 @@ def build(*, update_digest=True):
     }
     files = {"index.html": html,
              "manifest.json": json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-             "styles.css": css, "app.js": script, ".nojekyll": ""}
+             ".nojekyll": ""}
     worker = (SOURCE / "sw.js").read_text(encoding="utf-8")
     icons = {f"icon-{size}.png": png_icon(size) for size in (192, 512)}
     revision = hashlib.sha256("\0".join([worker, *files.values()]).encode("utf-8"))
@@ -252,6 +261,8 @@ def build(*, update_digest=True):
     files["sw.js"] = worker.replace("__REVISION__", revision.hexdigest()[:12])
 
     OUTPUT.mkdir(exist_ok=True)
+    for stale in ("styles.css", "app.js"):
+        (OUTPUT / stale).unlink(missing_ok=True)
     for name, content in files.items():
         write_text(name, content)
     for name, content in icons.items():

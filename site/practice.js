@@ -1,13 +1,83 @@
 "use strict";
 
+let defaultWordVariants = {};
+
+function setWordVariants(variants) {
+  defaultWordVariants = variants && typeof variants === "object" ? variants : {};
+}
+
 function normalizeAnswer(value) {
   return (value || "").normalize("NFKC").replace(/\s+/gu, "").toLowerCase()
     .replace(/[ァ-ヶ]/gu, c => String.fromCodePoint(c.codePointAt(0) - 96));
 }
 
-function checkAnswer(term, input) {
+function splitParts(value) {
+  if (typeof value !== "string") return [];
+  const normalized = value.normalize("NFKC").trim();
+  if (!normalized) return [];
+  const parts = normalized.split(/\s*(?:\/|・)\s*/).map(s => s.trim()).filter(Boolean);
+  return [...new Set([normalized, ...parts])];
+}
+
+function termForms(term, variantsMap = defaultWordVariants) {
+  if (!term || typeof term !== "object") return [];
+  const rawWord = typeof term.word === "string" ? term.word : "";
+  const normalized = rawWord.normalize("NFKC").trim();
+  const forms = new Set(splitParts(rawWord));
+  const sources = [
+    variantsMap?.[rawWord],
+    variantsMap?.[normalized],
+    term.variants,
+  ];
+  for (const list of sources) {
+    if (!Array.isArray(list)) continue;
+    for (const item of list) {
+      if (typeof item === "string" && item.trim()) forms.add(item.normalize("NFKC").trim());
+    }
+  }
+  return [...forms].sort((a, b) => b.length - a.length);
+}
+
+function escapeFormPattern(form) {
+  const escaped = form.replace(/[.*+?^$()|[\]\\]/g, "\\$&");
+  if (/^[A-Za-z0-9]+$/.test(form)) return `(?<![A-Za-z0-9_])${escaped}(?![A-Za-z0-9_])`;
+  return escaped;
+}
+
+function inflectedReadings(term, forms) {
+  const baseWords = splitParts(term?.word).map(normalizeAnswer);
+  const baseReadings = splitParts(term?.reading).map(normalizeAnswer);
+  const results = [];
+  if (!baseWords.length || !baseReadings.length) return results;
+  for (const w of baseWords) {
+    for (const r of baseReadings) {
+      let suffixLen = 0;
+      while (suffixLen < w.length && suffixLen < r.length && w[w.length - 1 - suffixLen] === r[r.length - 1 - suffixLen]) {
+        suffixLen++;
+      }
+      const wordStem = w.slice(0, w.length - suffixLen);
+      const readingStem = r.slice(0, r.length - suffixLen);
+      if (!wordStem || !readingStem || wordStem === readingStem) continue;
+      for (const form of forms) {
+        const nf = normalizeAnswer(form);
+        if (nf.startsWith(wordStem)) {
+          results.push(readingStem + nf.slice(wordStem.length));
+        }
+      }
+    }
+  }
+  return results;
+}
+
+function checkAnswer(term, input, variantsMap = defaultWordVariants) {
   const answer = normalizeAnswer(input);
-  const choices = [term.word, term.reading].filter(Boolean).map(normalizeAnswer);
+  const forms = termForms(term, variantsMap);
+  const rawChoices = [
+    ...forms,
+    ...splitParts(term?.reading),
+    ...inflectedReadings(term, forms),
+  ];
+  const choices = [...new Set(rawChoices.filter(Boolean).map(normalizeAnswer))];
   if (!answer) return { correct: false, difference: 0 };
   if (choices.includes(answer)) return { correct: true, difference: 0 };
   let prefix = 0;
@@ -23,11 +93,10 @@ function checkAnswer(term, input) {
   return { correct: false, difference: prefix + 1 };
 }
 
-function makeCloze(term) {
-  // Only use quotes where the dictionary form fits the blank (no guessed inflections).
-  const word = term.word?.normalize("NFKC").trim();
-  if (!word || !Array.isArray(term.examples)) return null;
-  const pattern = new RegExp(word.replace(/[.*+?^$()|[\]\\]/g, "\\$&"), "giu");
+function makeCloze(term, variantsMap = defaultWordVariants) {
+  const forms = termForms(term, variantsMap);
+  if (!forms.length || !Array.isArray(term.examples)) return null;
+  const pattern = new RegExp(forms.map(escapeFormPattern).join("|"), "giu");
   for (const example of term.examples) {
     const text = example?.text;
     if (typeof text !== "string") continue;
@@ -88,5 +157,6 @@ function createSpeaker(host) {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { normalizeAnswer, checkAnswer, makeCloze, japaneseVoice, createSpeaker };
+  try { setWordVariants(require("./word_variants.json")); } catch {}
+  module.exports = { normalizeAnswer, checkAnswer, makeCloze, japaneseVoice, createSpeaker, setWordVariants, termForms };
 }

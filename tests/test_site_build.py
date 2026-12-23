@@ -53,4 +53,13 @@ class SiteBuildTests(unittest.TestCase):
                     self.assertFalse(payload["enable_non_mond_feeds"])
                     self.assertEqual({p["source_type"] for p in payload["feed"]}, {"Mond"})
                     self.assertLessEqual({p["url"] for p in payload["feed"]}, {p["url"] for p in archive})
-                    self.assertEqual((directory / "app.js").read_text(encoding="utf8"), script)
+                    self.assertEqual(payload["word_variants"], site.WORD_VARIANTS)
+                    post_ids = {p["id"] for p in payload["posts"]}
+                    linked_feed = [p for p in payload["feed"] if "post_id" in p]
+                    self.assertTrue(linked_feed)
+                    for item in linked_feed:
+                        self.assertIn(item["post_id"], post_ids)
+                        for redundant in ("title", "snippet", "highlights", "tags", "has_member"):
+                            self.assertNotIn(redundant, item)
+                    self.assertFalse((directory / "app.js").exists())
+                    self.assertFalse((directory / "styles.css").exists())

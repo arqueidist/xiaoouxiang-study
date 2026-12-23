@@ -3,19 +3,12 @@
 const byId = id => document.getElementById(id);
 const payload = JSON.parse(byId("site-data").textContent);
 const { posts, update } = payload;
+if (typeof setWordVariants === "function") setWordVariants(payload.word_variants || {});
 const baseData = { groups: payload.groups, vocab: payload.vocab, notes: payload.notes || {} };
 const groups = [], vocab = [], localKey = "mond-notebook-local-patches";
 let localPatches = [];
 try { const saved = JSON.parse(localStorage.getItem(localKey) || "[]"); if (Array.isArray(saved)) localPatches = saved; } catch {}
 const memberKey = value => value.normalize("NFKC").toLowerCase().replace(/ß/g,"ss").replace(/ς/g,"σ");
-function patchUrl(value) {
-  const url = new URL(value);
-  if (!["http:","https:"].includes(url.protocol) || url.username || url.password || /\s/.test(value)) throw Error("无效原帖 URL：" + value);
-  url.hash=""; url.pathname=url.pathname.replace(/\/+$/,"") || "/";
-  for (const key of [...url.searchParams.keys()]) if (/^(utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key);
-  const pairs=[...url.searchParams.entries()].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]<b[1]?-1:a[1]>b[1]?1:0);
-  url.search=new URLSearchParams(pairs).toString(); return url.href;
-}
 function findMember(group,name) {
   const key=memberKey(name), members=group?.members || [];
   let found=members.filter(m=>memberKey(m.name)===key);
@@ -42,7 +35,7 @@ function mergeOverlay(target,patch) {
     if (!member.recent_updates.some(x=>x.date===u.date && x.text===u.text)) member.recent_updates.push(u);
   }
   for (const [url,note] of Object.entries(patch.notes || {})) {
-    const key=patchUrl(url); for (const old of Object.keys(target.notes)) if (patchUrl(old)===key) delete target.notes[old];
+    const key=normalizeUrl(url); for (const old of Object.keys(target.notes)) if (normalizeUrl(old)===key) delete target.notes[old];
     target.notes[url]={zh_summary:note.zh_summary,gossip_point:note.gossip_point,study_worthy:note.study_worthy,source:"curated"};
   }
 }
@@ -50,21 +43,55 @@ function remainingPatch(patch) {
   const remain={vocab:[],profiles:[],notes:{}};
   remain.vocab=(patch.vocab || []).filter(v=>!baseData.vocab.some(x=>x.word===v.word.trim()));
   remain.profiles=(patch.profiles || []).filter(p=>{const g=baseData.groups.find(x=>x.name===p.group.trim()),m=findMember(g,p.name.trim()); return !m || !(m.recent_updates || []).some(u=>u.date===p.update.date.trim() && u.text===p.update.text.trim()) || (p.aliases || []).some(a=>!(m.aliases || []).includes(a.trim()));});
-  for (const [url,n] of Object.entries(patch.notes || {})) {const existing=Object.entries(baseData.notes).find(([u,v])=>patchUrl(u)===patchUrl(url) && v.source==="curated"); if (!existing || ["zh_summary","gossip_point","study_worthy"].some(k=>existing[1][k]!==n[k])) remain.notes[url]=n;}
+  for (const [url,n] of Object.entries(patch.notes || {})) {const existing=Object.entries(baseData.notes).find(([u,v])=>normalizeUrl(u)===normalizeUrl(url) && v.source==="curated"); if (!existing || ["zh_summary","gossip_point","study_worthy"].some(k=>existing[1][k]!==n[k])) remain.notes[url]=n;}
   return remain;
 }
 function saveLocal() { if(localPatches.length) localStorage.setItem(localKey,JSON.stringify(localPatches)); else localStorage.removeItem(localKey); }
 try {
   // A later local note supersedes an earlier one, even after the later note reaches the static build.
   const laterNotes=new Set();
-  for(let i=localPatches.length-1;i>=0;i--){const p=localPatches[i]; if(!p.notes) continue; for(const url of Object.keys(p.notes)){const key=patchUrl(url); if(laterNotes.has(key)) delete p.notes[url]; else laterNotes.add(key);}}
+  for(let i=localPatches.length-1;i>=0;i--){const p=localPatches[i]; if(!p.notes) continue; for(const url of Object.keys(p.notes)){const key=normalizeUrl(url); if(laterNotes.has(key)) delete p.notes[url]; else laterNotes.add(key);}}
   localPatches=localPatches.map(remainingPatch).filter(p=>p.vocab.length || p.profiles.length || Object.keys(p.notes).length); saveLocal();
 } catch {}
 const initialData=JSON.parse(JSON.stringify(baseData)); for(const patch of localPatches) mergeOverlay(initialData,patch);
 groups.push(...initialData.groups); vocab.push(...initialData.vocab);
 
+const postsById = new Map(posts.map(post => [post.id, post]));
+function clipWithHighlights(text, matches, limit) {
+  const chars = Array.from(text || "");
+  if (chars.length <= limit) return { text: text || "", highlights: matches || [] };
+  let cut = limit;
+  while (cut > 0 && /\s/.test(chars[cut - 1])) cut--;
+  const clipped = chars.slice(0, cut).join("") + "…";
+  const kept = (matches || []).filter(([, end]) => end <= cut);
+  return { text: clipped, highlights: kept };
+}
+function hydrateFeedPost(item) {
+  if (!item || typeof item !== "object") return item;
+  if (item.post_id && postsById.has(item.post_id)) {
+    const orig = postsById.get(item.post_id);
+    const useQuestion = Boolean(orig.question?.trim());
+    const titleSrc = useQuestion ? orig.question : orig.answer;
+    const titleHi = useQuestion ? orig.highlights?.question : orig.highlights?.answer;
+    const t = clipWithHighlights(titleSrc, titleHi, 120);
+    const s = useQuestion ? clipWithHighlights(orig.answer, orig.highlights?.answer, 180) : { text: "", highlights: [] };
+    const highlights = {};
+    if (t.highlights.length) highlights.title = t.highlights;
+    if (s.highlights.length) highlights.snippet = s.highlights;
+    return {
+      ...item,
+      url: item.url || orig.url,
+      title: t.text,
+      snippet: s.text,
+      tags: orig.tags || [],
+      has_member: Boolean(orig.has_member),
+      highlights,
+    };
+  }
+  return item;
+}
 const isFeedPost = post => post && typeof post.id === "string" && typeof post.title === "string" && typeof post.url === "string";
-const feed = Array.isArray(payload.feed) ? payload.feed.filter(post => isFeedPost(post) && post.source_type === "Mond") : [];
+const feed = Array.isArray(payload.feed) ? payload.feed.map(hydrateFeedPost).filter(post => isFeedPost(post) && post.source_type === "Mond") : [];
 const feedGroups = Array.isArray(payload.feed_groups) ? payload.feed_groups : [];
 const nonMondEnabled = false;
 const availableFeedGroups = [...new Set(feed.map(post => post.group).filter(Boolean))];
@@ -76,16 +103,16 @@ const defaultAutoStudy = new Set(feed.filter(post => post.auto_study).map(post =
 const vocabByWord = new Map(vocab.map(term => [term.word, term]));
 const PAGE_SIZE = 16;
 const members = new Map(groups.flatMap(group => group.members.map(member => [member.id, member])));
-const memberCounts = new Map([...members.keys()].map(id => [id, 0]));
-for (const post of posts) {
-  for (const tag of post.tags) memberCounts.set(tag, memberCounts.get(tag) + 1);
-}
+const memberCounts = countMemberTags(posts, members);
 const latestBatch = new Set(update.latest_batch_ids);
 const tabs = [...document.querySelectorAll(".tabs [role=tab]")];
 const membersOnly = byId("members-only");
 const memberFilter = byId("member-filter");
 const newOnly = byId("new-only");
 const unknownOnly = byId("unknown-only");
+const unreadOnly = byId("unread-only");
+const feedSearch = byId("feed-search");
+const readerSearch = byId("reader-search");
 const definition = byId("definition");
 
 let profileGroup = 0;
@@ -258,6 +285,8 @@ function openMember(id) {
   membersOnly.checked = true;
   memberFilter.value = id;
   newOnly.checked = false;
+  if (unreadOnly) unreadOnly.checked = false;
+  if (readerSearch) readerSearch.value = "";
   filterPosts();
   showTab("reader");
   window.scrollTo(0, 0);
@@ -270,6 +299,8 @@ function openOriginal(post) {
   memberFilter.value = "";
   newOnly.checked = false;
   if (unknownOnly) unknownOnly.checked = false;
+  if (unreadOnly) unreadOnly.checked = false;
+  if (readerSearch) readerSearch.value = "";
   filterPosts({ preferred: learningUrl(post) });
   showTab("reader");
   scrollToPost();
@@ -335,8 +366,10 @@ const selectionFallback = byId("selection-fallback");
 const selectionStatus = byId("selection-status");
 
 function matchingFeed() {
+  const query = feedSearch?.value || "";
   return feed.filter(post => (feedGroup === "全部" || post.group === feedGroup) &&
-    (feedSource === "全部" || post.source_name === feedSource));
+    (feedSource === "全部" || post.source_name === feedSource) &&
+    matchesSearchQuery(originalsByUrl.get(learningUrl(post)) || post, query, notes, members));
 }
 
 function updateSelection() {
@@ -432,8 +465,10 @@ function renderGossip(append = false) {
   const list = byId("gossip-list");
   if (append) list.append(...matches.slice(shownFeed - PAGE_SIZE, shownFeed).map(gossipCard));
   else list.replaceChildren(...matches.slice(0, shownFeed).map(gossipCard));
-  const message = feed.length ? "当前阵营和来源组合没有话题。" : "吃瓜流暂时没有可用话题，请稍后刷新。";
-  const allSources = feedGroup === "全部" && feedSource === "全部";
+  const hasQuery = Boolean(feedSearch?.value.trim());
+  const message = !feed.length ? "吃瓜流暂时没有可用话题，请稍后刷新。" :
+    hasQuery ? "没有匹配当前关键词的吃瓜话题。" : "当前阵营和来源组合没有话题。";
+  const allSources = feedGroup === "全部" && feedSource === "全部" && !hasQuery;
   if (byId("feed-empty")) {
     byId("feed-empty").hidden = Boolean(matches.length);
     byId("feed-empty-message").textContent = message;
@@ -474,16 +509,23 @@ byId("more-gossip").addEventListener("click", () => {
 function resetFeed() {
   feedGroup = "全部";
   feedSource = "全部";
+  if (feedSearch) feedSearch.value = "";
   shownFeed = PAGE_SIZE;
   renderGossip();
   if (!byId("feed-groups").hidden && byId("feed-groups").firstElementChild) {
     byId("feed-groups").firstElementChild.focus();
   } else if (!byId("feed-sources").hidden) {
     byId("feed-sources").firstElementChild?.focus();
+  } else if (feedSearch) {
+    feedSearch.focus();
   }
 }
 const resetFeedButton = byId("reset-feed");
 if (resetFeedButton) resetFeedButton.addEventListener("click", resetFeed);
+feedSearch?.addEventListener("input", () => {
+  shownFeed = PAGE_SIZE;
+  renderGossip();
+});
 
 function renderProfiles() {
   setChoices(byId("profile-groups"), profileGroup);
@@ -514,7 +556,7 @@ function renderProfiles() {
       }
       card.append(element("h3", "updates-heading", "近期更新"), list);
     }
-    const related = button(`查看她的相关生肉原帖（${memberCounts.get(member.id)} 条）`, () => openMember(member.id), "secondary");
+    const related = button(`查看她的相关生肉原帖（${memberCounts.get(member.id) || 0} 条）`, () => openMember(member.id), "secondary");
     card.append(related);
     return card;
   });
@@ -553,9 +595,12 @@ function filterPosts({ preferred = null } = {}) {
     (!newOnly.checked || latestBatch.has(postKey(post))));
   const saved = savedPosts();
   const sources = { all: [...saved, ...automaticStudy, ...mond], mond, auto: automaticStudy, saved };
+  const query = readerSearch?.value || "";
   const matching = sources[studySource].filter(post =>
     (!memberFilter.value || (post.tags || []).includes(memberFilter.value)) &&
-    (!unknownOnly?.checked || hasUnknownVocab(post)));
+    (!unknownOnly?.checked || hasUnknownVocab(post)) &&
+    (!unreadOnly?.checked || isPostUnread(post, read, legacyReadIds)) &&
+    matchesSearchQuery(post, query, notes, members));
   const dateKey = post => (post.published_at || post.created_at || "").slice(0, 19);
   filtered = [...new Map(matching.map(post => [learningUrl(post), post])).values()]
     .sort((a, b) => dateKey(b).localeCompare(dateKey(a)));
@@ -643,7 +688,7 @@ function renderPost() {
     element("span", "", activePost.created_at.slice(0, 10) || "日期不详")
   ];
   if (!isGossip) {
-    for (const tag of activePost.tags) meta.push(element("span", "name-tag", members.get(tag).name));
+    for (const name of resolveMemberNames(activePost.tags, members)) meta.push(element("span", "name-tag", name));
     if (latestBatch.has(postKey(activePost))) meta.push(element("span", "name-tag", "最近新增"));
   }
   byId("post-meta").replaceChildren(...meta);
@@ -690,10 +735,17 @@ byId("post-progress").addEventListener("click", () => {
   if (keys.some(key => read.has(key))) keys.forEach(key => read.delete(key));
   else read.add(keys[0]);
   saveProgress("read", read);
+  if (unreadOnly?.checked) {
+    filterPosts();
+    return;
+  }
   updatePostProgress();
 });
 for (const input of [membersOnly, memberFilter, newOnly]) input.addEventListener("change", filterPosts);
 unknownOnly?.addEventListener("change", filterPosts);
+unreadOnly?.addEventListener("change", filterPosts);
+readerSearch?.addEventListener("input", () => filterPosts());
+document.querySelector(".reader-filters")?.addEventListener("submit", event => event.preventDefault());
 for (const control of byId("study-sources").children) control.addEventListener("click", () => {
   studySource = control.dataset.choice;
   filterPosts();
@@ -993,13 +1045,13 @@ filterPosts();
 selectVocabGroup("全部");
 
 const patchBridge={
-  get patches(){return localPatches;}, groups,vocab,notes,feed,posts,url:patchUrl,findMember,
+  get patches(){return localPatches;}, groups,vocab,notes,feed,posts,url:normalizeUrl,findMember,
   add(patch){localPatches.push(patch); try{saveLocal();}catch(e){localPatches.pop(); throw Error("无法保存本机补丁，请检查浏览器存储权限或空间");} this.refresh();},
   clear(){localPatches=[]; saveLocal(); this.refresh();},
   refresh(){
     const next=JSON.parse(JSON.stringify(baseData)); for(const patch of localPatches) mergeOverlay(next,patch);
     groups.splice(0,groups.length,...next.groups); vocab.splice(0,vocab.length,...next.vocab); vocabByWord.clear(); vocab.forEach(v=>vocabByWord.set(v.word,v));
-    members.clear(); memberCounts.clear(); for(const g of groups) for(const m of g.members){members.set(m.id,m); memberCounts.set(m.id,0);} for(const p of posts) for(const tag of p.tags) if(memberCounts.has(tag)) memberCounts.set(tag,memberCounts.get(tag)+1);
+    members.clear(); memberCounts.clear(); for(const g of groups) for(const m of g.members){members.set(m.id,m);} for(const [id,count] of countMemberTags(posts,members)) memberCounts.set(id,count);
     notes.clear(); for(const [url,n] of Object.entries(next.notes)){const key=learningUrl({url}); if(!notes.has(key) || n.source==="curated") notes.set(key,n);}
     refreshStudyFlags();
     profileGroup=Math.min(profileGroup,groups.length-1); rebuildProfileControls(); rebuildVocabControls(); renderProfiles(); renderGossip(); filterPosts(); selectVocabGroup(vocabGroup); document.dispatchEvent(new Event("mond-patches-changed"));

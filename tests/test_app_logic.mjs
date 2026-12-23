@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import logic from "../site/learning.js";
 
-const { formatAnalysis, schedule, reviewQueue, flashStats, encodeProgress, decodeProgress, loadFlashProgress } = logic;
+const { normalizeUrl, learningUrl, formatAnalysis, schedule, reviewQueue, flashStats, encodeProgress, decodeProgress, loadFlashProgress, countMemberTags, resolveMemberNames, matchesSearchQuery, isPostUnread } = logic;
 const now = new Date(2026, 11, 12, 12).getTime();
 const day = 86400000;
 
@@ -91,8 +91,41 @@ test("cloze masks repeated literal occurrences, skips unusable quotes, preserves
   assert.deepEqual(practice.makeCloze({ word: "A+", examples: [
     null, {text: "A+！"}, {text: "AAが好き"}, {text}
   ] }), { text, masked: "____と____が好き" });
-  assert.equal(practice.makeCloze({word: "降りる", examples: [{text: "昨日降りた"}]}), null);
+  assert.equal(practice.makeCloze({word: "走る", examples: [{text: "昨日走った"}]}), null);
   assert.equal(practice.makeCloze({word: "降りる"}), null);
+});
+
+test("cloze and checkAnswer support inflected variants and compound words split by slash", () => {
+  const verb = { word: "降りる", reading: "おりる", examples: [{ text: "昨日降りたばかり" }] };
+  assert.deepEqual(practice.makeCloze(verb), { text: "昨日降りたばかり", masked: "昨日____ばかり" });
+  assert.equal(practice.checkAnswer(verb, "降りた").correct, true);
+  assert.equal(practice.checkAnswer(verb, "降りる").correct, true);
+  assert.equal(practice.checkAnswer(verb, "おりる").correct, true);
+
+  const compound = { word: "全握 / 個握", reading: "ぜんあく / こあく", examples: [{ text: "明日の個握に行く" }] };
+  assert.deepEqual(practice.makeCloze(compound), { text: "明日の個握に行く", masked: "明日の____に行く" });
+  assert.equal(practice.checkAnswer(compound, "個握").correct, true);
+  assert.equal(practice.checkAnswer(compound, "全握").correct, true);
+  assert.equal(practice.checkAnswer(compound, "こあく").correct, true);
+  assert.equal(practice.checkAnswer(compound, "全握 / 個握").correct, true);
+  assert.equal(practice.checkAnswer(compound, "ぜんあく").correct, true);
+
+  const latin = { word: "リンク", reading: "りんく", examples: [{ text: "LINKを貼った" }] };
+  assert.deepEqual(practice.makeCloze(latin), { text: "LINKを貼った", masked: "____を貼った" });
+  assert.equal(practice.checkAnswer(latin, "link").correct, true);
+});
+
+test("member tag helpers guard against unknown or missing member tags without NaN or crashes", () => {
+  const members = new Map([["m1", { id: "m1", name: "冨田菜々風" }]]);
+  const counts = countMemberTags([
+    { tags: ["m1", "unknown-id", "unknown-id"] },
+    { tags: null },
+    {},
+  ], members);
+  assert.equal(counts.get("m1"), 1);
+  assert.equal(counts.get("unknown-id"), 2);
+  assert.deepEqual(resolveMemberNames(["m1", "unknown-id", "", null], members), ["冨田菜々風"]);
+  assert.deepEqual(resolveMemberNames(undefined, members), []);
 });
 
 test("speech degrades on unsupported, missing, offline or broken voices", () => {
@@ -128,4 +161,47 @@ test("speech rechecks late voices, prefers local ja-JP, handles cancellation and
   assert.equal(messages.length, 0);
   spoken[1].onerror();
   assert.match(messages.pop(), /失败/);
+});
+
+test("unified URL normalization strips tracking params, sorts query pairs, and rejects invalid URLs", () => {
+  assert.equal(
+    normalizeUrl("https://mond.how/q/123/?b=2&utm_source=x&a=1&fbclid=y&gclid=z#top"),
+    "https://mond.how/q/123?a=1&b=2"
+  );
+  assert.equal(normalizeUrl("https://mond.how///"), "https://mond.how/");
+  assert.equal(
+    normalizeUrl("https://mond.how/q?k=2&k=1"),
+    "https://mond.how/q?k=1&k=2"
+  );
+  for (const bad of ["javascript:alert(1)", "https://user:pass@mond.how/q", "https://mond.how/q 1", "not-a-url"]) {
+    assert.throws(() => normalizeUrl(bad), /无效原帖 URL/);
+  }
+  assert.equal(learningUrl({ id: "fallback-id", url: "not-a-url" }), "fallback-id");
+  assert.equal(learningUrl({ id: "p1", url: "https://mond.how/q/1/?utm_medium=s#h" }), "https://mond.how/q/1");
+});
+
+test("matchesSearchQuery matches Japanese original, Chinese summary/gossip and member names; isPostUnread filters read posts", () => {
+  const members = new Map([["m1", { id: "m1", name: "冨田菜々風" }]]);
+  const post = {
+    id: "p1",
+    url: "https://mond.how/q/1",
+    question: "今日のライブ最高だった！",
+    answer: "センターのパフォーマンスが圧巻",
+    tags: ["m1"],
+  };
+  const notes = new Map([
+    [learningUrl(post), { zh_summary: "称赞今天演唱会舞台表现力", gossip_point: "讨论站位变化" }],
+  ]);
+  assert.equal(matchesSearchQuery(post, "", notes, members), true);
+  assert.equal(matchesSearchQuery(post, "ライブ", notes, members), true);
+  assert.equal(matchesSearchQuery(post, "演唱会", notes, members), true);
+  assert.equal(matchesSearchQuery(post, "站位变化", notes, members), true);
+  assert.equal(matchesSearchQuery(post, "冨田菜々風", notes, members), true);
+  assert.equal(matchesSearchQuery(post, "冨田 舞台", notes, members), true);
+  assert.equal(matchesSearchQuery(post, "不存在的词", notes, members), false);
+
+  const legacy = new Map([[learningUrl(post), "legacy-1"]]);
+  assert.equal(isPostUnread(post, new Set(), legacy), true);
+  assert.equal(isPostUnread(post, new Set(["p1"]), legacy), false);
+  assert.equal(isPostUnread(post, new Set(["legacy-1"]), legacy), false);
 });

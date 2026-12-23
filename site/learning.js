@@ -1,15 +1,30 @@
 "use strict";
 
+function normalizeUrl(value) {
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    throw Error("无效原帖 URL：" + value);
+  }
+  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || /\s/.test(value)) {
+    throw Error("无效原帖 URL：" + value);
+  }
+  url.hash = "";
+  url.pathname = url.pathname.replace(/\/+$/, "") || "/";
+  for (const key of [...url.searchParams.keys()]) {
+    if (/^(utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key);
+  }
+  const pairs = [...url.searchParams.entries()].sort((a, b) =>
+    a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0
+  );
+  url.search = new URLSearchParams(pairs).toString();
+  return url.href;
+}
+
 function learningUrl(post) {
   try {
-    const url = new URL(post.url);
-    url.hash = "";
-    url.pathname = url.pathname.replace(/\/+$/, "");
-    for (const key of [...url.searchParams.keys()]) {
-      if (/^(utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key);
-    }
-    url.searchParams.sort();
-    return url.href;
+    return normalizeUrl(post.url);
   } catch {
     return post.id || post.url;
   }
@@ -124,6 +139,50 @@ function loadFlashProgress(legacy, getItem) {
   }
 }
 
+function countMemberTags(posts, members) {
+  const counts = new Map([...members.keys()].map(id => [id, 0]));
+  for (const post of posts || []) {
+    for (const tag of post?.tags || []) {
+      counts.set(tag, (counts.get(tag) || 0) + 1);
+    }
+  }
+  return counts;
+}
+
+function resolveMemberNames(tags, members) {
+  const names = [];
+  for (const tag of tags || []) {
+    const name = members.get(tag)?.name;
+    if (name) names.push(name);
+  }
+  return names;
+}
+
+function matchesSearchQuery(post, query, notes, members) {
+  const normalized = String(query || "").trim().normalize("NFKC").toLowerCase();
+  if (!normalized) return true;
+  const terms = normalized.split(/\s+/).filter(Boolean);
+  if (!terms.length) return true;
+  const note = notes?.get(learningUrl(post));
+  const parts = [
+    post?.question,
+    post?.answer,
+    post?.title,
+    post?.snippet,
+    note?.zh_summary,
+    note?.gossip_point,
+    ...resolveMemberNames(post?.tags, members || new Map()),
+  ];
+  const haystack = parts.filter(Boolean).join("\n").normalize("NFKC").toLowerCase();
+  return terms.every(term => haystack.includes(term));
+}
+
+function isPostUnread(post, readSet, legacyReadIds) {
+  const key = learningUrl(post);
+  const keys = [post?.id || post?.url, legacyReadIds?.get(key)].filter(Boolean);
+  return !keys.some(k => readSet.has(k));
+}
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { formatAnalysis, schedule, reviewQueue, flashStats, encodeProgress, decodeProgress, loadFlashProgress };
+  module.exports = { normalizeUrl, learningUrl, formatAnalysis, schedule, reviewQueue, flashStats, encodeProgress, decodeProgress, loadFlashProgress, countMemberTags, resolveMemberNames, matchesSearchQuery, isPostUnread };
 }

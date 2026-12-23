@@ -21,17 +21,11 @@ DECK_ID = 1743065400122
 READING = "原帖精读"
 
 
-# Mirror the site's spelling/inflection list without importing its crawler stack.
+# Load the shared spelling/inflection list without importing the crawler stack.
+_VARIANTS_PATH = ROOT / "site" / "word_variants.json"
 VARIANTS = {
-    "リンク": ("LINK",),
-    "当たり障りの無い": ("当たり障りのない",),
-    "降りる": ("降りた", "降りて"),
-    "積む": ("積んだ", "積んで", "積まない"),
-    "調子に乗る": ("調子に乗って", "調子に乗った"),
-    "蔑ろにする": ("蔑ろにされる", "蔑ろにしすぎ", "蔑ろにして", "蔑ろにした"),
-    "イキる": ("イキって", "イキった"),
-    "物申す": ("物申して", "物申した"),
-    "ひらがな": ("ひなた坂46",),
+    word: tuple(forms)
+    for word, forms in json.loads(_VARIANTS_PATH.read_text(encoding="utf-8")).items()
 }
 
 

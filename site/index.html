@@ -31,6 +31,9 @@
         </div>
         <div id="feed-groups" class="choices filter-strip" role="group" aria-label="阵营"></div>
         <div id="feed-sources" class="choices filter-strip source-strip" role="group" aria-label="来源"></div>
+        <div class="search-box">
+          <input id="feed-search" type="search" placeholder="搜索日文原文、中文摘要/瓜点或成员名…" aria-label="搜索吃瓜内容" autocomplete="off">
+        </div>
         <p id="feed-status" class="reader-status" aria-live="polite">正在加载吃瓜话题…</p>
         <div id="gossip-list" class="gossip-list"></div>
         <div id="feed-empty" class="card empty" hidden>
@@ -67,6 +70,9 @@
           <button type="button" id="study-saved" data-choice="saved" aria-pressed="false">我收藏的帖子</button>
         </div>
         <form class="reader-filters card" aria-label="原帖筛选">
+          <div class="search-row">
+            <input id="reader-search" type="search" placeholder="搜索日文原文、中文摘要/瓜点或成员名…" aria-label="搜索学习内容" autocomplete="off">
+          </div>
           <div class="member-row">
             <select id="member-filter" aria-label="按成员筛选"></select>
             <button type="button" id="random" class="primary">随机抽一条</button>
@@ -76,6 +82,7 @@
             <label class="switch-row"><span>仅看最近新增 Mond<small id="batch-label"></small></span><input id="new-only" type="checkbox" role="switch"></label>
           </div>
           <label class="switch-row unknown-switch"><span>仅看含未掌握词</span><input id="unknown-only" type="checkbox" role="switch"></label>
+          <label class="switch-row unread-switch"><span>仅看未读</span><input id="unread-only" type="checkbox" role="switch"></label>
         </form>
         <p id="result-label" class="reader-status" aria-live="polite" tabindex="-1"></p>
         <div id="post-card" class="card post-card" hidden>
