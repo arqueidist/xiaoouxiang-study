@@ -343,7 +343,7 @@
     const vs="vocab" in p ? p.vocab : [], ps="profiles" in p ? p.profiles : [], ns="notes" in p ? p.notes : {};
     if(!Array.isArray(vs) || !Array.isArray(ps) || !ns || typeof ns!=="object" || Array.isArray(ns)) throw Error("vocab 和 profiles 须为数组，notes 须为对象");
     if(!vs.length && !ps.length && !Object.keys(ns).length) throw Error("补丁不能为空");
-    for(const v of vs){for(const f of ["word","reading","meaning","category"]) textField(v,f); if(!["饭圈黑话","SNS高频词"].includes(v.category.trim())) throw Error("无效 category："+v.category+"；仅允许饭圈黑话或 SNS高频词");}
+    for(const v of vs){validateVocabEntry(v);}
     const testGroups=JSON.parse(JSON.stringify(patchBridge.groups));
     for(const x of ps){const group=textField(x,"group"), name=textField(x,"name"), stamp=textField(x.update,"date"); textField(x.update,"text");
       if(!/^\d{4}-\d{2}-\d{2}$/.test(stamp) || stamp.startsWith("0000-") || !Number.isFinite(Date.parse(stamp)) || new Date(stamp).toISOString().slice(0,10)!==stamp) throw Error("update.date 必须是有效的 YYYY-MM-DD 日期");
@@ -368,9 +368,10 @@
   function showLocalBar(){byId("import-local-bar").hidden=!patchBridge.patches.length; byId("import-local-count").textContent=`当前有 ${patchBridge.patches.length} 批本机临时补丁。新词全文高亮和例句将在云端构建后生效。`;}
   function download(value){const blob=new Blob([JSON.stringify(value,null,2)],{type:"application/json"}), a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="patch.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
   function preview(p,multiple){
-    const lines=[], words=new Set(patchBridge.vocab.map(v=>v.word)), added=[]; let skipped=0;
-    for(const v of p.vocab || []) {const w=v.word.trim(); if(words.has(w)) skipped++; else {added.push(w); words.add(w);}}
-    lines.push(`词库：新增 ${added.length} 条、跳过已存在 ${skipped} 条${added.length ? "；新增："+added.join("、") : ""}`);
+    const lines=[], vocabCopy=JSON.parse(JSON.stringify(patchBridge.vocab)), added=[], updatedWords=[]; let skipped=0;
+    for(const v of p.vocab || []) {const status=mergeVocabEntry(vocabCopy, v); if(status==="added") added.push(v.word.trim()); else if(status==="updated") updatedWords.push(v.word.trim()); else skipped++;}
+    const extraUpdated=updatedWords.length ? `、补充例句/备注 ${updatedWords.length} 条` : "";
+    lines.push(`词库：新增 ${added.length} 条${extraUpdated}、跳过已存在 ${skipped} 条${added.length ? "；新增："+added.join("、") : ""}`);
     const gs=JSON.parse(JSON.stringify(patchBridge.groups)), updated=new Set(); let warning=false;
     for(const x of p.profiles || []) {let g=gs.find(g=>g.name===x.group.trim()); if(!g){g={name:x.group.trim(),members:[]};gs.push(g); warning=true;} let m=patchBridge.findMember(g,x.name.trim()); if(!m){m={name:x.name.trim(),aliases:[]};g.members.push(m);warning=true;} updated.add(g.name+"/"+m.name); m.aliases=[...new Set([...m.aliases,...(x.aliases||[]).map(a=>a.trim())])];}
     lines.push(`档案：更新 ${updated.size} 位成员${warning ? "；⚠️ 将新建成员/分组，请核对拼写" : ""}`);

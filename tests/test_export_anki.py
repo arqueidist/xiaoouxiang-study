@@ -223,6 +223,88 @@ class AnkiExportTests(unittest.TestCase):
         self.assertEqual(db.execute("SELECT count(*) FROM cards").fetchone()[0], len(rows))
         self.assertIn("## 饭圈黑话", dictionary.read_text(encoding="utf8"))
 
+    def test_subtitle_clip_vocab_examples_note_and_tags(self):
+        self.save("vocab", [
+            WORD,
+            {
+                "word": "ぶっちゃけ",
+                "reading": "ぶっちゃけ",
+                "meaning": "说白了、老实说",
+                "category": "口语表达",
+                "examples": [
+                    {"text": "ぶっちゃけめっちゃ緊張した！", "collection": "🎬 字幕摘录 · live_mc (04:12)", "url": ""}
+                ],
+                "note": "敬语→タメ口切换 / 说话人：冨田菜々風",
+            },
+        ])
+        cards = {key: (fields, labels, freq) for key, fields, labels, freq in exporter.collect_cards(self.data)}
+        # Existing Mond card remains 100% identical.
+        self.assertEqual(cards["word/積む"][1], "Mond 饭圈黑话 精修")
+        # Subtitle clip entry populates example, memo, and 字幕摘录 tag without Mond occurrences.
+        sub_fields, sub_tags, sub_freq = cards["word/ぶっちゃけ"]
+        self.assertEqual(sub_freq, 0)
+        self.assertEqual(sub_fields[2], "口语表达")
+        self.assertEqual(sub_fields[4], "ぶっちゃけめっちゃ緊張した！")
+        self.assertEqual(sub_fields[5], "敬语→タメ口切换 / 说话人：冨田菜々風\n🎬 字幕摘录 · live_mc (04:12)")
+        self.assertEqual(sub_tags, "字幕摘录 口语表达")
+
+        # Also verify category filtering & APKG export work for the new categories.
+        self.cli("--format", "apkg", "--category", "口语表达", "--output", self.root / "sub.apkg")
+        db = self.database(self.root / "sub.apkg")
+        row = db.execute("SELECT tags, flds FROM notes").fetchone()
+        self.assertIn("字幕摘录", row[0])
+        self.assertIn("口语表达", row[0])
+        self.assertIn("ぶっちゃけめっちゃ緊張した！", row[1])
+
+    def test_curated_mond_context_preserved_and_subtitle_url_retained(self):
+        sub_url = "https://www.bilibili.com/video/BV1xx411c7mD?t=75"
+        self.save("vocab", [
+            dict(
+                WORD,
+                examples=[{
+                    "text": "今回も積むしかない！",
+                    "collection": "🎬 字幕摘录 · live_mc (01:15)",
+                    "url": sub_url,
+                }],
+                note="字幕补充语气",
+            ),
+            {
+                "word": "やばい",
+                "reading": "やばい",
+                "meaning": "厉害",
+                "category": "SNS高频词",
+                "examples": [{
+                    "text": "これやばいくらい最高！",
+                    "collection": "🎬 字幕摘录 · sr (02:10)",
+                    "url": sub_url,
+                }],
+                "note": "口语强调",
+            },
+        ])
+        # Under --curated-only, non-curated subtitle clip must NOT overwrite curated Mond quote/context.
+        curated_cards = {k: (f, t) for k, f, t, _ in exporter.collect_cards(self.data, curated_only=True)}
+        self.assertEqual(set(curated_cards), {"word/積む"})
+        curated_fields, curated_tags = curated_cards["word/積む"]
+        self.assertIn("積む", curated_fields[4])
+        self.assertNotEqual(curated_fields[4], "今回も積むしかない！")
+        self.assertEqual(curated_fields[5], "译文\n舞台反差\n" + URL)
+        self.assertEqual(curated_tags, "Mond 饭圈黑话 精修")
+
+        # Under default export, curated Mond quote/explanation/URL AND subtitle excerpt/note/URL are ALL preserved.
+        all_cards = {k: (f, t) for k, f, t, _ in exporter.collect_cards(self.data, curated_only=False)}
+        tsumu_fields, tsumu_tags = all_cards["word/積む"]
+        self.assertNotEqual(tsumu_fields[4], "今回も積むしかない！")
+        for expected in ("译文", "舞台反差", URL, "字幕补充语气", "🎬 字幕摘录 · live_mc (01:15)", "今回も積むしかない！", sub_url):
+            self.assertIn(expected, tsumu_fields[5])
+        self.assertEqual(tsumu_tags, "Mond 饭圈黑话 字幕摘录 精修")
+
+        # Non-curated Mond match uses subtitle example while retaining subtitle URL AND Mond context/URL.
+        yabai_fields, yabai_tags = all_cards["word/やばい"]
+        self.assertEqual(yabai_fields[4], "これやばいくらい最高！")
+        for expected in ("口语强调", "🎬 字幕摘录 · sr (02:10)", sub_url, URL + "3"):
+            self.assertIn(expected, yabai_fields[5])
+        self.assertEqual(yabai_tags, "Mond SNS高频词 字幕摘录")
+
 
 if __name__ == "__main__":
     unittest.main()

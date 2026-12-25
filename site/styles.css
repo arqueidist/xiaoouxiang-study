@@ -226,14 +226,26 @@ select { width: 100%; }
 }
 #flash-word { font-size: clamp(1.7rem, 7vw, 2.7rem); font-weight: 750; }
 .flash-hint, #flash-reading { font-size: .9rem; color: var(--muted); }
-#flash-reading, #flash-meaning { display: block; }
+#flash-reading, #flash-meaning, .flash-note { display: block; }
 #flash-meaning { margin-top: .45rem; }
+.flash-note {
+  margin-top: .5rem;
+  padding: .35rem .65rem;
+  border-radius: .65rem;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.5;
+  text-align: left;
+  white-space: pre-wrap;
+}
 .examples { margin-top: .75rem; padding: .9rem 1rem; }
 .examples h2 { margin: 0; font-size: .95rem; }
 .examples p { margin-top: .65rem; color: var(--muted); font-size: .875rem; }
 .examples figure { margin: .65rem 0 0; padding-inline-start: .75rem; border-inline-start: 2px solid var(--line); }
 blockquote { margin: 0; }
 .examples figcaption { font-size: .875rem; }
+.examples figcaption.example-source { margin-top: .3rem; color: var(--muted); }
 .examples a { display: inline-block; padding-block: .5rem; }
 
 .bottom-bar { position: fixed; inset: auto 0 0; z-index: 2; border-top: 1px solid var(--line); background: var(--surface); padding: .35rem max(.6rem, env(safe-area-inset-right)) max(.35rem, env(safe-area-inset-bottom)) max(.6rem, env(safe-area-inset-left)); }

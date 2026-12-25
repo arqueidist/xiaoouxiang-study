@@ -104,8 +104,14 @@ def context(note, url):
     return "\n".join(filter(None, (clean(note.get("zh_summary")), clean(note.get("gossip_point")), url)))
 
 
-def tags(category, curated):
-    result = ["Mond", "_".join(category.split())]
+def tags(category, curated, *, subtitle=False, has_mond=True):
+    cat = "_".join(category.split())
+    if subtitle and not has_mond:
+        result = ["字幕摘录", cat]
+    else:
+        result = ["Mond", cat]
+        if subtitle:
+            result.append("字幕摘录")
     if curated:
         result.append("精修")
     return " ".join(result)
@@ -121,10 +127,26 @@ def vocabulary(directory):
             continue
         entry = words.setdefault(word, {})
         # Older entries may be incomplete. Prefer curated values on conflict.
-        for field in ("meaning", "category", "reading"):
+        for field in ("meaning", "category", "reading", "note"):
             value = clean(row.get(field))
             if value and (not entry.get(field) or row.get("source") == "curated"):
                 entry[field] = value
+        raw_examples = row.get("examples")
+        if isinstance(raw_examples, list):
+            stored = entry.setdefault("examples", [])
+            seen = {item["text"] for item in stored}
+            for item in raw_examples:
+                if not isinstance(item, dict):
+                    continue
+                text = clean(item.get("text"))
+                if not text or text in seen:
+                    continue
+                seen.add(text)
+                stored.append({
+                    "text": text,
+                    "collection": clean(item.get("collection")),
+                    "url": clean(item.get("url")),
+                })
         if row.get("source") == "curated":
             entry["curated"] = True
 
@@ -183,8 +205,61 @@ def collect_cards(directory, categories=(), curated_only=False, include_posts=Fa
                     example, memo = quote, context(note, url)
         if curated_only and not curated:
             continue
+        custom_examples = entry.get("examples") or []
+        subtitle_example = next(
+            (ex for ex in custom_examples if not ex.get("url") or "字幕" in ex.get("collection", "")),
+            None,
+        )
+        best_is_curated = bool(best and best[0])
+        entry_curated = bool(entry.get("curated"))
+        from_subtitle = False
+
+        def custom_meta(chosen, *, include_text=False):
+            return "\n".join(filter(None, (
+                entry.get("note", ""),
+                chosen.get("collection", ""),
+                chosen["text"] if include_text else "",
+                chosen.get("url", ""),
+            )))
+
+        if best is None:
+            if custom_examples:
+                chosen = subtitle_example or custom_examples[0]
+                example = chosen["text"]
+                memo = custom_meta(chosen)
+                from_subtitle = not chosen.get("url") or "字幕" in chosen.get("collection", "")
+            elif entry.get("note"):
+                memo = entry["note"]
+        elif curated_only:
+            # Retain the curated Mond example & context; only append subtitle context if the vocab entry itself is curated.
+            if entry_curated:
+                if subtitle_example is not None:
+                    memo = "\n".join(filter(None, (memo, custom_meta(subtitle_example, include_text=True))))
+                    from_subtitle = True
+                elif entry.get("note"):
+                    memo = "\n".join(filter(None, (memo, entry["note"])))
+        elif best_is_curated:
+            # Preserve curated Mond quotation, explanation, and URL while appending subtitle context & URL.
+            if subtitle_example is not None:
+                memo = "\n".join(filter(None, (memo, custom_meta(subtitle_example, include_text=True))))
+                from_subtitle = True
+            elif entry.get("note"):
+                memo = "\n".join(filter(None, (memo, entry["note"])))
+        else:
+            # Non-curated Mond match: prefer subtitle clip text while retaining both subtitle URL and Mond context.
+            if subtitle_example is not None:
+                example = subtitle_example["text"]
+                memo = "\n".join(filter(None, (custom_meta(subtitle_example), memo)))
+                from_subtitle = True
+            elif entry.get("note"):
+                memo = "\n".join(filter(None, (entry["note"], memo)))
         fields = (word, entry.get("reading", ""), category, entry["meaning"], example, memo)
-        cards.append(("word/" + word, fields, tags(category, curated), frequency))
+        cards.append((
+            "word/" + word,
+            fields,
+            tags(category, curated, subtitle=from_subtitle, has_mond=frequency > 0),
+            frequency,
+        ))
 
     if include_posts and (not categories or READING in categories):
         for url, (text, note) in sorted(posts.items()):
@@ -375,7 +450,8 @@ def main(argv=None):
     parser.add_argument("--format", choices=("tsv", "apkg"), default="tsv")
     parser.add_argument("--output", type=Path, help="牌组文件路径，默认 output/mond-study.<format>")
     parser.add_argument("--dict-md", type=Path, help="同时生成 Markdown 词典的路径")
-    parser.add_argument("--category", action="append", default=[], help="可重复，如 饭圈黑话、SNS高频词、原帖精读")
+    parser.add_argument("--category", action="append", default=[],
+                        help="可重复，如 饭圈黑话、SNS高频词、口语表达、敬语/タメ口切换、原帖精读")
     parser.add_argument("--curated-only", action="store_true", help="仅收录标记精修或命中精修原帖的词")
     parser.add_argument("--include-posts", action="store_true", help="附加精修且值得学习的原帖阅读卡")
     parser.add_argument("--header", action=argparse.BooleanOptionalAction, default=True,

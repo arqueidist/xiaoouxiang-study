@@ -63,3 +63,40 @@ class SiteBuildTests(unittest.TestCase):
                             self.assertNotIn(redundant, item)
                     self.assertFalse((directory / "app.js").exists())
                     self.assertFalse((directory / "styles.css").exists())
+
+    def test_collect_vocabulary_preserves_static_subtitle_examples_and_deduplicates(self):
+        vocab = [
+            {
+                "word": "ぶっちゃけ",
+                "reading": "ぶっちゃけ",
+                "meaning": "说白了",
+                "category": "口语表达",
+                "examples": [
+                    {"text": "ぶっちゃけ今日は楽しかった！", "collection": "🎬 字幕摘录 · live_mc (04:12)", "url": ""},
+                ],
+                "note": "口语缩约 / 说话人：冨田菜々風",
+            },
+            {
+                "word": "積む",
+                "reading": "つむ",
+                "meaning": "多买",
+                "category": "饭圈黑话",
+                "examples": [
+                    {"text": "今回は積むしかない！", "collection": "🎬 字幕摘录 · sr (01:02)", "url": ""},
+                ],
+            },
+        ]
+        posts = [
+            {"id": "p1", "url": "https://mond.how/q/1", "question": "今回は積むしかない！", "answer": "さらに積む予定。"},
+        ]
+        site.collect_vocabulary(posts, [], vocab)
+        self.assertEqual(vocab[0]["examples"], [
+            {"text": "ぶっちゃけ今日は楽しかった！", "url": "", "collection": "🎬 字幕摘录 · live_mc (04:12)", "stored": True}
+        ])
+        self.assertEqual(vocab[0]["note"], "口语缩约 / 说话人：冨田菜々風")
+        # Duplicate text from Mond is skipped, distinct shorter/other Mond sentence is appended after subtitle clip.
+        self.assertEqual([e["text"] for e in vocab[1]["examples"]], ["今回は積むしかない！", "さらに積む予定。"])
+        self.assertEqual(vocab[1]["examples"][0]["collection"], "🎬 字幕摘录 · sr (01:02)")
+        self.assertTrue(vocab[1]["examples"][0].get("stored"))
+        self.assertEqual(vocab[1]["examples"][1]["collection"], "Mond")
+        self.assertNotIn("stored", vocab[1]["examples"][1])

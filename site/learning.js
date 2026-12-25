@@ -177,6 +177,134 @@ function matchesSearchQuery(post, query, notes, members) {
   return terms.every(term => haystack.includes(term));
 }
 
+const VOCAB_CATEGORIES = ["饭圈黑话", "SNS高频词", "口语表达", "敬语/タメ口切换"];
+
+function normalizeVocabExamples(raw) {
+  if (!Array.isArray(raw)) return [];
+  const result = [];
+  const seen = new Set();
+  for (const item of raw) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+    const text = typeof item.text === "string" ? item.text.trim() : "";
+    if (!text) continue;
+    const key = text.normalize("NFKC");
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const collection = typeof item.collection === "string" ? item.collection.trim() : "";
+    const url = typeof item.url === "string" ? item.url.trim() : "";
+    result.push({ text, collection, url });
+  }
+  return result;
+}
+
+function validateVocabEntry(entry) {
+  if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+    throw Error("vocab 的每一项必须是对象");
+  }
+  for (const f of ["word", "reading", "meaning", "category"]) {
+    const v = entry[f];
+    if (typeof v !== "string" || !v.trim()) throw Error(`${f} 必须是非空字符串`);
+  }
+  if (!VOCAB_CATEGORIES.includes(entry.category.trim())) {
+    throw Error(`无效 category：${entry.category}；仅允许 ${VOCAB_CATEGORIES.join("、")}`);
+  }
+  if (entry.examples !== undefined && entry.examples !== null) {
+    if (!Array.isArray(entry.examples)) throw Error("examples 必须是数组");
+    for (const ex of entry.examples) {
+      if (!ex || typeof ex !== "object" || Array.isArray(ex)) throw Error("examples 的每一项必须是对象");
+      const extra = Object.keys(ex).filter(k => !["text", "collection", "url"].includes(k));
+      if (extra.length) throw Error("examples 包含未知字段：" + extra.join("、"));
+      if (typeof ex.text !== "string" || !ex.text.trim()) throw Error("examples[].text 必须是非空字符串");
+      if (ex.collection !== undefined && typeof ex.collection !== "string") throw Error("examples[].collection 必须是字符串");
+      if (ex.url !== undefined && ex.url !== null) {
+        if (typeof ex.url !== "string") throw Error("examples[].url 必须是字符串");
+        if (ex.url.trim()) normalizeUrl(ex.url.trim());
+      }
+    }
+  }
+  if (entry.note !== undefined && entry.note !== null && typeof entry.note !== "string") {
+    throw Error("note 必须是字符串");
+  }
+}
+
+function vocabExampleKey(example) {
+  const text = typeof example?.text === "string" ? example.text.trim().normalize("NFKC") : "";
+  const collection = typeof example?.collection === "string" ? example.collection.trim().normalize("NFKC") : "";
+  return `${text}\u0000${collection}`;
+}
+
+function isVocabPatchPending(patchEntry, baseVocab) {
+  const word = typeof patchEntry?.word === "string" ? patchEntry.word.trim() : "";
+  if (!word) return false;
+  const base = (baseVocab || []).find(item => item.word === word);
+  if (!base) return true;
+  const storedKeys = new Set(
+    (Array.isArray(base.examples) ? base.examples : [])
+      .filter(ex => ex && ex.stored === true)
+      .map(vocabExampleKey)
+  );
+  const hasNewExample = normalizeVocabExamples(patchEntry.examples).some(
+    ex => !storedKeys.has(vocabExampleKey(ex))
+  );
+  const note = typeof patchEntry.note === "string" ? patchEntry.note.trim() : "";
+  const hasNewNote = Boolean(note) && !(typeof base.note === "string" && base.note.trim());
+  return hasNewExample || hasNewNote;
+}
+
+function mergeVocabEntry(targetList, item, today = new Date().toISOString().slice(0, 10)) {
+  const word = item.word.trim();
+  const examples = normalizeVocabExamples(item.examples).map(ex => ({ ...ex, stored: true }));
+  const note = typeof item.note === "string" ? item.note.trim() : "";
+  const existing = targetList.find(term => term.word === word);
+  if (existing) {
+    let changed = false;
+    if (examples.length) {
+      const current = Array.isArray(existing.examples)
+        ? existing.examples
+          .filter(ex => ex && typeof ex === "object" && typeof ex.text === "string" && ex.text.trim())
+          .map(ex => ({
+            text: ex.text.trim(),
+            collection: typeof ex.collection === "string" ? ex.collection.trim() : "",
+            url: typeof ex.url === "string" ? ex.url.trim() : "",
+            ...(ex.stored === true ? { stored: true } : {}),
+          }))
+        : [];
+      const storedKeys = new Set(current.filter(ex => ex.stored === true).map(vocabExampleKey));
+      const added = [];
+      for (const ex of examples) {
+        const key = vocabExampleKey(ex);
+        if (!storedKeys.has(key)) {
+          added.push(ex);
+          storedKeys.add(key);
+          changed = true;
+        }
+      }
+      if (changed) {
+        const storedTexts = new Set(added.map(ex => ex.text.normalize("NFKC")));
+        const keptStored = current.filter(ex => ex.stored === true);
+        const keptGenerated = current.filter(ex => ex.stored !== true && !storedTexts.has(ex.text.normalize("NFKC")));
+        existing.examples = [...keptStored, ...added, ...keptGenerated];
+      }
+    }
+    if (note && !(typeof existing.note === "string" && existing.note.trim())) {
+      existing.note = note;
+      changed = true;
+    }
+    return changed ? "updated" : "skipped";
+  }
+  const entry = {
+    word,
+    reading: item.reading.trim(),
+    meaning: item.meaning.trim(),
+    category: item.category.trim(),
+    added_at: today,
+    examples,
+  };
+  if (note) entry.note = note;
+  targetList.push(entry);
+  return "added";
+}
+
 function isPostUnread(post, readSet, legacyReadIds) {
   const key = learningUrl(post);
   const keys = [post?.id || post?.url, legacyReadIds?.get(key)].filter(Boolean);
@@ -184,5 +312,5 @@ function isPostUnread(post, readSet, legacyReadIds) {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { normalizeUrl, learningUrl, formatAnalysis, schedule, reviewQueue, flashStats, encodeProgress, decodeProgress, loadFlashProgress, countMemberTags, resolveMemberNames, matchesSearchQuery, isPostUnread };
+  module.exports = { normalizeUrl, learningUrl, formatAnalysis, schedule, reviewQueue, flashStats, encodeProgress, decodeProgress, loadFlashProgress, countMemberTags, resolveMemberNames, matchesSearchQuery, isPostUnread, VOCAB_CATEGORIES, normalizeVocabExamples, validateVocabEntry, vocabExampleKey, isVocabPatchPending, mergeVocabEntry };
 }

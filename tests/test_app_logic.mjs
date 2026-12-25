@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import logic from "../site/learning.js";
 
-const { normalizeUrl, learningUrl, formatAnalysis, schedule, reviewQueue, flashStats, encodeProgress, decodeProgress, loadFlashProgress, countMemberTags, resolveMemberNames, matchesSearchQuery, isPostUnread } = logic;
+const { normalizeUrl, learningUrl, formatAnalysis, schedule, reviewQueue, flashStats, encodeProgress, decodeProgress, loadFlashProgress, countMemberTags, resolveMemberNames, matchesSearchQuery, isPostUnread, VOCAB_CATEGORIES, normalizeVocabExamples, validateVocabEntry, isVocabPatchPending, mergeVocabEntry } = logic;
 const now = new Date(2026, 11, 12, 12).getTime();
 const day = 86400000;
 
@@ -204,4 +204,82 @@ test("matchesSearchQuery matches Japanese original, Chinese summary/gossip and m
   assert.equal(isPostUnread(post, new Set(), legacy), true);
   assert.equal(isPostUnread(post, new Set(["p1"]), legacy), false);
   assert.equal(isPostUnread(post, new Set(["legacy-1"]), legacy), false);
+});
+
+test("vocab schema supports 4 categories, optional subtitle examples & note, merge overlay, and cloze", () => {
+  assert.deepEqual(VOCAB_CATEGORIES, ["饭圈黑话", "SNS高频词", "口语表达", "敬语/タメ口切换"]);
+  const clipEntry = {
+    word: "ぶっちゃけ",
+    reading: "ぶっちゃけ",
+    meaning: "说白了",
+    category: "口语表达",
+    examples: [{ text: "ぶっちゃけ今日はめっちゃ楽しかった！", collection: "🎬 字幕摘录 · live_mc (04:12)", url: "" }],
+    note: "敬语→タメ口切换 / 说话人：冨田菜々風",
+  };
+  assert.doesNotThrow(() => validateVocabEntry(clipEntry));
+  assert.doesNotThrow(() => validateVocabEntry({ ...clipEntry, category: "敬语/タメ口切换", examples: undefined, note: undefined }));
+
+  for (const bad of [
+    { ...clipEntry, category: "其他" },
+    { ...clipEntry, examples: "oops" },
+    { ...clipEntry, examples: [{ text: " ", collection: "mc" }] },
+    { ...clipEntry, examples: [{ text: "ok", collection: "mc", url: "javascript:alert(1)" }] },
+    { ...clipEntry, examples: [{ text: "ok", collection: "mc", extra: 1 }] },
+    { ...clipEntry, note: 42 },
+  ]) {
+    assert.throws(() => validateVocabEntry(bad));
+  }
+
+  const list = [];
+  assert.equal(mergeVocabEntry(list, clipEntry, "2026-12-25"), "added");
+  assert.equal(list.length, 1);
+  assert.equal(list[0].note, clipEntry.note);
+  assert.equal(list[0].examples.length, 1);
+  assert.equal(list[0].examples[0].url, "");
+
+  // Duplicate example is skipped, new example is appended, existing note is kept.
+  assert.equal(mergeVocabEntry(list, clipEntry, "2026-12-25"), "skipped");
+  assert.equal(mergeVocabEntry(list, {
+    ...clipEntry,
+    examples: [{ text: "ぶっちゃけそれは面白い", collection: "🎬 字幕摘录 · sr (01:00)", url: "" }],
+    note: "不应覆盖",
+  }, "2026-12-25"), "updated");
+  assert.equal(list[0].examples.length, 2);
+  assert.equal(list[0].note, clipEntry.note);
+
+  // Cloze works naturally with subtitle clip examples that have empty url.
+  assert.deepEqual(practice.makeCloze(list[0]), {
+    text: "ぶっちゃけ今日はめっちゃ楽しかった！",
+    masked: "____今日はめっちゃ楽しかった!",
+  });
+
+  // Generated Mond quote (without stored: true) must NOT prematurely expire a local subtitle clip patch!
+  const baseWithGeneratedOnly = [{
+    word: "積む",
+    reading: "つむ",
+    meaning: "多买",
+    category: "饭圈黑话",
+    examples: [{ text: "今回は積むしかない！", collection: "Mond", url: "https://mond.how/q/1" }],
+  }];
+  const subtitlePatchEntry = {
+    word: "積む",
+    reading: "つむ",
+    meaning: "多买",
+    category: "饭圈黑话",
+    examples: [{ text: "今回は積むしかない！", collection: "🎬 字幕摘录 · sr (01:02)", url: "" }],
+  };
+  assert.equal(isVocabPatchPending(subtitlePatchEntry, baseWithGeneratedOnly), true);
+  // Overlaying that local patch replaces the duplicate non-stored quote with the stored subtitle example.
+  const overlayList = JSON.parse(JSON.stringify(baseWithGeneratedOnly));
+  assert.equal(mergeVocabEntry(overlayList, subtitlePatchEntry, "2026-12-25"), "updated");
+  assert.equal(overlayList[0].examples.length, 1);
+  assert.equal(overlayList[0].examples[0].collection, "🎬 字幕摘录 · sr (01:02)");
+  assert.equal(overlayList[0].examples[0].stored, true);
+
+  // Once the static build explicitly marks the subtitle example with stored: true & matching collection, it is synced.
+  const baseWithStored = [{
+    ...baseWithGeneratedOnly[0],
+    examples: [{ text: "今回は積むしかない！", collection: "🎬 字幕摘录 · sr (01:02)", url: "", stored: true }],
+  }];
+  assert.equal(isVocabPatchPending(subtitlePatchEntry, baseWithStored), false);
 });

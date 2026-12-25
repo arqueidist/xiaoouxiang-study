@@ -97,13 +97,37 @@ def collect_vocabulary(posts, feed, vocab):
                 if matches:
                     row["highlights"][field] = matches
     for entry, candidates in zip(vocab, examples):
+        static_examples = []
+        seen_texts = set()
+        if isinstance(entry.get("examples"), list):
+            for item in entry["examples"]:
+                if not isinstance(item, dict):
+                    continue
+                raw_text = item.get("text")
+                if not isinstance(raw_text, str) or not raw_text.strip():
+                    continue
+                text = raw_text.strip()
+                key = normalize("NFKC", text)
+                if key in seen_texts:
+                    continue
+                seen_texts.add(key)
+                collection = item.get("collection") if isinstance(item.get("collection"), str) else ""
+                url = item.get("url") if isinstance(item.get("url"), str) else ""
+                static_examples.append({"text": text, "url": url.strip(), "collection": collection.strip(), "stored": True})
         ordered = sorted(candidates.values(), key=lambda match: len(match["text"]))
         if ordered:
             # When both collections have examples, show one from each.
             other = next((quote for quote in ordered[1:] if quote["collection"] != ordered[0]["collection"]), None)
-            entry["examples"] = [ordered[0], other] if other else ordered[:2]
+            matched = [ordered[0], other] if other else ordered[:2]
         else:
-            entry["examples"] = []
+            matched = []
+        merged = list(static_examples)
+        for quote in matched:
+            key = normalize("NFKC", quote["text"])
+            if key not in seen_texts:
+                merged.append(quote)
+                seen_texts.add(key)
+        entry["examples"] = merged
 
 
 def local_day(stamp):

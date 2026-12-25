@@ -18,12 +18,7 @@ function findMember(group,name) {
 }
 function mergeOverlay(target,patch) {
   for (const item of patch.vocab || []) {
-    const word = item.word.trim();
-    if (target.vocab.some(term => term.word === word)) continue;
-    target.vocab.push({
-      word, reading: item.reading.trim(), meaning: item.meaning.trim(),
-      category: item.category.trim(), added_at: new Date().toISOString().slice(0, 10), examples: []
-    });
+    mergeVocabEntry(target.vocab, item);
   }
   for (const item of patch.profiles || []) {
     const groupName=item.group.trim(), name=item.name.trim(); let group=target.groups.find(g=>g.name===groupName);
@@ -41,7 +36,7 @@ function mergeOverlay(target,patch) {
 }
 function remainingPatch(patch) {
   const remain={vocab:[],profiles:[],notes:{}};
-  remain.vocab=(patch.vocab || []).filter(v=>!baseData.vocab.some(x=>x.word===v.word.trim()));
+  remain.vocab = (patch.vocab || []).filter(v => isVocabPatchPending(v, baseData.vocab));
   remain.profiles=(patch.profiles || []).filter(p=>{const g=baseData.groups.find(x=>x.name===p.group.trim()),m=findMember(g,p.name.trim()); return !m || !(m.recent_updates || []).some(u=>u.date===p.update.date.trim() && u.text===p.update.text.trim()) || (p.aliases || []).some(a=>!(m.aliases || []).includes(a.trim()));});
   for (const [url,n] of Object.entries(patch.notes || {})) {const existing=Object.entries(baseData.notes).find(([u,v])=>normalizeUrl(u)===normalizeUrl(url) && v.source==="curated"); if (!existing || ["zh_summary","gossip_point","study_worthy"].some(k=>existing[1][k]!==n[k])) remain.notes[url]=n;}
   return remain;
@@ -836,6 +831,12 @@ function renderFlashSide() {
   if (!flipped) return;
   byId("flash-reading").textContent = term.reading;
   byId("flash-meaning").textContent = term.meaning;
+  const noteEl = byId("flash-note");
+  const noteText = typeof term.note === "string" ? term.note.trim() : "";
+  if (noteEl) {
+    noteEl.textContent = noteText;
+    noteEl.hidden = !noteText;
+  }
   const entries = Array.isArray(term.examples) ? term.examples : [];
   const examples = entries.filter(example => typeof example?.text === "string" && example.text.trim()).map(example => {
     const figure = element("figure");
@@ -845,17 +846,21 @@ function renderFlashSide() {
     const link = element("a", "", "查看原帖");
     link.target = "_blank";
     link.rel = "noopener noreferrer";
+    const collection = typeof example.collection === "string" ? example.collection.trim() : "";
     if (setSource(link, example.url)) {
-      const caption = element("figcaption", "", `${example.collection} · `);
+      const caption = element("figcaption", "", collection ? `${collection} · ` : "");
       const original = originalsByUrl.get(learningUrl(example));
       if (original) caption.append(button("站内精读", () => openOriginal(original), "secondary"), " ");
       caption.append(link);
       figure.append(caption);
+    } else if (collection) {
+      figure.append(element("figcaption", "example-source", collection));
     }
     return figure;
   });
   if (!examples.length) examples.push(element("p", "", "本存档暂无包含这个词的原句。"));
-  byId("flash-examples").replaceChildren(element("h2", "", "原帖例句"), ...examples);
+  const heading = entries.some(ex => !ex?.url && ex?.collection) ? "原句例句" : "原帖例句";
+  byId("flash-examples").replaceChildren(element("h2", "", heading), ...examples);
 }
 
 let flashMode = "due";

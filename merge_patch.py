@@ -13,6 +13,9 @@ from mond_crawler import DATA, archive_lock, read_json, save_json
 from study_data import CHINA, NOTES, note_fields, post_url
 
 
+VOCAB_CATEGORIES = ("饭圈黑话", "SNS高频词", "口语表达", "敬语/タメ口切换")
+
+
 def required_text(record, field):
     value = record.get(field) if isinstance(record, dict) else None
     if not isinstance(value, str) or not value.strip():
@@ -20,17 +23,93 @@ def required_text(record, field):
     return value.strip()
 
 
+def normalize_vocab_examples(value):
+    if value is None:
+        return []
+    if not isinstance(value, list):
+        raise ValueError("examples 必须是数组")
+    cleaned = []
+    seen = set()
+    for item in value:
+        if not isinstance(item, dict):
+            raise ValueError("examples 的每一项必须是对象")
+        unknown = set(item) - {"text", "collection", "url"}
+        if unknown:
+            raise ValueError(f"examples 包含未知字段：{sorted(unknown)}")
+        text = required_text(item, "text")
+        collection = item.get("collection", "")
+        if not isinstance(collection, str):
+            raise ValueError("examples[].collection 必须是字符串")
+        collection = collection.strip()
+        url = item.get("url", "")
+        if url is None:
+            url = ""
+        if not isinstance(url, str):
+            raise ValueError("examples[].url 必须是字符串")
+        url = url.strip()
+        if url:
+            parts = urlsplit(url)
+            if (parts.scheme not in {"http", "https"} or not parts.hostname
+                    or parts.username or parts.password
+                    or (parts.port is not None and not 0 < parts.port < 65536)
+                    or any(c.isspace() for c in url)):
+                raise ValueError(f"examples[].url 无效：{url}")
+        key = normalize("NFKC", text)
+        if key in seen:
+            continue
+        seen.add(key)
+        cleaned.append({"text": text, "collection": collection, "url": url})
+    return cleaned
+
+
+def normalize_vocab_note(value):
+    if value is None:
+        return ""
+    if not isinstance(value, str):
+        raise ValueError("note 必须是字符串")
+    return value.strip()
+
+
 def merge_vocab(vocab, entries, today):
-    words = {entry["word"] for entry in vocab}
+    by_word = {entry["word"]: entry for entry in vocab}
     for entry in entries:
+        if not isinstance(entry, dict):
+            raise ValueError("vocab 的每一项必须是对象")
         word = required_text(entry, "word")
         fields = {field: required_text(entry, field) for field in ("word", "reading", "meaning", "category")}
-        if fields["category"] not in {"饭圈黑话", "SNS高频词"}:
-            raise ValueError(f"无效 category：{fields['category']}，仅允许饭圈黑话或 SNS高频词")
-        if word in words:
+        if fields["category"] not in VOCAB_CATEGORIES:
+            allowed = "、".join(VOCAB_CATEGORIES)
+            raise ValueError(f"无效 category：{fields['category']}，仅允许 {allowed}")
+        examples = normalize_vocab_examples(entry.get("examples"))
+        note = normalize_vocab_note(entry.get("note"))
+        existing = by_word.get(word)
+        if existing is not None:
+            if examples:
+                current = list(existing.get("examples") or [])
+                seen = {
+                    normalize("NFKC", item["text"].strip())
+                    for item in current
+                    if isinstance(item, dict) and isinstance(item.get("text"), str) and item["text"].strip()
+                }
+                added = False
+                for ex in examples:
+                    key = normalize("NFKC", ex["text"])
+                    if key not in seen:
+                        current.append(ex)
+                        seen.add(key)
+                        added = True
+                if added:
+                    existing["examples"] = current
+            if note and not (isinstance(existing.get("note"), str) and existing["note"].strip()):
+                existing["note"] = note
             continue
-        vocab.append(fields | {"added_at": today})
-        words.add(word)
+        record = fields | {"added_at": today}
+        if examples:
+            record["examples"] = examples
+        if note:
+            record["note"] = note
+        vocab.append(record)
+        by_word[word] = record
 
 
 def merge_profiles(profiles, entries):
