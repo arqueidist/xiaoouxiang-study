@@ -1,16 +1,17 @@
 # 项目进度
-最后更新  2026-12-25 13:38 +08:00 · Antigravity
+最后更新  2026-12-30 00:15 +08:00 · Antigravity
 
 当前阶段
-- **Wave 4 字幕摘录语料兼容升级已合入远端 `main` 并推送（`data/` 零改动）**：全面兼容来自 `03_subtitle_studio` 的地道口语与敬语/タメ口切换词条、原句例句与语气备注，已基于远端最新抓取数据重建 `docs/`。
+- **学习优先转型与 301 词深度用法库升级已同步远端 `main`（675 条存档）并提交推送**：针对 Mond 博主停更现状，深挖存量问答并将站点升级为「推し語手帖」词库精学与闪卡优先形态，全部离线单测与浏览器冒烟通过。
 
 本次完成与关键路径
-- **词库与补丁契约扩展**：`merge_patch.py`、`site/learning.js`、`site/sync.js` 将合法分类扩展至 4 类（新增 `口语表达`、`敬语/タメ口切换`），并支持可选 `examples`（允许本地字幕无 URL 来源）与 `note`（语气/敬语备注），已有词条可增量补充新例句而不覆盖既有内容。
-- **静态构建、闪卡展示与 Anki 导出**：`build_site.py` 为手动/字幕存入的例句标 `stored: true` 并与 Mond 命中例句合并去重；`site/app.js`、`site/index.html`、`site/styles.css` 在闪卡背面展示语气备注与无链接字幕来源，并区分已落盘例句与自动生成例句以防本机补丁被误清；`export_anki.py` 兼容字幕例句与备注并保留精修 Mond 语境与链接。
-- **验证与 Codex Review**：执行 `build_site.build(update_digest=False)` 重建 `docs/index.html` 与 `docs/sw.js`（`git status --short data/` 为空）；新增 `tests/test_merge_patch.py` 并扩充既有单测，Python 单测 **29/29 通过**、Node 逻辑测试 **14/14 通过**、Edge 冒烟（390×844 & 1280×800）0 报错。经 Codex Review 修复 `--curated-only` 精修例句保留、字幕 URL 保留与 `remainingPatch()` 区分静态例句 3 项问题。
+- **语料深挖与词库用法扩充**：`data/vocab.json` 从 135 词扩充至 **301 词**（饭圈黑话 133 / SNS高频词 107 / 口语表达 44 / 敬语·タメ口切换 17），保留全部原有 135 词主键（不丢进度/Anki GUID）并为 **301/301** 词条补齐结构化 `用法 / 语气 / 对比 / 注意` 解析；`site/word_variants.json` 扩至 87 组活用与异写映射，原帖例句命中 283/301 词（94%）。
+- **构建与检索能力升级**：`build_site.py` 新增独立去重统计原帖命中频次 `freq`（不受省略号例句过滤影响）与高可读性多例句（最多 3 条）筛选；`site/learning.js` 与 `site/practice.js` 新增结构化用法解析 `parseUsageNote`、假名无关检索与精确命中置顶 `filterVocab`、原句目标词高亮 `highlightTermParts`。
+- **学习优先前端改造**：`site/index.html`、`site/app.js`、`site/styles.css` 将默认首页切为「🃏 词库闪卡」，新增「词典用法」检索浏览模式（按原帖高频/未掌握/最新排序、折叠多例句、一键跳站内精读），在闪卡背面、听写揭晓与点词查义弹窗统一呈现结构化用法卡并支持“在词典中查看”精确置顶，同步弹窗内将云端抓取折叠为备用项并置顶补丁导入。
+- **远端同步、验证与 Codex Review**：先快进对齐 `origin/main`（`a6f1d5d`，保留远端最新 `deathdol_note` 帖子，共 675 条）后重建 `docs/`（零外链 CDN）；Python 单测 **30/30 通过**、Node 逻辑测试 **17/17 通过**、Edge 冒烟（390×844 & 1280×800 含离线重载）0 报错；经 Codex 只读审查修复 2 项 P2（`filterVocab` 精确命中置顶与 `collect_vocabulary` 独立统计 `freq`）。
 
 未完成或卡点
-- 无阻塞项；已基于远端最新 `main`（`43a7f4a`）重建并推送，`data/` 未做任何修改。
+- 无阻塞项。
 
 下一步
-- 从 `03_subtitle_studio` 摘录地道表达后，可直接粘贴补丁或在同步远端 `main` 后一键合并进词库。
+- 在线打开 GitHub Pages 或本地 `docs/index.html` 开始使用「词典用法」与「翻卡复习」，后续烤肉字幕摘录可直接通过导入面板增量补充进词库。

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import logic from "../site/learning.js";
 
-const { normalizeUrl, learningUrl, formatAnalysis, schedule, reviewQueue, flashStats, encodeProgress, decodeProgress, loadFlashProgress, countMemberTags, resolveMemberNames, matchesSearchQuery, isPostUnread, VOCAB_CATEGORIES, normalizeVocabExamples, validateVocabEntry, isVocabPatchPending, mergeVocabEntry } = logic;
+const { normalizeUrl, learningUrl, formatAnalysis, schedule, reviewQueue, flashStats, encodeProgress, decodeProgress, loadFlashProgress, countMemberTags, resolveMemberNames, matchesSearchQuery, isPostUnread, VOCAB_CATEGORIES, normalizeVocabExamples, validateVocabEntry, isVocabPatchPending, mergeVocabEntry, parseUsageNote, filterVocab } = logic;
 const now = new Date(2026, 11, 12, 12).getTime();
 const day = 86400000;
 
@@ -282,4 +282,49 @@ test("vocab schema supports 4 categories, optional subtitle examples & note, mer
     examples: [{ text: "今回は積むしかない！", collection: "🎬 字幕摘录 · sr (01:02)", url: "", stored: true }],
   }];
   assert.equal(isVocabPatchPending(subtitlePatchEntry, baseWithStored), false);
+});
+
+test("parseUsageNote parses structured labels and preserves plain subtitle notes", () => {
+  assert.deepEqual(parseUsageNote(""), []);
+  assert.deepEqual(parseUsageNote("口语缩约 / 说话人：冨田菜々風"), [
+    { label: "", text: "口语缩约 / 说话人：冨田菜々風" },
+  ]);
+  assert.deepEqual(parseUsageNote("用法：常说「CDを積む」。\n语气：圈内行话。\n对比：比「買う」更有砸钱感。"), [
+    { label: "用法", text: "常说「CDを積む」。" },
+    { label: "语气", text: "圈内行话。" },
+    { label: "对比", text: "比「買う」更有砸钱感。" },
+  ]);
+});
+
+test("filterVocab supports category, kana-insensitive search, usage note search and sort modes", () => {
+  const terms = [
+    { word: "積む", reading: "つむ", meaning: "砸钱买碟", category: "饭圈黑话", freq: 5, added_at: "2026-12-01", note: "用法：CDを積む" },
+    { word: "バズる", reading: "ばずる", meaning: "突然爆火", category: "SNS高频词", freq: 18, added_at: "2026-12-29", note: "语气：正面刷屏" },
+    { word: "シンプルに", reading: "しんぷるに", meaning: "说白了", category: "口语表达", freq: 6, added_at: "2026-12-29", note: "用法：放句首" },
+  ];
+  const remembered = new Set(["バズる"]);
+  assert.deepEqual(filterVocab(terms, { sort: "freq" }).map(t => t.word), ["バズる", "シンプルに", "積む"]);
+  assert.deepEqual(filterVocab(terms, { sort: "unmastered", remembered }).map(t => t.word), ["シンプルに", "積む", "バズる"]);
+  assert.deepEqual(filterVocab(terms, { category: "未掌握", remembered }).map(t => t.word), ["シンプルに", "積む"]);
+  assert.deepEqual(filterVocab(terms, { query: "ばずる" }).map(t => t.word), ["バズる"]);
+  assert.deepEqual(filterVocab(terms, { query: "句首" }).map(t => t.word), ["シンプルに"]);
+  assert.deepEqual(filterVocab(terms, { query: "cd 买碟" }).map(t => t.word), ["積む"]);
+  // Exact word match always ranks above higher-frequency terms that only mention the word in notes.
+  const exactCheck = [
+    { word: "スペイベ", reading: "すぺいべ", meaning: "特别活动", category: "饭圈黑话", freq: 20, note: "对比：お渡し会" },
+    { word: "お渡し会", reading: "おわたしかい", meaning: "递交会", category: "饭圈黑话", freq: 1, note: "用法：参加" },
+  ];
+  assert.deepEqual(filterVocab(exactCheck, { query: "お渡し会", sort: "freq" }).map(t => t.word), ["お渡し会", "スペイベ"]);
+});
+
+test("highlightTermParts highlights inflected and compound term occurrences inside examples", () => {
+  const verb = { word: "降りる", reading: "おりる" };
+  assert.deepEqual(practice.highlightTermParts("昨日降りたばかり", verb), [
+    { text: "昨日", hit: false },
+    { text: "降りた", hit: true },
+    { text: "ばかり", hit: false },
+  ]);
+  assert.deepEqual(practice.highlightTermParts("関係ない文", verb), [
+    { text: "関係ない文", hit: false },
+  ]);
 });

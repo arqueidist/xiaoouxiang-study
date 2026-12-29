@@ -100,3 +100,15 @@ class SiteBuildTests(unittest.TestCase):
         self.assertTrue(vocab[1]["examples"][0].get("stored"))
         self.assertEqual(vocab[1]["examples"][1]["collection"], "Mond")
         self.assertNotIn("stored", vocab[1]["examples"][1])
+        self.assertEqual(vocab[0]["freq"], 0)
+        self.assertEqual(vocab[1]["freq"], 1)
+
+    def test_collect_vocabulary_counts_ellipsis_posts_in_freq(self):
+        vocab = [{"word": "前世", "reading": "ぜんせ", "meaning": "前履历", "category": "饭圈黑话"}]
+        posts = [
+            {"id": "p1", "url": "https://mond.how/q/1", "question": "前世が気になる…", "answer": ""},
+            {"id": "p2", "url": "https://mond.how/q/2", "question": "前世の話はよく出る。", "answer": ""},
+        ]
+        site.collect_vocabulary(posts, [], vocab)
+        self.assertEqual(vocab[0]["freq"], 2)
+        self.assertEqual([ex["text"] for ex in vocab[0]["examples"]], ["前世の話はよく出る。"])

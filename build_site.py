@@ -76,6 +76,7 @@ def collect_posts(posts, groups, fields=("question", "answer")):
 def collect_vocabulary(posts, feed, vocab):
     word_pattern, lookup = vocabulary_pattern(vocab)
     examples = [{} for _ in vocab]
+    hit_posts = [set() for _ in vocab]
     for rows, fields in ((posts, ("question", "answer")), (feed, ("title", "snippet"))):
         for row in rows:
             row["highlights"] = {}
@@ -89,6 +90,7 @@ def collect_vocabulary(posts, feed, vocab):
                         quote = sentence[0].strip()
                         candidates = examples[index]
                         key = row["url"] or row["id"]
+                        hit_posts[index].add(key)
                         previous = candidates.get(key)
                         if quote.endswith("…"):
                             continue
@@ -96,7 +98,7 @@ def collect_vocabulary(posts, feed, vocab):
                             candidates[key] = {"text": quote, "url": row["url"], "collection": "Mond" if rows is posts else "吃瓜"}
                 if matches:
                     row["highlights"][field] = matches
-    for entry, candidates in zip(vocab, examples):
+    for entry, candidates, matched_posts in zip(vocab, examples, hit_posts):
         static_examples = []
         seen_texts = set()
         if isinstance(entry.get("examples"), list):
@@ -114,11 +116,23 @@ def collect_vocabulary(posts, feed, vocab):
                 collection = item.get("collection") if isinstance(item.get("collection"), str) else ""
                 url = item.get("url") if isinstance(item.get("url"), str) else ""
                 static_examples.append({"text": text, "url": url.strip(), "collection": collection.strip(), "stored": True})
-        ordered = sorted(candidates.values(), key=lambda match: len(match["text"]))
+        entry["freq"] = len(matched_posts)
+        ordered = sorted(
+            candidates.values(),
+            key=lambda match: (
+                0 if 14 <= len(match["text"]) <= 85 else 1,
+                abs(len(match["text"]) - 38),
+                len(match["text"]),
+            ),
+        )
         if ordered:
-            # When both collections have examples, show one from each.
+            # Prefer readable full-context sentences and include both collections when present.
             other = next((quote for quote in ordered[1:] if quote["collection"] != ordered[0]["collection"]), None)
-            matched = [ordered[0], other] if other else ordered[:2]
+            if other:
+                rest = [quote for quote in ordered[1:] if quote is not other]
+                matched = [ordered[0], other, *rest[:1]]
+            else:
+                matched = ordered[:3]
         else:
             matched = []
         merged = list(static_examples)
@@ -268,7 +282,7 @@ def build(*, update_digest=True):
     script = "\n".join((SOURCE / name).read_text(encoding="utf-8") for name in ("learning.js", "practice.js", "app.js", "sync.js"))
     html = html.replace("<!-- SITE_STYLES -->", css).replace("<!-- SITE_SCRIPT -->", script).replace("<!-- SITE_DATA -->", payload)
     manifest = {
-        "name": "推し手帖 · 吃瓜与日语学习", "short_name": "推し手帖", "lang": "zh-CN",
+        "name": "推し語手帖 · 日语黑话与用法学习", "short_name": "推し語手帖", "lang": "zh-CN",
         "id": "./", "scope": "./", "start_url": "./", "display": "standalone",
         "theme_color": "#235143", "background_color": "#f5f5ef",
         "icons": [{"src": f"./icon-{size}.png", "sizes": f"{size}x{size}", "type": "image/png", "purpose": "any maskable"}

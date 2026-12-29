@@ -116,11 +116,15 @@ let history = [];
 let activePost = null;
 let definitionTrigger = null;
 let definitionTerm = null;
-let activeTab = "gossip";
+let activeTab = "flashcards";
 const tabScroll = new Map();
 let vocabGroup = "全部";
 let deck = [];
 let flipped = false;
+let practiceMode = "flip";
+let vocabSort = "freq";
+let shownVocab = 24;
+const VOCAB_PAGE_SIZE = 24;
 let feedGroup = "全部";
 let feedSource = "全部";
 let shownFeed = PAGE_SIZE;
@@ -613,7 +617,13 @@ function showDefinition(term, trigger) {
   trigger.setAttribute("aria-expanded", "true");
   byId("definition-word").textContent = term.word;
   byId("definition-reading").textContent = term.reading;
+  const catEl = byId("definition-category");
+  if (catEl) {
+    catEl.textContent = term.category || "";
+    catEl.hidden = !term.category;
+  }
   byId("definition-meaning").textContent = term.meaning;
+  renderUsageNote(byId("definition-usage"), term.note);
   byId("definition-audio").replaceChildren(audioControls(term.reading || term.word));
   updateDefinitionProgress();
   definition.hidden = false;
@@ -773,12 +783,80 @@ byId("definition-progress").addEventListener("click", () => {
   selectVocabGroup(vocabGroup);
   updateDefinitionProgress();
 });
+byId("definition-to-dict")?.addEventListener("click", () => {
+  if (!definitionTerm) return;
+  const targetWord = definitionTerm.word;
+  closeDefinition();
+  practiceMode = "browse";
+  dictating = false;
+  vocabGroup = "全部";
+  const searchEl = byId("vocab-search");
+  if (searchEl) searchEl.value = targetWord;
+  shownVocab = VOCAB_PAGE_SIZE;
+  showTab("flashcards");
+  selectVocabGroup("全部");
+  window.scrollTo(0, 0);
+});
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !definition.hidden) closeDefinition(true);
 });
 document.addEventListener("pointerdown", event => {
   if (!definition.hidden && !definition.contains(event.target) && !event.target.closest(".word-hit")) closeDefinition();
 });
+
+function renderUsageNote(container, note) {
+  if (!container) return;
+  const rows = typeof parseUsageNote === "function" ? parseUsageNote(note) : [];
+  if (!rows.length) {
+    container.replaceChildren();
+    container.hidden = true;
+    return;
+  }
+  const list = element("span", "usage-list");
+  for (const row of rows) {
+    const line = element("span", "usage-row");
+    if (row.label) {
+      const warn = row.label === "注意" || row.label === "语气";
+      line.append(element("span", warn ? "usage-tag usage-tag-warn" : "usage-tag", row.label));
+    }
+    line.append(element("span", "usage-text", row.text));
+    list.append(line);
+  }
+  container.replaceChildren(list);
+  container.hidden = false;
+}
+
+function renderHighlightedQuote(target, text, term) {
+  const parts = typeof highlightTermParts === "function" ? highlightTermParts(text, term) : [{ text, hit: false }];
+  const frag = document.createDocumentFragment();
+  for (const part of parts) {
+    if (part.hit) frag.append(element("mark", "term-hit", part.text));
+    else frag.append(part.text);
+  }
+  target.replaceChildren(frag);
+}
+
+function buildExampleFigure(example, term) {
+  const figure = element("figure");
+  const quote = element("blockquote");
+  quote.lang = "ja";
+  renderHighlightedQuote(quote, example.text, term);
+  figure.append(quote, audioControls(example.text, "朗读原句"));
+  const link = element("a", "", "查看原帖");
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  const collection = typeof example.collection === "string" ? example.collection.trim() : "";
+  if (setSource(link, example.url)) {
+    const caption = element("figcaption", "", collection ? `${collection} · ` : "");
+    const original = originalsByUrl.get(learningUrl(example));
+    if (original) caption.append(button("站内精读", () => openOriginal(original), "secondary"), " ");
+    caption.append(link);
+    figure.append(caption);
+  } else if (collection) {
+    figure.append(element("figcaption", "example-source", collection));
+  }
+  return figure;
+}
 
 let dictating = false;
 const answerInput = byId("dictation-input");
@@ -791,6 +869,7 @@ function renderDictation(term) {
   byId("dictation-audio").replaceChildren(audioControls(quote.text, "朗读原句"));
   answerInput.value = "";
   result.textContent = "";
+  renderUsageNote(byId("dictation-usage"), "");
 }
 
 function showAnswer(reveal) {
@@ -804,6 +883,7 @@ function showAnswer(reveal) {
   const hint = reveal ? "答案" : correct ? "答对了" : `从第 ${difference} 个字符起不同`;
   result.textContent = `${hint} · ${term.word}（${term.reading}）`;
   result.classList.toggle("miss", !reveal && !correct);
+  renderUsageNote(byId("dictation-usage"), term.note);
   flipped = true;
   byId("flash-grades").hidden = false;
   answerInput.blur();
@@ -816,6 +896,7 @@ byId("dictation").addEventListener("submit", event => {
 byId("reveal-answer").addEventListener("click", () => showAnswer(true));
 answerInput.addEventListener("input", () => {
   result.textContent = "";
+  renderUsageNote(byId("dictation-usage"), "");
   flipped = false;
   byId("flash-grades").hidden = true;
 });
@@ -823,6 +904,12 @@ answerInput.addEventListener("input", () => {
 function renderFlashSide() {
   const term = deck[0];
   byId("flash-card").setAttribute("aria-expanded", flipped);
+  const metaEl = byId("flash-meta");
+  if (metaEl) {
+    metaEl.replaceChildren();
+    if (term.category) metaEl.append(element("span", "name-tag", term.category));
+    if (Number.isFinite(term.freq) && term.freq > 0) metaEl.append(element("span", "vocab-freq", `原帖 ${term.freq} 次`));
+  }
   byId("flash-word").textContent = term.word;
   byId("flash-hint").hidden = flipped;
   byId("flash-back").hidden = !flipped;
@@ -831,40 +918,95 @@ function renderFlashSide() {
   if (!flipped) return;
   byId("flash-reading").textContent = term.reading;
   byId("flash-meaning").textContent = term.meaning;
-  const noteEl = byId("flash-note");
-  const noteText = typeof term.note === "string" ? term.note.trim() : "";
-  if (noteEl) {
-    noteEl.textContent = noteText;
-    noteEl.hidden = !noteText;
-  }
+  renderUsageNote(byId("flash-note"), term.note);
   const entries = Array.isArray(term.examples) ? term.examples : [];
-  const examples = entries.filter(example => typeof example?.text === "string" && example.text.trim()).map(example => {
-    const figure = element("figure");
-    const quote = element("blockquote", "", example.text);
-    quote.lang = "ja";
-    figure.append(quote, audioControls(example.text, "朗读原句"));
-    const link = element("a", "", "查看原帖");
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    const collection = typeof example.collection === "string" ? example.collection.trim() : "";
-    if (setSource(link, example.url)) {
-      const caption = element("figcaption", "", collection ? `${collection} · ` : "");
-      const original = originalsByUrl.get(learningUrl(example));
-      if (original) caption.append(button("站内精读", () => openOriginal(original), "secondary"), " ");
-      caption.append(link);
-      figure.append(caption);
-    } else if (collection) {
-      figure.append(element("figcaption", "example-source", collection));
-    }
-    return figure;
-  });
+  const examples = entries.filter(example => typeof example?.text === "string" && example.text.trim())
+    .map(example => buildExampleFigure(example, term));
   if (!examples.length) examples.push(element("p", "", "本存档暂无包含这个词的原句。"));
   const heading = entries.some(ex => !ex?.url && ex?.collection) ? "原句例句" : "原帖例句";
   byId("flash-examples").replaceChildren(element("h2", "", heading), ...examples);
 }
 
+function vocabCard(term) {
+  const card = element("article", "card vocab-card");
+  const head = element("div", "vocab-head");
+  const titleGroup = element("div", "vocab-title-group");
+  const wordRow = element("div", "vocab-word-row");
+  const wordEl = element("span", "vocab-word", term.word);
+  wordEl.lang = "ja";
+  wordRow.append(wordEl);
+  if (term.reading) {
+    const readEl = element("span", "vocab-reading", term.reading);
+    readEl.lang = "ja";
+    wordRow.append(readEl);
+  }
+  const badges = element("div", "vocab-badges");
+  if (term.category) badges.append(element("span", "name-tag", term.category));
+  if (Number.isFinite(term.freq) && term.freq > 0) badges.append(element("span", "vocab-freq", `原帖 ${term.freq} 次`));
+  titleGroup.append(wordRow, badges);
+  const known = remembered.has(term.word);
+  const toggle = button(known ? "✓ 已掌握" : "标记掌握", () => {
+    const nextKnown = !remembered.has(term.word);
+    const previous = cards.get(term.word);
+    cards.set(term.word, { step: nextKnown ? 1 : 0, due: Date.now() + (nextKnown ? MASTER_DAYS[0] * DAY : 0),
+      reviewed: previous?.reviewed || 0 });
+    setVocabProgress(term.word, nextKnown);
+    updateFlashStats();
+    updateArchiveHeader();
+    if (vocabGroup === "未掌握" || vocabSort === "unmastered") renderVocabBrowser();
+    else {
+      toggle.textContent = nextKnown ? "✓ 已掌握" : "标记掌握";
+      toggle.setAttribute("aria-pressed", nextKnown);
+    }
+  }, "secondary vocab-toggle");
+  toggle.setAttribute("aria-pressed", known);
+  head.append(titleGroup, toggle);
+  card.append(head, element("p", "vocab-meaning", term.meaning));
+  card.append(audioControls(term.reading || term.word, "朗读词条"));
+  if (typeof term.note === "string" && term.note.trim()) {
+    const usageBox = element("div", "flash-note");
+    renderUsageNote(usageBox, term.note);
+    card.append(usageBox);
+  }
+  const validExamples = (Array.isArray(term.examples) ? term.examples : [])
+    .filter(example => typeof example?.text === "string" && example.text.trim());
+  if (validExamples.length) {
+    const exBox = element("div", "vocab-examples");
+    exBox.append(buildExampleFigure(validExamples[0], term));
+    if (validExamples.length > 1) {
+      const more = element("details", "more-examples");
+      more.append(element("summary", "", `查看更多真实原句（+${validExamples.length - 1} 条）`));
+      for (const extra of validExamples.slice(1)) more.append(buildExampleFigure(extra, term));
+      exBox.append(more);
+    }
+    card.append(exBox);
+  }
+  return card;
+}
+
+function renderVocabBrowser(append = false) {
+  const browser = byId("vocab-browser");
+  if (!browser) return;
+  const query = byId("vocab-search")?.value || "";
+  const matches = filterVocab(vocab, { category: vocabGroup, query, remembered, sort: vocabSort });
+  const list = byId("vocab-list");
+  if (append) list.append(...matches.slice(shownVocab - VOCAB_PAGE_SIZE, shownVocab).map(vocabCard));
+  else list.replaceChildren(...matches.slice(0, shownVocab).map(vocabCard));
+  const sortLabels = { freq: "原帖高频优先", unmastered: "未掌握优先", recent: "最新收录优先", default: "默认顺序" };
+  byId("vocab-browser-status").textContent = `匹配 ${matches.length} / ${vocab.length} 词 · ${sortLabels[vocabSort] || ""}`;
+  byId("vocab-empty").hidden = Boolean(matches.length);
+  byId("more-vocab").hidden = matches.length <= shownVocab;
+}
+
 let flashMode = "due";
 let refreshTimer;
+
+function updateArchiveHeader() {
+  byId("update-label").textContent = `词库 ${vocab.length} 词 · 已掌握 ${remembered.size} 词`;
+  byId("new-count").textContent = `原帖存档 ${posts.length} 条`;
+  const syncVocabCount = byId("sync-vocab-count");
+  if (syncVocabCount) syncVocabCount.textContent = `${vocab.length} 词`;
+}
 
 function updateFlashStats() {
   const now = Date.now();
@@ -872,9 +1014,13 @@ function updateFlashStats() {
   const rate = Math.round(known * 100 / (vocab.length || 1));
   byId("flash-due").textContent = due;
   byId("flash-reviewed").textContent = reviewed;
-  byId("flash-rate").textContent = `${rate}%`;
-  byId("flash-progress").value = rate;
+  byId("flash-rate").textContent = known > 0 && rate === 0 ? "<1%" : `${rate}%`;
+  const progressEl = byId("flash-progress");
+  progressEl.max = vocab.length || 1;
+  progressEl.value = known;
+  byId("flash-status").hidden = practiceMode === "browse";
   byId("flash-status").textContent = `当前 ${deck.length} 张 · 已掌握 ${known}/${vocab.length} 个词`;
+  updateArchiveHeader();
 
   // Wake up at the next deadline or at local midnight, even with an empty deck.
   clearTimeout(refreshTimer);
@@ -883,21 +1029,33 @@ function updateFlashStats() {
   for (const { due } of cards.values()) if (due > now) wake = Math.min(wake, due);
   refreshTimer = setTimeout(() => {
     if (activeTab !== "flashcards") return;
-    if (flipped || (dictating && (answerInput.value || document.activeElement === answerInput))) updateFlashStats();
+    if (practiceMode === "browse" || flipped || (dictating && (answerInput.value || document.activeElement === answerInput))) updateFlashStats();
     else selectVocabGroup(vocabGroup);
   }, wake - now + 1);
 }
 
 function renderDeck() {
   flipped = false;
+  const browsing = practiceMode === "browse";
+  byId("flash-modes").hidden = browsing;
+  byId("vocab-browser").hidden = !browsing;
+  if (browsing) {
+    byId("flash-body").hidden = true;
+    byId("no-flash").hidden = true;
+    byId("flash-grades").hidden = true;
+    updateFlashStats();
+    speaker.stop();
+    renderVocabBrowser();
+    return;
+  }
   byId("flash-body").hidden = !deck.length;
   byId("no-flash").hidden = Boolean(deck.length);
   byId("flash-grades").hidden = true;
   updateFlashStats();
   speaker.stop();
   byId("no-flash").textContent = dictating
-    ? "当前范围没有可挖空的原句。试试「全部词卡」或切回翻卡模式。"
-    : "当前没有待刷词卡。可以切换分类或选择「全部词卡」。";
+    ? "当前范围没有可挖空的原句。试试「全部词卡」或切回翻卡复习。"
+    : "当前没有待刷词卡。可以切换分类、选择「全部词卡」或进入「词典用法」。";
   if (!deck.length) return;
   const term = deck[0];
   byId("dictation").hidden = !dictating;
@@ -919,9 +1077,11 @@ function matchesGroup(term) {
 
 function selectVocabGroup(group) {
   vocabGroup = group;
+  dictating = practiceMode === "dictate";
+  shownVocab = VOCAB_PAGE_SIZE;
   const terms = vocab.filter(term => matchesGroup(term) && (!dictating || makeCloze(term)));
   deck = reviewQueue(terms, cards, remembered, Date.now(), flashMode === "all");
-  setChoices(byId("practice-modes"), dictating ? "dictate" : "flip");
+  setChoices(byId("practice-modes"), practiceMode);
   setChoices(byId("flash-modes"), flashMode);
   setChoices(byId("vocab-groups"), group);
   renderDeck();
@@ -1011,10 +1171,24 @@ function rebuildVocabControls() {
 rebuildVocabControls();
 for (const control of byId("practice-modes").children) {
   control.addEventListener("click", () => {
-    dictating = control.dataset.choice === "dictate";
+    practiceMode = control.dataset.choice;
+    dictating = practiceMode === "dictate";
     selectVocabGroup(vocabGroup);
   });
 }
+byId("vocab-search")?.addEventListener("input", () => {
+  shownVocab = VOCAB_PAGE_SIZE;
+  renderVocabBrowser();
+});
+byId("vocab-sort")?.addEventListener("change", event => {
+  vocabSort = event.target.value;
+  shownVocab = VOCAB_PAGE_SIZE;
+  renderVocabBrowser();
+});
+byId("more-vocab")?.addEventListener("click", () => {
+  shownVocab += VOCAB_PAGE_SIZE;
+  renderVocabBrowser(true);
+});
 byId("flash-card").addEventListener("click", () => {
   flipped = !flipped;
   renderFlashSide();
@@ -1029,7 +1203,7 @@ for (const control of byId("flash-modes").children) {
   byId(id).addEventListener("click", () => advanceFlash(index + 1));
 });
 document.addEventListener("keydown", event => {
-  if (activeTab !== "flashcards" || !deck.length || event.defaultPrevented || event.isComposing ||
+  if (activeTab !== "flashcards" || practiceMode === "browse" || !deck.length || event.defaultPrevented || event.isComposing ||
       event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.isContentEditable ||
       event.target.closest("input, textarea, select, dialog, [role=textbox]") || byId("sync-sheet").open) return;
   if (!dictating && !event.target.closest(".audio-controls") && (event.code === "Space" || event.key === " ")) {
@@ -1041,8 +1215,7 @@ document.addEventListener("keydown", event => {
   }
 });
 
-byId("update-label").textContent = update.updated_at_local ? `更新 ${update.updated_at_local} · Mond ${posts.length} 条` : `Mond 共 ${posts.length} 条`;
-byId("new-count").textContent = `本次新增 ${update.new_count} 条`;
+updateArchiveHeader();
 byId("batch-label").textContent = update.latest_batch_at_local ? `${update.latest_batch_at_local} · ${latestBatch.size} 条` : "暂无增量批次";
 renderProfiles();
 renderGossip();

@@ -311,6 +311,79 @@ function isPostUnread(post, readSet, legacyReadIds) {
   return !keys.some(k => readSet.has(k));
 }
 
+const USAGE_LABEL_RE = /^(用法补充|近义\/对比|用法|语气|对比|注意|搭配|场景|说话人)[:：]\s*(.+)$/;
+
+function parseUsageNote(note) {
+  if (typeof note !== "string" || !note.trim()) return [];
+  const rows = [];
+  for (const raw of note.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    const match = USAGE_LABEL_RE.exec(line);
+    if (match) rows.push({ label: match[1], text: match[2].trim() });
+    else rows.push({ label: "", text: line });
+  }
+  return rows;
+}
+
+function normalizeSearchText(value) {
+  return String(value || "").normalize("NFKC").toLowerCase()
+    .replace(/[ァ-ヶ]/gu, c => String.fromCodePoint(c.codePointAt(0) - 96));
+}
+
+function filterVocab(terms, { category = "全部", query = "", remembered = new Set(), sort = "freq" } = {}) {
+  const normalized = normalizeSearchText(query).trim();
+  const parts = normalized ? normalized.split(/\s+/).filter(Boolean) : [];
+  const indexed = (terms || []).map((term, index) => ({ term, index }));
+  const matched = indexed.filter(({ term }) => {
+    if (category === "未掌握") {
+      if (remembered.has(term.word)) return false;
+    } else if (category && category !== "全部" && term.category !== category) {
+      return false;
+    }
+    if (!parts.length) return true;
+    const haystack = normalizeSearchText([
+      term.word,
+      term.reading,
+      term.meaning,
+      term.category,
+      term.note,
+      ...(Array.isArray(term.examples) ? term.examples.map(ex => ex?.text) : []),
+    ].filter(Boolean).join("\n"));
+    return parts.every(part => haystack.includes(part));
+  });
+  const queryRank = term => {
+    if (!normalized) return 0;
+    const wordKey = normalizeSearchText(term.word).trim();
+    const readKey = normalizeSearchText(term.reading).trim();
+    if (wordKey === normalized || readKey === normalized) return 0;
+    const wordParts = wordKey.split(/\s*(?:\/|・)\s*/).filter(Boolean);
+    const readParts = readKey.split(/\s*(?:\/|・)\s*/).filter(Boolean);
+    if (wordParts.includes(normalized) || readParts.includes(normalized)) return 0;
+    if (wordKey.includes(normalized) || readKey.includes(normalized)) return 1;
+    return 2;
+  };
+  const freqOf = term => Number.isFinite(term.freq) ? term.freq : (Array.isArray(term.examples) ? term.examples.length : 0);
+  if (sort === "freq") {
+    matched.sort((a, b) => (queryRank(a.term) - queryRank(b.term)) || (freqOf(b.term) - freqOf(a.term)) || (a.index - b.index));
+  } else if (sort === "unmastered") {
+    matched.sort((a, b) => {
+      const ka = remembered.has(a.term.word) ? 1 : 0;
+      const kb = remembered.has(b.term.word) ? 1 : 0;
+      return (queryRank(a.term) - queryRank(b.term)) || (ka - kb) || (freqOf(b.term) - freqOf(a.term)) || (a.index - b.index);
+    });
+  } else if (sort === "recent") {
+    matched.sort((a, b) => {
+      const da = String(a.term.added_at || "");
+      const db = String(b.term.added_at || "");
+      return (queryRank(a.term) - queryRank(b.term)) || db.localeCompare(da) || (freqOf(b.term) - freqOf(a.term)) || (a.index - b.index);
+    });
+  } else if (normalized) {
+    matched.sort((a, b) => (queryRank(a.term) - queryRank(b.term)) || (a.index - b.index));
+  }
+  return matched.map(item => item.term);
+}
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { normalizeUrl, learningUrl, formatAnalysis, schedule, reviewQueue, flashStats, encodeProgress, decodeProgress, loadFlashProgress, countMemberTags, resolveMemberNames, matchesSearchQuery, isPostUnread, VOCAB_CATEGORIES, normalizeVocabExamples, validateVocabEntry, vocabExampleKey, isVocabPatchPending, mergeVocabEntry };
+  module.exports = { normalizeUrl, learningUrl, formatAnalysis, schedule, reviewQueue, flashStats, encodeProgress, decodeProgress, loadFlashProgress, countMemberTags, resolveMemberNames, matchesSearchQuery, isPostUnread, VOCAB_CATEGORIES, normalizeVocabExamples, validateVocabEntry, vocabExampleKey, isVocabPatchPending, mergeVocabEntry, parseUsageNote, filterVocab };
 }

@@ -156,7 +156,26 @@ function createSpeaker(host) {
   return { speak, stop };
 }
 
+function highlightTermParts(text, term, variantsMap = defaultWordVariants) {
+  if (typeof text !== "string" || !text) return [];
+  const forms = termForms(term, variantsMap);
+  if (!forms.length) return [{ text, hit: false }];
+  const pattern = new RegExp(forms.map(escapeFormPattern).join("|"), "giu");
+  const parts = [];
+  let offset = 0;
+  for (const match of text.matchAll(pattern)) {
+    const start = match.index;
+    const matched = match[0];
+    if (!matched) continue;
+    if (start > offset) parts.push({ text: text.slice(offset, start), hit: false });
+    parts.push({ text: matched, hit: true });
+    offset = start + matched.length;
+  }
+  if (offset < text.length) parts.push({ text: text.slice(offset), hit: false });
+  return parts.length ? parts : [{ text, hit: false }];
+}
+
 if (typeof module !== "undefined" && module.exports) {
   try { setWordVariants(require("./word_variants.json")); } catch {}
-  module.exports = { normalizeAnswer, checkAnswer, makeCloze, japaneseVoice, createSpeaker, setWordVariants, termForms };
+  module.exports = { normalizeAnswer, checkAnswer, makeCloze, highlightTermParts, japaneseVoice, createSpeaker, setWordVariants, termForms };
 }

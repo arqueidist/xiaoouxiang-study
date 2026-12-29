@@ -63,6 +63,22 @@ def check_viewport(browser, url, width, height):
     def state():
         return json.loads(page.evaluate("key => localStorage.getItem(key)", KEY))
 
+    # Default landing tab is learning-first flashcards.
+    assert loc("#flashcards").is_visible() and loc("[role=tabpanel]:visible").count() == 1
+    check("flashcards-landing", True)
+
+    # Test the new Usage Dictionary (browse) mode before switching tabs.
+    click('#practice-modes [data-choice="browse"]')
+    assert loc("#vocab-browser").is_visible() and not loc("#flash-body").is_visible()
+    assert loc(".vocab-card").count() >= 10
+    assert loc(".vocab-card .usage-row").first.is_visible()
+    loc("#vocab-search").fill("バズる")
+    assert loc(".vocab-card").count() >= 1 and "バズる" in loc(".vocab-card .vocab-word").first.inner_text()
+    check("vocab-browser", True)
+    loc("#vocab-search").fill("")
+    click('#practice-modes [data-choice="flip"]')
+    assert loc("#flash-card").is_visible()
+
     for tab in ("reader", "profiles", "flashcards", "gossip"):
         click("#tab-" + tab)
         assert loc("#" + tab).is_visible() and loc("[role=tabpanel]:visible").count() == 1
@@ -75,9 +91,16 @@ def check_viewport(browser, url, width, height):
     click(".gossip-card .listen")
     assert page.evaluate("spoken.at(-1)[1]") == "ja-JP"
     click(".gossip-card .word-hit")
+    assert loc("#definition-usage").is_visible()
+    hit_word = loc("#definition-word").inner_text()
     click("#definition-audio .listen")
     assert page.evaluate("spoken.at(-1)[0]") == loc("#definition-reading").inner_text()
-    click("#close-definition")
+    click("#definition-to-dict")
+    assert loc("#vocab-browser").is_visible()
+    assert loc(".vocab-card .vocab-word").first.inner_text() == hit_word
+    loc("#vocab-search").fill("")
+    click('#practice-modes [data-choice="flip"]')
+    click("#tab-gossip")
     click("#toggle-selection")
     inputs = loc(".post-select")
     box = inputs.first.bounding_box()
@@ -207,7 +230,7 @@ def check_viewport(browser, url, width, height):
     click("#remember")
     assert term["word"] in state()["remembered"] and field.input_value() == ""
     click("#reveal-answer")
-    assert loc("#flash-grades").is_visible()
+    assert loc("#flash-grades").is_visible() and loc("#dictation-usage").is_visible()
     click('#practice-modes [data-choice="flip"]')
     assert loc("#flash-card").is_visible() and not loc("#flash-grades").is_visible()
     legacy = payload["vocab"][0]["word"]

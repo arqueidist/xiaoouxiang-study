@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f5ef" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#171e1b" media="(prefers-color-scheme: dark)">
-  <meta name="description" content="Mond 日文问答精读、成员档案与饭圈词汇学习手帖。">
-  <title>推し手帖 · 吃瓜与日语学习</title>
+  <meta name="description" content="日语饭圈黑话、SNS高频口语、敬语切换与真实原帖语境学习手帖。">
+  <title>推し語手帖 · 日语黑话与用法学习</title>
   <style><!-- SITE_STYLES --></style>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icon-192.png">
@@ -17,16 +17,16 @@
     <header class="masthead">
       <img src="./icon-192.png" width="42" height="42" alt="" class="brand-icon">
       <div>
-        <div class="brand" lang="ja">推し手帖</div>
+        <div class="brand" lang="ja">推し語手帖</div>
         <div class="archive-meta"><span id="update-label"></span><span id="new-count"></span></div>
       </div>
-      <button type="button" id="open-sync" class="secondary header-sync" aria-haspopup="dialog" aria-controls="sync-sheet">🔄 刷新</button>
+      <button type="button" id="open-sync" class="secondary header-sync" aria-haspopup="dialog" aria-controls="sync-sheet">⚙️ 导入/同步</button>
     </header>
 
     <main>
-      <section id="gossip" role="tabpanel" aria-labelledby="tab-gossip">
+      <section id="gossip" role="tabpanel" aria-labelledby="tab-gossip" hidden>
         <div class="import-heading">
-          <h1>吃瓜</h1>
+          <h1>原帖存档</h1>
           <button type="button" id="toggle-selection" class="secondary" aria-pressed="false" aria-controls="selection-bar">勾选导出</button>
         </div>
         <div id="feed-groups" class="choices filter-strip" role="group" aria-label="阵营"></div>
@@ -62,7 +62,7 @@
       </section>
 
       <section id="reader" role="tabpanel" aria-labelledby="tab-reader" hidden>
-        <h1>学习</h1>
+        <h1>语境精读</h1>
         <div id="study-sources" class="choices" role="group" aria-label="学习内容">
           <button type="button" id="study-all" data-choice="all" aria-pressed="true">全部学习内容</button>
           <button type="button" id="study-mond" data-choice="mond" aria-pressed="false">Mond 问答</button>
@@ -108,9 +108,9 @@
         </div>
       </section>
 
-      <section id="flashcards" role="tabpanel" aria-labelledby="tab-flashcards" hidden>
+      <section id="flashcards" role="tabpanel" aria-labelledby="tab-flashcards">
         <div class="import-heading">
-          <h1>闪卡</h1>
+          <h1>词库与闪卡</h1>
           <button type="button" id="open-backup" class="secondary" aria-expanded="false" aria-controls="flash-backup">进度备份</button>
         </div>
         <div class="card" id="flash-backup" hidden>
@@ -130,7 +130,8 @@
         </div>
         <progress id="flash-progress" aria-label="总掌握率" max="100" value="0"></progress>
         <div class="choices" id="practice-modes" role="group" aria-label="练习方式">
-          <button type="button" data-choice="flip">翻卡模式</button>
+          <button type="button" data-choice="flip">翻卡复习</button>
+          <button type="button" data-choice="browse">词典用法</button>
           <button type="button" data-choice="dictate">挖空听写</button>
         </div>
         <div class="choices" id="flash-modes" role="group" aria-label="复习范围">
@@ -139,8 +140,24 @@
         </div>
         <div class="choices" id="vocab-groups" role="group" aria-label="词汇分类"></div>
         <p id="flash-status" class="reader-status" aria-live="polite"></p>
+        <div id="vocab-browser" hidden>
+          <div class="vocab-toolbar">
+            <input id="vocab-search" type="search" placeholder="搜索日语词、假名、中文释义、用法或例句…" aria-label="搜索词库" autocomplete="off">
+            <select id="vocab-sort" aria-label="词库排序">
+              <option value="freq">原帖高频优先</option>
+              <option value="unmastered">未掌握优先</option>
+              <option value="recent">最新收录优先</option>
+              <option value="default">词库默认顺序</option>
+            </select>
+          </div>
+          <p id="vocab-browser-status" class="reader-status" aria-live="polite"></p>
+          <div id="vocab-list" class="vocab-list"></div>
+          <div id="vocab-empty" class="card empty" hidden>没有匹配当前条件的词条，试试清空搜索或切换分类。</div>
+          <button type="button" id="more-vocab" class="secondary more-gossip" hidden>加载更多词条</button>
+        </div>
         <div id="flash-body">
           <button id="flash-card" type="button" class="flash-card" aria-expanded="false" aria-controls="flash-back">
+            <span id="flash-meta" class="flash-meta"></span>
             <span id="flash-word" lang="ja"></span>
             <span id="flash-hint" class="flash-hint">点按翻面</span>
             <span id="flash-back" hidden><span id="flash-reading" lang="ja"></span><span id="flash-meaning"></span><span id="flash-note" class="flash-note" hidden></span></span>
@@ -156,6 +173,7 @@
               <button type="button" class="secondary" id="reveal-answer">看答案</button>
             </div>
             <p id="dictation-result" role="status"></p>
+            <div id="dictation-usage" class="flash-note" hidden></div>
           </form>
           <div id="flash-examples" class="card examples" hidden></div>
           <div class="action-row" id="flash-grades" hidden>
@@ -172,33 +190,47 @@
 
   <nav class="bottom-bar" aria-label="主导航">
     <div class="tabs" role="tablist" aria-label="阅读分区">
-      <button type="button" id="tab-gossip" role="tab" aria-controls="gossip" aria-selected="true"><span class="mode-icon" aria-hidden="true">🍉</span>吃瓜</button>
-      <button type="button" id="tab-reader" role="tab" aria-controls="reader" aria-selected="false" tabindex="-1"><span class="mode-icon" aria-hidden="true">📖</span>学习</button>
+      <button type="button" id="tab-flashcards" role="tab" aria-controls="flashcards" aria-selected="true"><span class="mode-icon" aria-hidden="true">🃏</span>词库闪卡</button>
+      <button type="button" id="tab-reader" role="tab" aria-controls="reader" aria-selected="false" tabindex="-1"><span class="mode-icon" aria-hidden="true">📖</span>语境精读</button>
+      <button type="button" id="tab-gossip" role="tab" aria-controls="gossip" aria-selected="false" tabindex="-1"><span class="mode-icon" aria-hidden="true">🍉</span>原帖存档</button>
       <button type="button" id="tab-profiles" role="tab" aria-controls="profiles" aria-selected="false" tabindex="-1"><span class="mode-icon" aria-hidden="true">🗂️</span>档案</button>
-      <button type="button" id="tab-flashcards" role="tab" aria-controls="flashcards" aria-selected="false" tabindex="-1"><span class="mode-icon" aria-hidden="true">🃏</span>闪卡</button>
     </div>
   </nav>
 
   <aside id="definition" class="definition card" aria-labelledby="definition-word" hidden>
     <div class="definition-top">
-      <div><strong id="definition-word" lang="ja"></strong> <span id="definition-reading" lang="ja"></span></div>
+      <div><strong id="definition-word" lang="ja"></strong> <span id="definition-reading" lang="ja"></span> <span id="definition-category" class="name-tag"></span></div>
       <button type="button" id="close-definition" aria-label="关闭词义">×</button>
     </div>
     <p id="definition-meaning"></p>
+    <div id="definition-usage" class="flash-note" hidden></div>
     <div id="definition-audio"></div>
-    <button type="button" id="definition-progress" class="secondary"></button>
+    <div class="definition-actions">
+      <button type="button" id="definition-progress" class="secondary"></button>
+      <button type="button" id="definition-to-dict" class="secondary">在词典中查看</button>
+    </div>
   </aside>
 
   <dialog id="sync-sheet" class="sync-sheet card" aria-labelledby="sync-title">
     <header class="sync-heading">
-      <h2 id="sync-title">刷新与同步</h2>
+      <h2 id="sync-title">词库导入与同步</h2>
       <button type="button" id="close-sync" class="secondary" autofocus>关闭</button>
     </header>
     <dl class="sync-data">
       <div><dt>构建时间</dt><dd><time id="build-time"></time></dd></div>
-      <div><dt>Mond 问答</dt><dd id="sync-mond-count"></dd></div>
+      <div><dt>收录词条</dt><dd id="sync-vocab-count"></dd></div>
+      <div><dt>原帖存档</dt><dd id="sync-mond-count"></dd></div>
     </dl>
     <dl id="sync-feed-counts" class="sync-counts" aria-label="各阵营吃瓜条数"></dl>
+    <details id="import-panel" class="export-panel">
+      <summary id="import-summary">📥 导入词条/字幕摘录补丁（patch.json）</summary>
+      <textarea id="import-input" rows="6" placeholder="可直接粘贴字幕摘录或 AI 精读的整段回复（会自动提取 JSON 补丁），或点下方选择 .json 文件"></textarea>
+      <div class="import-actions"><label class="secondary import-file">选择 .json 文件<input type="file" id="import-file" accept=".json,application/json,text/plain"></label><button type="button" id="import-parse" class="secondary">解析并预览</button><button type="button" id="import-clear" class="secondary">清空</button></div>
+      <div id="import-preview" hidden></div>
+      <div class="import-actions"><button type="button" id="import-apply-local" class="secondary" disabled>仅在本机立即生效</button><button type="button" id="import-apply-cloud" class="primary" disabled>导入云端并重新部署</button><button type="button" id="import-download" class="secondary" disabled>下载 patch.json</button></div>
+      <div id="import-local-bar" hidden><p id="import-local-count"></p><div class="import-actions"><button type="button" id="import-export-local" class="secondary">导出本机补丁</button><button type="button" id="import-clear-local" class="secondary">清除本机临时补丁</button></div></div>
+      <p id="import-status" class="sync-note" role="status" aria-live="polite"></p><a id="import-run-link" target="_blank" rel="noopener noreferrer" hidden>查看这次导入运行 ↗</a>
+    </details>
     <details id="export-panel" class="export-panel">
       <summary id="export-summary">📋 选帖导出（发给 AI 精读）</summary>
       <div id="export-controls" class="export-controls">
@@ -234,39 +266,33 @@
       <p id="copy-status" class="sync-note" role="status" aria-live="polite"></p>
       <textarea id="copy-fallback" rows="5" aria-label="已选待精读新帖原文" readonly hidden></textarea>
     </details>
-    <details id="import-panel" class="export-panel">
-      <summary id="import-summary">📥 导入 Gemini 分析补丁（patch.json）</summary>
-      <textarea id="import-input" rows="6" placeholder="可直接粘贴 Gemini 的整段回复（会自动提取 JSON 补丁），或点下方选择 .json 文件"></textarea>
-      <div class="import-actions"><label class="secondary import-file">选择 .json 文件<input type="file" id="import-file" accept=".json,application/json,text/plain"></label><button type="button" id="import-parse" class="secondary">解析并预览</button><button type="button" id="import-clear" class="secondary">清空</button></div>
-      <div id="import-preview" hidden></div>
-      <div class="import-actions"><button type="button" id="import-apply-local" class="secondary" disabled>仅在本机立即生效</button><button type="button" id="import-apply-cloud" class="primary" disabled>导入云端并重新部署</button><button type="button" id="import-download" class="secondary" disabled>下载 patch.json</button></div>
-      <div id="import-local-bar" hidden><p id="import-local-count"></p><div class="import-actions"><button type="button" id="import-export-local" class="secondary">导出本机补丁</button><button type="button" id="import-clear-local" class="secondary">清除本机临时补丁</button></div></div>
-      <p id="import-status" class="sync-note" role="status" aria-live="polite"></p><a id="import-run-link" target="_blank" rel="noopener noreferrer" hidden>查看这次导入运行 ↗</a>
-    </details>
-    <label for="sync-crawl-scope">云端抓取范围</label>
-    <select id="sync-crawl-scope">
-      <option value="incremental">常规增量（仅抓最新）</option>
-      <option value="recent_50">补抓最近 50 条</option>
-      <option value="recent_150">补抓最近 150 条</option>
-      <option value="full">全量补抓</option>
-    </select>
-    <button type="button" id="dispatch-sync" class="primary">立即触发云端抓取</button>
-    <p id="sync-status" class="sync-note" role="status" aria-live="polite"></p>
-    <a id="manual-sync" href="https://github.com/arqueidist/xiaoouxiang-study/actions/workflows/daily_update.yml" target="_blank" rel="noopener noreferrer" hidden>前往 GitHub Actions 手动点运行 ↗</a>
-    <a id="sync-run-link" target="_blank" rel="noopener noreferrer" hidden>查看这次运行 ↗</a>
-    <button type="button" id="reload-latest" class="primary" hidden>重载最新页面</button>
-    <details id="token-settings" class="token-settings">
-      <summary>GitHub Token 设置</summary>
-      <p class="sync-note">为此仓库创建细粒度 Token，并授予 Actions 读写权限。Token 只保存在当前浏览器。</p>
-      <form id="token-form" autocomplete="off">
-        <label for="sync-token">GitHub Token</label>
-        <input id="sync-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
-        <div class="token-actions">
-          <button type="submit" class="secondary">保存 Token</button>
-          <button type="button" id="remove-token" class="secondary" hidden>清除 Token</button>
-        </div>
-      </form>
-      <p id="token-status" class="sync-note" role="status"></p>
+    <details id="crawl-panel" class="export-panel">
+      <summary>☁️ 云端抓取设置（博主停更备用）</summary>
+      <label for="sync-crawl-scope">云端抓取范围</label>
+      <select id="sync-crawl-scope">
+        <option value="incremental">常规增量（仅抓最新）</option>
+        <option value="recent_50">补抓最近 50 条</option>
+        <option value="recent_150">补抓最近 150 条</option>
+        <option value="full">全量补抓</option>
+      </select>
+      <button type="button" id="dispatch-sync" class="primary">立即触发云端抓取</button>
+      <p id="sync-status" class="sync-note" role="status" aria-live="polite"></p>
+      <a id="manual-sync" href="https://github.com/arqueidist/xiaoouxiang-study/actions/workflows/daily_update.yml" target="_blank" rel="noopener noreferrer" hidden>前往 GitHub Actions 手动点运行 ↗</a>
+      <a id="sync-run-link" target="_blank" rel="noopener noreferrer" hidden>查看这次运行 ↗</a>
+      <button type="button" id="reload-latest" class="primary" hidden>重载最新页面</button>
+      <details id="token-settings" class="token-settings">
+        <summary>GitHub Token 设置</summary>
+        <p class="sync-note">为此仓库创建细粒度 Token，并授予 Actions 读写权限。Token 只保存在当前浏览器。</p>
+        <form id="token-form" autocomplete="off">
+          <label for="sync-token">GitHub Token</label>
+          <input id="sync-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <div class="token-actions">
+            <button type="submit" class="secondary">保存 Token</button>
+            <button type="button" id="remove-token" class="secondary" hidden>清除 Token</button>
+          </div>
+        </form>
+        <p id="token-status" class="sync-note" role="status"></p>
+      </details>
     </details>
     <button type="button" id="clear-sync-cache" class="secondary">强制清理缓存并重载</button>
   </dialog>
