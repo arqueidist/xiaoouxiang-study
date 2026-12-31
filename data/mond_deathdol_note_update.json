@@ -1,11 +1,22 @@
 {
-  "latest_batch_at": "2026-12-28T04:16:40+00:00",
+  "latest_batch_at": "2026-12-31T19:23:23+00:00",
   "latest_batch_ids": [
-    "z1y1qln5tgnydeg"
+    "inxrwbj1vckt21w",
+    "v8sp96n0djn8art"
   ],
-  "updated_at": "2026-12-31T04:41:10+00:00",
-  "new_count": 0,
+  "updated_at": "2026-12-31T19:23:23+00:00",
+  "new_count": 2,
   "seen_ids": [
+    "94tskz7od2epyu4",
+    "inxrwbj1vckt21w",
+    "th7krwfye8upzp4",
+    "iio6urk25p3vgbb",
+    "khka85ylsd4pblf",
+    "zucti8iajklaldo",
+    "aiv07zp9tbjv9gb",
+    "ae6a5yavcv5q8fn",
+    "v8sp96n0djn8art",
+    "31ly9uwoqymgb8h",
     "cujbn0yue3x4ydq",
     "ujzg2ofpc3imf5b",
     "15y4723m48smp35",
@@ -195,16 +206,6 @@
     "4rpzb5itnalzscc",
     "eq8v2y2pq0ibqso",
     "rm8efdnv137wdwc",
-    "n5tvgve2p39y3a8",
-    "71e4l9wq2x7jf3x",
-    "fd3e4j1tns76wfw",
-    "a7h2et4r27usvv6",
-    "ibynsu4aajvbant",
-    "ls6qdszowwrmqy4",
-    "u1qlksfn0hxiya0",
-    "khvqci59tuhur3j",
-    "2g7jj7s85fevnkd",
-    "ka4gcz5hrxffulh",
-    "e7bsvzd8xn9nkwg"
+    "n5tvgve2p39y3a8"
   ]
 }

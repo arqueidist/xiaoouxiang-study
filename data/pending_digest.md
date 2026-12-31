@@ -4,7 +4,25 @@
 
 请按固定四步顺序分析（先讲瓜 → 再拆词 → 更新成员档案 → 最后给标准格式 patch.json，包含 vocab、profiles 和 notes，按原帖 URL 索引）。
 
-## 1. Mond · DEATHDOL_NOTE · 2026-12-28 11:23（北京时间）
+## 1. Mond · DEATHDOL_NOTE · 2026-12-31 15:21（北京时间）
+
+原帖 URL：https://mond.how/topics/i2pcnogvdxo89kd/inxrwbj1vckt21w
+
+佐々木舞香と日向亘が復縁した情報が流れてきたのですが本当なんですか？
+
+
+
+## 2. Mond · DEATHDOL_NOTE · 2026-12-31 15:14（北京时间）
+
+原帖 URL：https://mond.how/topics/xe8rf79lhdr03b2/v8sp96n0djn8art
+
+ケンティーとイコラブがコラボしたから来年はチョコメラカバーしたまさをくんとノイミーのコラボですかね？
+
+世の中何が起きるかわからないから可能性は0じゃないですよね
+
+ボクなんかとコラボしたら解散しますよ
+
+## 3. Mond · DEATHDOL_NOTE · 2026-12-28 11:23（北京时间）
 
 原帖 URL：https://mond.how/topics/n0vchhmomf0nt4a/z1y1qln5tgnydeg
 
@@ -12,7 +30,7 @@
 
 アーティストからすると普通
 
-## 2. Mond · DEATHDOL_NOTE · 2026-12-26 04:37（北京时间）
+## 4. Mond · DEATHDOL_NOTE · 2026-12-26 04:37（北京时间）
 
 原帖 URL：https://mond.how/topics/xwshtakzjc8d5z5/fhjwx8pzye66s4m
 
@@ -24,7 +42,7 @@
 
 
 
-## 3. Mond · DEATHDOL_NOTE · 2026-12-22 13:58（北京时间）
+## 5. Mond · DEATHDOL_NOTE · 2026-12-22 13:58（北京时间）
 
 原帖 URL：https://mond.how/topics/b6wfluxdds20783/wr1ygkr0iqsxysc
 
@@ -37,7 +55,7 @@ https://x.com/gagada721/status/2135149978859549115?a=yySwClxJ04pQ0eaFnXI&s=46
 
 Juice=Juice以外のアイドルを歌が上手いと思ったことはないです。イコラブも好きだけど歌唱力はないです。
 
-## 4. Mond · DEATHDOL_NOTE · 2026-12-20 17:35（北京时间）
+## 6. Mond · DEATHDOL_NOTE · 2026-12-20 17:35（北京时间）
 
 原帖 URL：https://mond.how/topics/ybsghj7np6ke1p2/ls5rtmvnkd33s58
 
@@ -45,7 +63,7 @@ Juice=Juice以外のアイドルを歌が上手いと思ったことはないで
 
 イコラブの会だけ
 
-## 5. Mond · DEATHDOL_NOTE · 2026-12-15 09:21（北京时间）
+## 7. Mond · DEATHDOL_NOTE · 2026-12-15 09:21（北京时间）
 
 原帖 URL：https://mond.how/topics/5h0giu4km5axbwo/48xvh4udjsgiu02
 
@@ -53,7 +71,7 @@ Juice=Juice以外のアイドルを歌が上手いと思ったことはないで
 
 
 
-## 6. Mond · DEATHDOL_NOTE · 2026-12-15 09:15（北京时间）
+## 8. Mond · DEATHDOL_NOTE · 2026-12-15 09:15（北京时间）
 
 原帖 URL：https://mond.how/topics/oikyoqwzfmse83g/iowb7u3g9aqudht
 
@@ -63,7 +81,7 @@ Juice=Juice以外のアイドルを歌が上手いと思ったことはないで
 
 ニアジョイは過去のタレコミ？
 
-## 7. Mond · DEATHDOL_NOTE · 2026-12-15 01:54（北京时间）
+## 9. Mond · DEATHDOL_NOTE · 2026-12-15 01:54（北京时间）
 
 原帖 URL：https://mond.how/topics/ka2xa1kiz7yngv9/6fxy8166oiibtv0
 
@@ -75,7 +93,7 @@ Juice=Juice以外のアイドルを歌が上手いと思ったことはないで
 
 
 
-## 8. Mond · DEATHDOL_NOTE · 2026-12-15 01:04（北京时间）
+## 10. Mond · DEATHDOL_NOTE · 2026-12-15 01:04（北京时间）
 
 原帖 URL：https://mond.how/topics/f5r0wcefknlnnym/37pqwplnambdttv
 
@@ -83,7 +101,7 @@ Juice=Juice以外のアイドルを歌が上手いと思ったことはないで
 
 
 
-## 9. Mond · DEATHDOL_NOTE · 2026-12-15 01:02（北京时间）
+## 11. Mond · DEATHDOL_NOTE · 2026-12-15 01:02（北京时间）
 
 原帖 URL：https://mond.how/topics/m6xowp4jcuzjyme/10v8j2sf06p8wai
 
@@ -93,7 +111,7 @@ Juice=Juice以外のアイドルを歌が上手いと思ったことはないで
 
 前の投稿も見れます！
 
-## 10. Mond · DEATHDOL_NOTE · 2026-12-14 20:53（北京时间）
+## 12. Mond · DEATHDOL_NOTE · 2026-12-14 20:53（北京时间）
 
 原帖 URL：https://mond.how/topics/jxittnfz6yrjtn7/170qgl47iwnwked
 
@@ -101,7 +119,7 @@ Juice=Juice以外のアイドルを歌が上手いと思ったことはないで
 
 
 
-## 11. Mond · DEATHDOL_NOTE · 2026-12-14 20:52（北京时间）
+## 13. Mond · DEATHDOL_NOTE · 2026-12-14 20:52（北京时间）
 
 原帖 URL：https://mond.how/topics/i4pjlrphrydfnd2/3l27krpm4ydshqy
 
@@ -113,7 +131,7 @@ Juice=Juice以外のアイドルを歌が上手いと思ったことはないで
 
 
 
-## 12. Mond · DEATHDOL_NOTE · 2026-12-14 20:51（北京时间）
+## 14. Mond · DEATHDOL_NOTE · 2026-12-14 20:51（北京时间）
 
 原帖 URL：https://mond.how/topics/3jz9hz9khzc7gaa/w7o9dc3kwf2uho9
 
@@ -128,7 +146,7 @@ Juice=Juice以外のアイドルを歌が上手いと思ったことはないで
 
 
 
-## 13. Mond · DEATHDOL_NOTE · 2026-12-14 20:51（北京时间）
+## 15. Mond · DEATHDOL_NOTE · 2026-12-14 20:51（北京时间）
 
 原帖 URL：https://mond.how/topics/rbok0kbvccdyhkt/72yji0ltm508dtj
 
@@ -136,7 +154,7 @@ Juice=Juice以外のアイドルを歌が上手いと思ったことはないで
 
 
 
-## 14. Mond · DEATHDOL_NOTE · 2026-12-14 16:35（北京时间）
+## 16. Mond · DEATHDOL_NOTE · 2026-12-14 16:35（北京时间）
 
 原帖 URL：https://mond.how/topics/qpa0cjmz3n18yst/8pi7j67uwzer9is
 
@@ -144,7 +162,7 @@ Juice=Juice以外のアイドルを歌が上手いと思ったことはないで
 
 100%事実なので何も来てません。
 
-## 15. Mond · DEATHDOL_NOTE · 2026-12-14 16:32（北京时间）
+## 17. Mond · DEATHDOL_NOTE · 2026-12-14 16:32（北京时间）
 
 原帖 URL：https://mond.how/topics/ypcxpu02dq6w7y3/kpnzwgwl8pg7ft4
 
@@ -152,7 +170,7 @@ Juice=Juice以外のアイドルを歌が上手いと思ったことはないで
 
 一応証拠写真をお送りいただけますか？
 
-## 16. Mond · DEATHDOL_NOTE · 2026-12-12 14:33（北京时间）
+## 18. Mond · DEATHDOL_NOTE · 2026-12-12 14:33（北京时间）
 
 原帖 URL：https://mond.how/topics/uj8eizdtjvcwo81/xoqe4ty2dp9jd58
 
@@ -163,7 +181,7 @@ Juice=Juice以外のアイドルを歌が上手いと思ったことはないで
 
 不可能です
 
-## 17. Mond · DEATHDOL_NOTE · 2026-12-11 11:32（北京时间）
+## 19. Mond · DEATHDOL_NOTE · 2026-12-11 11:32（北京时间）
 
 原帖 URL：https://mond.how/topics/b5v7u8kudrhpfw0/gns8znux220fyrm
 
@@ -171,7 +189,7 @@ Juice=Juice以外のアイドルを歌が上手いと思ったことはないで
 
 真相はわからないです
 
-## 18. Mond · DEATHDOL_NOTE · 2026-12-10 13:21（北京时间）
+## 20. Mond · DEATHDOL_NOTE · 2026-12-10 13:21（北京时间）
 
 原帖 URL：https://mond.how/topics/figytkalbqji47s/i3fml9k2bdznkme
 
@@ -179,7 +197,7 @@ Juice=Juice以外のアイドルを歌が上手いと思ったことはないで
 
 イコラブに迷惑がかかるからです。
 
-## 19. Mond · tomoko_equall · 2026-12-09 18:02（北京时间）
+## 21. Mond · tomoko_equall · 2026-12-09 18:02（北京时间）
 
 原帖 URL：https://mond.how/topics/8piawhfxpf53qi2/z0iappjsm6ejfko
 
@@ -191,7 +209,7 @@ FNSめちゃくちゃ良かったんだけど、ちょこもなかのいちゃ�
 
 私は要らない派♫もう飽きた
 
-## 20. Mond · tomoko_equall · 2026-12-09 18:01（北京时间）
+## 22. Mond · tomoko_equall · 2026-12-09 18:01（北京时间）
 
 原帖 URL：https://mond.how/topics/o6wph8wuf9fp0an/zwsmjhfygtre6pr
 
@@ -203,7 +221,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 宮野ちゃんとももきゅんのハモリで震えたwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
 
-## 21. Mond · tomoko_equall · 2026-12-09 17:47（北京时间）
+## 23. Mond · tomoko_equall · 2026-12-09 17:47（北京时间）
 
 原帖 URL：https://mond.how/topics/94xs7zi8omqxf91/dkednnm4a07nipw
 
@@ -217,7 +235,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 宮野ちゃん今でもめちゃくちゃ可愛いのにこれからアイドル業界に揉まれてどれだけ可愛くなるのか天井見えなくて怖いよねw歌唱力も群を抜いてるし愛嬌もあって楽しみ
 
-## 22. Mond · tomoko_equall · 2026-12-09 17:43（北京时间）
+## 24. Mond · tomoko_equall · 2026-12-09 17:43（北京时间）
 
 原帖 URL：https://mond.how/topics/7gag8tghhotvx1q/vuz9xtiuws9ue5o
 
@@ -231,7 +249,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 私接触したことないんだよねー、ご存知の方教えてあげてください。
 
-## 23. Mond · tomoko_equall · 2026-12-09 17:42（北京时间）
+## 25. Mond · tomoko_equall · 2026-12-09 17:42（北京时间）
 
 原帖 URL：https://mond.how/topics/lleavfpv9rkiw4b/pvxfr6pxklfj1m4
 
@@ -239,7 +257,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 ひれ伏す。まず今金使ってる奴が偉いから。
 
-## 24. Mond · tomoko_equall · 2026-12-08 14:27（北京时间）
+## 26. Mond · tomoko_equall · 2026-12-08 14:27（北京时间）
 
 原帖 URL：https://mond.how/topics/vecgc92rh3m7hcr/6v1t5pt9di22u9p
 
@@ -247,7 +265,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 今でもっていうかずーーっと私がオタクをしてる一番は推しだよ。推しが好きだからこそ推しが大切に思ってるグループも好き。もっといえば推しがいないグループは興味なくなるかなー。
 
-## 25. Mond · tomoko_equall · 2026-12-08 14:24（北京时间）
+## 27. Mond · tomoko_equall · 2026-12-08 14:24（北京时间）
 
 原帖 URL：https://mond.how/topics/ko4pgbd2ebq8wii/hm4max2y8gjvguo
 
@@ -255,7 +273,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 好きでも嫌いでもない。好きなグループのプロデューサーってだけ。
 
-## 26. Mond · tomoko_equall · 2026-12-08 14:24（北京时间）
+## 28. Mond · tomoko_equall · 2026-12-08 14:24（北京时间）
 
 原帖 URL：https://mond.how/topics/l0ek7g7o8vcgorb/agtoyq5m1gd45a8
 
@@ -267,7 +285,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 うん。ちゃんと現場通い続けてメンバーやグループと向き合ってきた層と綺麗に反応分かれてて今まで目にも入らなかったような要らない自称ファンが炙り出されて面白いよね。
 
-## 27. Mond · tomoko_equall · 2026-12-08 14:21（北京时间）
+## 29. Mond · tomoko_equall · 2026-12-08 14:21（北京时间）
 
 原帖 URL：https://mond.how/topics/xo9hgzbulgim6cm/9x3m7kaudqhrzjm
 
@@ -277,7 +295,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 思わない。イノジ通ってる層が新メンバー推し始める程度の所詮イノジ村の中での動きだろうなー。新規メンというよりこの番組をきっかけにノイミーを知った層がオリメンに興味持ってくれたらそれだけで大成功なレベルだと思う。
 
-## 28. Mond · tomoko_equall · 2026-12-08 14:18（北京时间）
+## 30. Mond · tomoko_equall · 2026-12-08 14:18（北京时间）
 
 原帖 URL：https://mond.how/topics/q0aejobcl5fm176/w3tfi12b88w6u7u
 
@@ -287,7 +305,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 立ち姿が綺麗で品もあって(過去のグラビアは置いといて)スタイルも良くて素敵な子だなーって思ったよ。ただ公録収録の最終オーディションの時に思ったより目を惹かなかったのが残念で、他の子の方が私は印象に残ったかなー。
 
-## 29. Mond · tomoko_equall · 2026-12-08 14:16（北京时间）
+## 31. Mond · tomoko_equall · 2026-12-08 14:16（北京时间）
 
 原帖 URL：https://mond.how/topics/gqn6cepyr39ztdm/sekict7lwl3y3au
 
@@ -295,7 +313,7 @@ FNSのももきゅんとのハモリも良かったです。
 
 wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立ってたね
 
-## 30. Mond · tomoko_equall · 2026-12-08 14:10（北京时间）
+## 32. Mond · tomoko_equall · 2026-12-08 14:10（北京时间）
 
 原帖 URL：https://mond.how/topics/g6m68bcku9nepre/5eydigf21fgx5hc
 
@@ -303,7 +321,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 名前ってその子のアイデンティティなのにそれを変えなきゃいけないと運営側や本人にまで思わせるくらい追い込んできた奴らってどれだけ立派にノイミーを追いかけてきた方々なんだろうね。こんな気持ち悪い人達が同じ会場にいるんだって思うと吐き気するわ。
 
-## 31. Mond · tomoko_equall · 2026-12-08 14:04（北京时间）
+## 33. Mond · tomoko_equall · 2026-12-08 14:04（北京时间）
 
 原帖 URL：https://mond.how/topics/nfv4kesp4dnktmo/g5m85edqtg7dbr5
 
@@ -311,7 +329,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 私のお友達も同じこと言ってた この子動いてる方が可愛いよね あと黒髪にしなさい
 
-## 32. Mond · DEATHDOL_NOTE · 2026-12-08 11:12（北京时间）
+## 34. Mond · DEATHDOL_NOTE · 2026-12-08 11:12（北京时间）
 
 原帖 URL：https://mond.how/topics/j0nhwp4vfnz55xd/ibynsu4aajvbant
 
@@ -319,7 +337,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 金髪
 
-## 33. Mond · DEATHDOL_NOTE · 2026-12-08 11:12（北京时间）
+## 35. Mond · DEATHDOL_NOTE · 2026-12-08 11:12（北京时间）
 
 原帖 URL：https://mond.how/topics/q73a3wofjecs5x6/ls6qdszowwrmqy4
 
@@ -327,7 +345,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 来年、辞めるメンバーが決まってるから新メンバーを入れたと予想してます。
 
-## 34. Mond · DEATHDOL_NOTE · 2026-12-08 11:10（北京时间）
+## 36. Mond · DEATHDOL_NOTE · 2026-12-08 11:10（北京时间）
 
 原帖 URL：https://mond.how/topics/syy6ufixmg5p1ho/khvqci59tuhur3j
 
@@ -335,7 +353,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 新メンバー以外は守ります。
 
-## 35. Mond · tomoko_equall · 2026-12-07 00:25（北京时间）
+## 37. Mond · tomoko_equall · 2026-12-07 00:25（北京时间）
 
 原帖 URL：https://mond.how/topics/cp6ezl4tbd02vl9/cu9sowwhi51fj1p
 
@@ -343,7 +361,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 これよくここで言われてるけどそうなんだ。良い表情してるオタク覗きたいから名前教えてください(^ ^)
 
-## 36. Mond · tomoko_equall · 2026-12-07 00:23（北京时间）
+## 38. Mond · tomoko_equall · 2026-12-07 00:23（北京时间）
 
 原帖 URL：https://mond.how/topics/hsoeub2y38b4ho6/rda4bkaobt703n7
 
@@ -355,7 +373,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 これ書かれた側気持ち良いだろうな 嫉妬されてるってことじゃん。
 
-## 37. Mond · tomoko_equall · 2026-12-07 00:22（北京时间）
+## 39. Mond · tomoko_equall · 2026-12-07 00:22（北京时间）
 
 原帖 URL：https://mond.how/topics/c4d6z9nspna0xe0/8h78d4o6dwujkvh
 
@@ -363,7 +381,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 イコもジョイも見てるくらいだけど推してるとは言えないから何も言う権利ない(^ ^)でもキモいオタクはいつまで経ってもキモいなーと思う
 
-## 38. Mond · tomoko_equall · 2026-12-07 00:18（北京时间）
+## 40. Mond · tomoko_equall · 2026-12-07 00:18（北京时间）
 
 原帖 URL：https://mond.how/topics/umgfcyr1r33a07o/t3c8ujc00mukqk2
 
@@ -371,7 +389,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 外向けだよねー。無理とまではいかないけど、使ってるなーって思うよね。
 
-## 39. Mond · tomoko_equall · 2026-12-07 00:16（北京时间）
+## 41. Mond · tomoko_equall · 2026-12-07 00:16（北京时间）
 
 原帖 URL：https://mond.how/topics/j1cz09640kh9is2/m9i5qd5r6ih662i
 
@@ -379,7 +397,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 オタク原因でオタク辞めるとかオタクですら淘汰されるってリアルでどれだけ弱いんだよって心配になる
 
-## 40. Mond · tomoko_equall · 2026-12-07 00:13（北京时间）
+## 42. Mond · tomoko_equall · 2026-12-07 00:13（北京时间）
 
 原帖 URL：https://mond.how/topics/y8as0iwadj3eecs/3imi5qrpqys3b0g
 
@@ -387,7 +405,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 印象に残ってないか(数枚出しで)話す時間が限られてるかそれより推しがその瞬間あなたに話したいことがあるか。
 
-## 41. Mond · tomoko_equall · 2026-12-07 00:12（北京时间）
+## 43. Mond · tomoko_equall · 2026-12-07 00:12（北京时间）
 
 原帖 URL：https://mond.how/topics/xsbs9m2dn07k59v/gw8t5ikbcz9ff6p
 
@@ -397,7 +415,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 まず男苦手みたいなの間に受けない方がいいよー。間違えた距離感じゃなければちゃんと楽しい時間になるよ。認知ないなら期待しすぎない方がいいかも。気をつけることかー、時間も限られてるし伝えたいことは決めておくくらい？
 
-## 42. Mond · tomoko_equall · 2026-12-07 00:08（北京时间）
+## 44. Mond · tomoko_equall · 2026-12-07 00:08（北京时间）
 
 原帖 URL：https://mond.how/topics/34ishm0mzbx9cf2/28hgwreery6riqy
 
@@ -405,7 +423,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 周りからの印象とかどうでもいいよー。自分宛って分かりやすいしいいんじゃない？私は自分から言うのダサいからお願いしたことないけど周りにはいるよ。今からだとメンバーから負荷に思われないか心配だけどね
 
-## 43. Mond · DEATHDOL_NOTE · 2026-12-06 23:58（北京时间）
+## 45. Mond · DEATHDOL_NOTE · 2026-12-06 23:58（北京时间）
 
 原帖 URL：https://mond.how/topics/1zgrzv4k5ig7987/fuik10nxatvmzln
 
@@ -413,7 +431,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 変装していってますよ
 
-## 44. Mond · tomoko_equall · 2026-12-06 14:44（北京时间）
+## 46. Mond · tomoko_equall · 2026-12-06 14:44（北京时间）
 
 原帖 URL：https://mond.how/topics/g0tsksogm0vn42p/v0icttkrg3erdxv
 
@@ -421,7 +439,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 私も運だと思うwだからレスがあるないで病まないかな
 
-## 45. Mond · tomoko_equall · 2026-12-06 14:41（北京时间）
+## 47. Mond · tomoko_equall · 2026-12-06 14:41（北京时间）
 
 原帖 URL：https://mond.how/topics/471jqrp1hjd465h/omi3wvigngnieyf
 
@@ -429,7 +447,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 オタクが原因で降りる奴はその程度の元から必要のない自称ファンです(^ ^)こういう奴ら大体自分は必要と勘違いしてるんだけど代わりはいくらでもいるし他人のせいにしてどの現場行っても同じ目に遭って下さい♫
 
-## 46. Mond · tomoko_equall · 2026-12-06 14:36（北京时间）
+## 48. Mond · tomoko_equall · 2026-12-06 14:36（北京时间）
 
 原帖 URL：https://mond.how/topics/63m6y4ivl9vbggg/xgerfqodv2hgd9c
 
@@ -437,7 +455,7 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 「ツイートしてる層は余裕のない視野の狭い方たち」←これは言い過ぎだけど私も鍵だけど言いたくなる派なんだよね だからこそ表に出さず自分の心の中だけで完結できる人たち尊敬するwww
 
-## 47. Mond · tomoko_equall · 2026-12-06 14:32（北京时间）
+## 49. Mond · tomoko_equall · 2026-12-06 14:32（北京时间）
 
 原帖 URL：https://mond.how/topics/ox1jy4bgkg5oh70/b386zqbhl2z8l7t
 
@@ -445,26 +463,10 @@ wwwwwwwwwwwあのスカルプの長さはオーディションの時から目立
 
 他のメンバーもこういうのあったら知りたい(^ ^)
 
-## 48. Mond · tomoko_equall · 2026-12-06 00:42（北京时间）
+## 50. Mond · tomoko_equall · 2026-12-06 00:42（北京时间）
 
 原帖 URL：https://mond.how/topics/nhatibvj215v10y/bmhz7i4d7bxvwqn
 
 なかじ垢消し逃亡しててワロタ。垢消し逃亡するくらいなら推しをアイコンにして過激な発言すんなよな笑笑笑
 
 ほんとだwwwwwwwwwwww
-
-## 49. Mond · tomoko_equall · 2026-12-06 00:02（北京时间）
-
-原帖 URL：https://mond.how/topics/fjmw6n1s3ye5xlf/whn93vn2qwc23jx
-
-オキニかわかんないけど専用レスみたいのあるよ。どこにいてもそれ返してくれたら顔が見えなくてもいるのは伝わったなって思う。
-
-わかるwww同担なら尚更わかるよね。今あの人に向けてレスしたんだろうなみたいな。
-
-## 50. Mond · tomoko_equall · 2026-12-05 23:59（北京时间）
-
-原帖 URL：https://mond.how/topics/3malk2rysmyjgl4/ataojs7fcwccswl
-
-冨田蟹沢はSNSいい方で目立つオタクいなくないですか？ツーショもあまり伸びてるイメージがないです。
-
-SNSバズるとかは知らないけど個撮写真とかこの子との楽しそうだなとか冨田も蟹沢も全然あるけどね、どっちも女の子だけど。
