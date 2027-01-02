@@ -1,17 +1,17 @@
 # 项目进度
-最后更新  2026-12-30 00:15 +08:00 · Antigravity
+最后更新  2027-01-02 11:42 +08:00 · Antigravity
 
 当前阶段
-- **学习优先转型与 301 词深度用法库升级已同步远端 `main`（675 条存档）并提交推送**：针对 Mond 博主停更现状，深挖存量问答并将站点升级为「推し語手帖」词库精学与闪卡优先形态，全部离线单测与浏览器冒烟通过。
+- **P0 手机端「视频遇词 × Gemini 精讲」学习闭环已对齐远端最新存档（`d81f11e`）并提交推送至 `origin/main`**：在零新增外部依赖前提下打通随手记、待精讲收件箱、视频口语 Gemini 提示词、一键回贴入库、例句级语境与挖空及 v2 完整本机备份，全部单测、双端冒烟与 Codex 只读审查修复均已通过。
 
 本次完成与关键路径
-- **语料深挖与词库用法扩充**：`data/vocab.json` 从 135 词扩充至 **301 词**（饭圈黑话 133 / SNS高频词 107 / 口语表达 44 / 敬语·タメ口切换 17），保留全部原有 135 词主键（不丢进度/Anki GUID）并为 **301/301** 词条补齐结构化 `用法 / 语气 / 对比 / 注意` 解析；`site/word_variants.json` 扩至 87 组活用与异写映射，原帖例句命中 283/301 词（94%）。
-- **构建与检索能力升级**：`build_site.py` 新增独立去重统计原帖命中频次 `freq`（不受省略号例句过滤影响）与高可读性多例句（最多 3 条）筛选；`site/learning.js` 与 `site/practice.js` 新增结构化用法解析 `parseUsageNote`、假名无关检索与精确命中置顶 `filterVocab`、原句目标词高亮 `highlightTermParts`。
-- **学习优先前端改造**：`site/index.html`、`site/app.js`、`site/styles.css` 将默认首页切为「🃏 词库闪卡」，新增「词典用法」检索浏览模式（按原帖高频/未掌握/最新排序、折叠多例句、一键跳站内精读），在闪卡背面、听写揭晓与点词查义弹窗统一呈现结构化用法卡并支持“在词典中查看”精确置顶，同步弹窗内将云端抓取折叠为备用项并置顶补丁导入。
-- **远端同步、验证与 Codex Review**：先快进对齐 `origin/main`（`a6f1d5d`，保留远端最新 `deathdol_note` 帖子，共 675 条）后重建 `docs/`（零外链 CDN）；Python 单测 **30/30 通过**、Node 逻辑测试 **17/17 通过**、Edge 冒烟（390×844 & 1280×800 含离线重载）0 报错；经 Codex 只读审查修复 2 项 P2（`filterVocab` 精确命中置顶与 `collect_vocabulary` 独立统计 `freq`）。
+- **后端补丁与构建契约升级**：[merge_patch.py](file:///h:/gachi/xiaoouxiang-study/merge_patch.py) 与 [build_site.py](file:///h:/gachi/xiaoouxiang-study/build_site.py) 扩展 `examples[].note`（单句语境说明，避免旧词吞掉新讲解）与 `examples[].cloze`（显式活用/缩约挖空片段），统一前后端去重与缺失字段回填，完全兼容既有 301 词与 Anki 导出。
+- **手机端一站式随手记与 Gemini 闭环**：[site/index.html](file:///h:/gachi/xiaoouxiang-study/site/index.html)、[site/styles.css](file:///h:/gachi/xiaoouxiang-study/site/styles.css)、[site/sync.js](file:///h:/gachi/xiaoouxiang-study/site/sync.js) 新增顶栏 `＋ 随手记`（带角标）与 `<dialog closedby="any">` 底部抽屉（含 Safari 回退与防穿透滚动）：支持 3 秒记词并记住上次来源、待精讲勾选与批量复制视频口语专用 Gemini 提示词、同抽屉贴回回复预览入库（默认推荐仅存本机保护私有/FC 摘录，云端同步附公开仓库二次确认）以及 `🎯 立即刷刚收录的新词`（独立「本次导入」牌组）。
+- **多语境挖空与完整本机防丢备份**：[site/learning.js](file:///h:/gachi/xiaoouxiang-study/site/learning.js)、[site/practice.js](file:///h:/gachi/xiaoouxiang-study/site/practice.js)、[site/app.js](file:///h:/gachi/xiaoouxiang-study/site/app.js) 支持 `cloze` 精准高亮/挖空与多例句「换一句」、新增「本次导入」与「近期新收」分组，并升级 v2 完整本机备份（闪卡进度 + 本机私有补丁 + 待精讲草稿，8 MB 上限，向下兼容 v1 导入，恢复前预检合并并在写入失败时完整回滚）。
+- **验证与 Codex 只读审查**：经 `codex_review` 独立审查并修复 3 项 P1（v2 备份补全 `profiles`/`notes` 校验与预检、云端导入成功暂存后再清理待精讲、自动清理严格限定为本次实际发给 Gemini 的条目）与 5 项 P2（v2 恢复失败原子回滚、待精讲 200 条满额拒增防丢、取消全选状态保持、「本次导入」牌组隔离、完整备份导出/导入 8 MB 上限统一）；重建 `docs/` 后 Python 单测 **31/31**、Node 逻辑测试 **18/18**、Edge 冒烟（390×844 & 1280×800 含离线重载）全通过。
 
 未完成或卡点
 - 无阻塞项。
 
 下一步
-- 在线打开 GitHub Pages 或本地 `docs/index.html` 开始使用「词典用法」与「翻卡复习」，后续烤肉字幕摘录可直接通过导入面板增量补充进词库。
+- 等待 GitHub Actions 自动部署 GitHub Pages 后在手机浏览器打开线上地址体验「＋ 随手记 → Gemini 精讲 → 贴回入库 → 本次导入刷词」全流程。

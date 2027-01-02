@@ -367,17 +367,24 @@
   }
   function showLocalBar(){byId("import-local-bar").hidden=!patchBridge.patches.length; byId("import-local-count").textContent=`当前有 ${patchBridge.patches.length} 批本机临时补丁。新词全文高亮和例句将在云端构建后生效。`;}
   function download(value){const blob=new Blob([JSON.stringify(value,null,2)],{type:"application/json"}), a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="patch.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-  function preview(p,multiple){
+  function previewLines(p, multiple) {
     const lines=[], vocabCopy=JSON.parse(JSON.stringify(patchBridge.vocab)), added=[], updatedWords=[]; let skipped=0;
     for(const v of p.vocab || []) {const status=mergeVocabEntry(vocabCopy, v); if(status==="added") added.push(v.word.trim()); else if(status==="updated") updatedWords.push(v.word.trim()); else skipped++;}
     const extraUpdated=updatedWords.length ? `、补充例句/备注 ${updatedWords.length} 条` : "";
     lines.push(`词库：新增 ${added.length} 条${extraUpdated}、跳过已存在 ${skipped} 条${added.length ? "；新增："+added.join("、") : ""}`);
     const gs=JSON.parse(JSON.stringify(patchBridge.groups)), updated=new Set(); let warning=false;
     for(const x of p.profiles || []) {let g=gs.find(g=>g.name===x.group.trim()); if(!g){g={name:x.group.trim(),members:[]};gs.push(g); warning=true;} let m=patchBridge.findMember(g,x.name.trim()); if(!m){m={name:x.name.trim(),aliases:[]};g.members.push(m);warning=true;} updated.add(g.name+"/"+m.name); m.aliases=[...new Set([...m.aliases,...(x.aliases||[]).map(a=>a.trim())])];}
-    lines.push(`档案：更新 ${updated.size} 位成员${warning ? "；⚠️ 将新建成员/分组，请核对拼写" : ""}`);
+    if((p.profiles || []).length) lines.push(`档案：更新 ${updated.size} 位成员${warning ? "；⚠️ 将新建成员/分组，请核对拼写" : ""}`);
     const urls=Object.keys(p.notes || {}), siteUrls=new Set([...patchBridge.feed,...patchBridge.posts].filter(x=>x.url).map(x=>patchBridge.url(x.url)));
-    lines.push(`精读笔记：写入 ${urls.length} 条；覆盖已有精修 ${urls.filter(u=>patchBridge.notes.get(patchBridge.url(u))?.source==="curated").length} 条；未匹配站内原帖 ${urls.filter(u=>!siteUrls.has(patchBridge.url(u))).length} 条`);
-    if(multiple) lines.push("已选用多个代码块中的最后一个合法补丁。"); importPreview.replaceChildren(...lines.map(line=>element("p","",line))); importPreview.hidden=false;
+    if(urls.length) lines.push(`精读笔记：写入 ${urls.length} 条；覆盖已有精修 ${urls.filter(u=>patchBridge.notes.get(patchBridge.url(u))?.source==="curated").length} 条；未匹配站内原帖 ${urls.filter(u=>!siteUrls.has(patchBridge.url(u))).length} 条`);
+    if(multiple) lines.push("已选用多个代码块中的最后一个合法补丁。");
+    return { lines, touchedWords: [...new Set([...added, ...updatedWords])] };
+  }
+  function preview(p,multiple){
+    const { lines } = previewLines(p, multiple);
+    if(!lines.some(line => line.startsWith("档案："))) lines.splice(1, 0, "档案：更新 0 位成员");
+    if(!lines.some(line => line.startsWith("精读笔记："))) lines.splice(2, 0, "精读笔记：写入 0 条；覆盖已有精修 0 条；未匹配站内原帖 0 条");
+    importPreview.replaceChildren(...lines.map(line=>element("p","",line))); importPreview.hidden=false;
   }
   function invalidate(){parsedPatch=null; importPreview.hidden=true; importButtons.forEach(b=>b.disabled=true);}
   importInput.addEventListener("input",invalidate);
@@ -394,48 +401,424 @@
   byId("import-clear-local").addEventListener("click",()=>{try{patchBridge.clear();importStatus.textContent="已清除本机临时补丁。";}catch(e){importStatus.textContent=e.message;}});
   document.addEventListener("mond-patches-changed",showLocalBar);showLocalBar();
   byId("open-import-from-profiles").addEventListener("click",()=>{opener.click();byId("import-panel").open=true;byId("import-panel").scrollIntoView({block:"start"});});
-  byId("import-apply-cloud").addEventListener("click",async()=>{
-    if(cloudBusy || !parsedPatch) return; const token=readToken(); if(!token){importStatus.textContent="请到下方设置 Actions 读写 Token；也可先点「仅在本机立即生效」。";return;}
-    const compact=JSON.stringify(parsedPatch); if(compact.length>55000){importStatus.textContent="超出 GitHub Actions 单次输入上限，请点「下载 patch.json」或分批导入。";return;}
-    const requestId=Date.now().toString(36)+Math.random().toString(36).slice(2,10), patch=parsedPatch;
-    const cloudBtn=byId("import-apply-cloud");
-    try { patchBridge.add(patch); } catch(e){importStatus.textContent=e.message;return;}
-    cloudBusy=true; cloudBtn.disabled=true; importStatus.textContent="已暂存本机，正在提交云端导入…";
-    importRunLink.href=`https://github.com/${repository}/actions/workflows/import_patch.yml`; importRunLink.hidden=false;
-    const start=Date.now(); let runId=null;
+  async function dispatchCloudPatch(patch, statusEl, runLinkEl, buttonEl, onStaged) {
+    if (cloudBusy || !patch) return;
+    const token = readToken();
+    if (!token) { statusEl.textContent = "请先到右上角「⚙️ 导入/同步 → 云端抓取设置 → GitHub Token」保存 Actions 读写 Token；也可直接点「仅存本机」。"; return; }
+    const compact = JSON.stringify(patch);
+    if (compact.length > 55000) { statusEl.textContent = "超出 GitHub Actions 单次输入上限，请下载 patch.json 或分批导入。"; return; }
+    const requestId = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    try { patchBridge.add(patch); } catch (e) { statusEl.textContent = e.message; return; }
+    if (typeof onStaged === "function") onStaged();
+    cloudBusy = true; buttonEl.disabled = true; statusEl.textContent = "已暂存本机，正在提交云端导入…";
+    runLinkEl.href = `https://github.com/${repository}/actions/workflows/import_patch.yml`; runLinkEl.hidden = false;
+    const start = Date.now(); let runId = null;
     try {
       try {
-        const res=await github("/workflows/import_patch.yml/dispatches",token,{method:"POST",body:JSON.stringify({ref:"main",inputs:{patch_json:compact,sync_id:requestId}})});
-        if(res && Number.isSafeInteger(res.workflow_run_id) && res.workflow_run_id>0){runId=res.workflow_run_id; importRunLink.href=`https://github.com/${repository}/actions/runs/${runId}`;}
-        importStatus.textContent="已提交云端，排队中…";
-      } catch(e){
-        if(rejected(e)){importStatus.textContent=tokenError+" 补丁仍保存在本机。"; return;}
-        if(e.status && e.status<500){importStatus.textContent=`GitHub 未接受补丁请求（HTTP ${e.status}${e.detail ? "："+e.detail : ""}）。补丁仍保存在本机。`; return;}
-        importStatus.textContent="暂未收到提交确认，正在查询云端是否已开始运行…";
+        const res = await github("/workflows/import_patch.yml/dispatches", token, { method: "POST", body: JSON.stringify({ ref: "main", inputs: { patch_json: compact, sync_id: requestId } }) });
+        if (res && Number.isSafeInteger(res.workflow_run_id) && res.workflow_run_id > 0) { runId = res.workflow_run_id; runLinkEl.href = `https://github.com/${repository}/actions/runs/${runId}`; }
+        statusEl.textContent = "已提交云端，排队中…";
+      } catch (e) {
+        if (rejected(e)) { statusEl.textContent = tokenError + " 补丁仍保存在本机。"; return; }
+        if (e.status && e.status < 500) { statusEl.textContent = `GitHub 未接受补丁请求（HTTP ${e.status}${e.detail ? "：" + e.detail : ""}）。补丁仍保存在本机。`; return; }
+        statusEl.textContent = "暂未收到提交确认，正在查询云端是否已开始运行…";
       }
-      while(Date.now()-start<20*60_000){
-        await new Promise(resolve=>setTimeout(resolve,interval));
-        const currentToken=readToken(); if(!currentToken){importStatus.textContent="Token 已清除，可到 GitHub 查看运行。补丁仍保存在本机。"; return;}
-        let run=null;
+      while (Date.now() - start < 20 * 60_000) {
+        await new Promise(resolve => setTimeout(resolve, interval));
+        const currentToken = readToken(); if (!currentToken) { statusEl.textContent = "Token 已清除，可到 GitHub 查看运行。补丁仍保存在本机。"; return; }
+        let run = null;
         try {
-          if(runId) run=await github(`/runs/${runId}`,currentToken);
-          else {const listing=await github("/workflows/import_patch.yml/runs?branch=main&event=workflow_dispatch&per_page=20",currentToken); run=(listing.workflow_runs || []).find(r=>r.display_title===`补丁导入 ${requestId}`);}
-        } catch(e){
-          if(rejected(e) && !(e.status===404 && runId && Date.now()-start<60_000)){importStatus.textContent=tokenError+" 补丁仍保存在本机。"; return;}
-          importStatus.textContent="网络波动，暂时无法读取进度，10 秒后自动重试…（云端可能仍在运行）";
+          if (runId) run = await github(`/runs/${runId}`, currentToken);
+          else { const listing = await github("/workflows/import_patch.yml/runs?branch=main&event=workflow_dispatch&per_page=20", currentToken); run = (listing.workflow_runs || []).find(r => r.display_title === `补丁导入 ${requestId}`); }
+        } catch (e) {
+          if (rejected(e) && !(e.status === 404 && runId && Date.now() - start < 60_000)) { statusEl.textContent = tokenError + " 补丁仍保存在本机。"; return; }
+          statusEl.textContent = "网络波动，暂时无法读取进度，10 秒后自动重试…（云端可能仍在运行）";
           continue;
         }
-        if(!run){importStatus.textContent="云端排队中，10 秒后继续查询…"; continue;}
-        runId=run.id; importRunLink.href=`https://github.com/${repository}/actions/runs/${run.id}`; importRunLink.hidden=false;
-        if(run.status==="completed"){
-          if(run.conclusion==="success"){importStatus.textContent="云端导入和部署成功，正在清缓存并重载…"; await clearSiteCaches(); reloadLatest(); return;}
-          importStatus.textContent=`云端运行结束（${run.conclusion || "未知"}），请点击下方链接查看；补丁仍保存在本机。`; return;
+        if (!run) { statusEl.textContent = "云端排队中，10 秒后继续查询…"; continue; }
+        runId = run.id; runLinkEl.href = `https://github.com/${repository}/actions/runs/${run.id}`; runLinkEl.hidden = false;
+        if (run.status === "completed") {
+          if (run.conclusion === "success") { statusEl.textContent = "云端导入和部署成功，正在清缓存并重载…"; await clearSiteCaches(); reloadLatest(); return; }
+          statusEl.textContent = `云端运行结束（${run.conclusion || "未知"}），请点击下方链接查看；补丁仍保存在本机。`; return;
         }
-        importStatus.textContent=run.status==="in_progress" ? "云端合并与部署中…" : `云端排队中（${run.status}）…`;
+        statusEl.textContent = run.status === "in_progress" ? "云端合并与部署中…" : `云端排队中（${run.status}）…`;
       }
-      importStatus.textContent="等待云端超时，请点击下方链接查看运行状态；补丁仍保存在本机。";
-    } finally {cloudBusy=false; cloudBtn.disabled=!parsedPatch;}
-  });
+      statusEl.textContent = "等待云端超时，请点击下方链接查看运行状态；补丁仍保存在本机。";
+    } finally { cloudBusy = false; buttonEl.disabled = !patch; }
+  }
+  byId("import-apply-cloud").addEventListener("click", () => dispatchCloudPatch(parsedPatch, importStatus, importRunLink, byId("import-apply-cloud")));
+
+  // Mobile-first video capture & Gemini loop bottom sheet
+  const captureSheet = byId("capture-sheet");
+  const captureOpener = byId("open-capture");
+  if (captureSheet && captureOpener) {
+    const captureTabs = byId("capture-tabs");
+    const panels = {
+      add: byId("capture-add-panel"),
+      inbox: byId("capture-inbox-panel"),
+      import: byId("capture-import-panel"),
+    };
+    const termInput = byId("capture-term");
+    const contextInput = byId("capture-context");
+    const sourceInput = byId("capture-source");
+    const timecodeInput = byId("capture-timecode");
+    const addStatus = byId("capture-add-status");
+    const addFallback = byId("capture-add-fallback");
+    const inboxList = byId("capture-inbox-list");
+    const inboxEmpty = byId("capture-inbox-empty");
+    const inboxCount = byId("capture-inbox-count");
+    const inboxStatus = byId("capture-inbox-status");
+    const inboxFallback = byId("capture-inbox-fallback");
+    const copyPromptBtn = byId("capture-copy-prompt");
+    const clearCheckedBtn = byId("capture-clear-checked");
+    const captureImportInput = byId("capture-import-input");
+    const captureImportPreview = byId("capture-import-preview");
+    const captureImportStatus = byId("capture-import-status");
+    const captureImportLocalBtn = byId("capture-import-local");
+    const captureImportCloudBtn = byId("capture-import-cloud");
+    const captureStudyNewBtn = byId("capture-study-new");
+    const capturePruneWrap = byId("capture-prune-wrap");
+    const capturePruneCheck = byId("capture-prune-inbox");
+    const captureImportRunLink = byId("capture-import-run-link");
+    const badgeEl = byId("capture-badge");
+    const inboxTabCount = byId("capture-inbox-tab-count");
+
+    let captureTab = "add";
+    const selectedIds = new Set();
+    let lastSentIds = new Set();
+    let inboxInitialized = false;
+    let captureParsedPatch = null;
+    let captureTouchedWords = [];
+
+    function readLastSource() {
+      try { return localStorage.getItem(CAPTURE_SOURCE_KEY) || ""; } catch { return ""; }
+    }
+    function writeLastSource(value) {
+      try {
+        if (value) localStorage.setItem(CAPTURE_SOURCE_KEY, value);
+        else localStorage.removeItem(CAPTURE_SOURCE_KEY);
+      } catch {}
+    }
+
+    async function copyPromptText(text, fallbackEl, statusEl, successMessage) {
+      fallbackEl.hidden = true;
+      try {
+        if (!navigator.clipboard?.writeText) throw Error("no clipboard");
+        await navigator.clipboard.writeText(text);
+        statusEl.textContent = successMessage;
+      } catch {
+        fallbackEl.value = text;
+        fallbackEl.hidden = false;
+        fallbackEl.focus();
+        fallbackEl.select();
+        statusEl.textContent = "未能自动写入剪贴板，请长按下方文本框全选复制，发给 Gemini。";
+      }
+    }
+
+    function updateBadges() {
+      const count = patchBridge.getInbox().length;
+      if (badgeEl) {
+        badgeEl.textContent = String(count);
+        badgeEl.hidden = count === 0;
+      }
+      if (inboxTabCount) inboxTabCount.textContent = count ? `(${count})` : "";
+    }
+
+    function switchCaptureTab(next) {
+      captureTab = next;
+      setChoices(captureTabs, next);
+      for (const [key, panel] of Object.entries(panels)) panel.hidden = key !== next;
+      if (next === "inbox") renderInbox();
+      if (next === "import") updatePruneControl();
+      if (next === "add") {
+        if (!sourceInput.value) sourceInput.value = readLastSource();
+        termInput.focus();
+      }
+    }
+
+    function updateInboxButtons() {
+      const items = patchBridge.getInbox();
+      const checkedCount = items.filter(item => selectedIds.has(item.id)).length;
+      const selectAllBtn = byId("capture-select-all");
+      if (selectAllBtn) selectAllBtn.textContent = items.length && checkedCount === items.length ? "取消全选" : "全选";
+      inboxCount.textContent = `已选 ${checkedCount}/${items.length} 条`;
+      copyPromptBtn.disabled = checkedCount === 0;
+      copyPromptBtn.textContent = `📋 复制已选给 Gemini 精讲（${checkedCount} 条）`;
+      clearCheckedBtn.disabled = checkedCount === 0;
+      updatePruneControl();
+    }
+
+    function activeSentIds() {
+      const validIds = new Set(patchBridge.getInbox().map(item => item.id));
+      return [...lastSentIds].filter(id => validIds.has(id));
+    }
+
+    function updatePruneControl() {
+      const sent = activeSentIds();
+      capturePruneWrap.hidden = sent.length === 0;
+      const labelSpan = capturePruneWrap.querySelector("span");
+      if (labelSpan && sent.length) {
+        labelSpan.textContent = `入库后自动清理刚发给 Gemini 的 ${sent.length} 条待精讲`;
+      }
+    }
+
+    function renderInbox() {
+      const items = patchBridge.getInbox();
+      const validIds = new Set(items.map(item => item.id));
+      for (const id of [...selectedIds]) if (!validIds.has(id)) selectedIds.delete(id);
+      if (!inboxInitialized && items.length) {
+        items.forEach(item => selectedIds.add(item.id));
+        inboxInitialized = true;
+      }
+      const frag = document.createDocumentFragment();
+      for (const item of items) {
+        const row = element("label", "export-item");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = selectedIds.has(item.id);
+        checkbox.addEventListener("change", () => {
+          if (checkbox.checked) selectedIds.add(item.id);
+          else selectedIds.delete(item.id);
+          inboxFallback.hidden = true;
+          inboxStatus.textContent = "";
+          updateInboxButtons();
+        });
+        const body = element("span", "export-item-body");
+        const head = element("span", "capture-item-head");
+        const termSpan = element("span", "capture-item-term", item.term);
+        termSpan.lang = "ja";
+        const del = button("×", event => {
+          event.preventDefault();
+          event.stopPropagation();
+          selectedIds.delete(item.id);
+          try {
+            patchBridge.setInbox(patchBridge.getInbox().filter(entry => entry.id !== item.id));
+          } catch (e) { inboxStatus.textContent = e.message; }
+        }, "capture-item-del");
+        del.setAttribute("aria-label", `删除 ${item.term}`);
+        head.append(termSpan, del);
+        body.append(head);
+        if (item.context) {
+          const ctx = element("span", "export-preview", item.context);
+          ctx.lang = "ja";
+          body.append(ctx);
+        }
+        const meta = element("span", "export-meta");
+        const loc = [item.source, item.timecode].filter(Boolean).join(" ");
+        if (loc) meta.append(element("span", "export-badge", loc));
+        const stamp = new Date(item.createdAt + 8 * 3600000).toISOString().slice(5, 16).replace("T", " ");
+        meta.append(element("span", "export-date", stamp));
+        body.append(meta);
+        row.append(checkbox, body);
+        frag.append(row);
+      }
+      inboxList.replaceChildren(frag);
+      inboxEmpty.hidden = items.length > 0;
+      inboxList.hidden = items.length === 0;
+      updateBadges();
+      updateInboxButtons();
+    }
+
+    function saveCaptureEntry() {
+      const current = patchBridge.getInbox();
+      if (current.length >= MAX_INBOX_ITEMS) {
+        throw Error(`待精讲已达上限（${MAX_INBOX_ITEMS} 条），请先在「待精讲」中整理或删除部分条目后再记录。`);
+      }
+      const item = normalizeCaptureItem({
+        term: termInput.value,
+        context: contextInput.value,
+        source: sourceInput.value,
+        timecode: timecodeInput.value,
+      }, Date.now());
+      const next = [item, ...current];
+      patchBridge.setInbox(next);
+      selectedIds.add(item.id);
+      inboxInitialized = true;
+      if (item.source) writeLastSource(item.source);
+      termInput.value = "";
+      contextInput.value = "";
+      timecodeInput.value = "";
+      return item;
+    }
+
+    panels.add.addEventListener("submit", event => {
+      event.preventDefault();
+      addFallback.hidden = true;
+      try {
+        const item = saveCaptureEntry();
+        addStatus.textContent = `已存入待精讲：「${item.term}」（共 ${patchBridge.getInbox().length} 条）。可继续看视频或切到「待精讲」一键发给 Gemini。`;
+        termInput.focus();
+      } catch (e) {
+        addStatus.textContent = e.message;
+      }
+    });
+
+    byId("capture-save-copy").addEventListener("click", async () => {
+      addFallback.hidden = true;
+      try {
+        const item = saveCaptureEntry();
+        lastSentIds = new Set([item.id]);
+        updatePruneControl();
+        const prompt = formatVideoGeminiPrompt([item]);
+        await copyPromptText(prompt, addFallback, addStatus, `已存入待精讲并复制精讲提示词（「${item.term}」），直接去 Gemini 粘贴即可。`);
+      } catch (e) {
+        addStatus.textContent = e.message;
+      }
+    });
+
+    byId("capture-select-all").addEventListener("click", () => {
+      const items = patchBridge.getInbox();
+      inboxInitialized = true;
+      if (selectedIds.size === items.length) selectedIds.clear();
+      else items.forEach(item => selectedIds.add(item.id));
+      renderInbox();
+    });
+
+    clearCheckedBtn.addEventListener("click", () => {
+      if (!selectedIds.size) return;
+      try {
+        patchBridge.setInbox(patchBridge.getInbox().filter(item => !selectedIds.has(item.id)));
+        for (const id of selectedIds) lastSentIds.delete(id);
+        selectedIds.clear();
+        inboxStatus.textContent = "已删除选中的待精讲条目。";
+      } catch (e) {
+        inboxStatus.textContent = e.message;
+      }
+    });
+
+    copyPromptBtn.addEventListener("click", async () => {
+      const chosen = patchBridge.getInbox().filter(item => selectedIds.has(item.id));
+      if (!chosen.length) return;
+      lastSentIds = new Set(chosen.map(item => item.id));
+      updatePruneControl();
+      const prompt = formatVideoGeminiPrompt(chosen);
+      await copyPromptText(prompt, inboxFallback, inboxStatus, `已复制 ${chosen.length} 条视频遇词精讲提示词，去 Gemini 粘贴后把回复贴到「📥 贴回入库」。`);
+    });
+
+    byId("capture-go-import").addEventListener("click", () => {
+      switchCaptureTab("import");
+      captureImportInput.focus();
+    });
+
+    function resetCaptureImport() {
+      captureParsedPatch = null;
+      captureTouchedWords = [];
+      captureImportPreview.hidden = true;
+      captureImportLocalBtn.disabled = true;
+      captureImportCloudBtn.disabled = true;
+      captureStudyNewBtn.hidden = true;
+    }
+
+    captureImportInput.addEventListener("input", resetCaptureImport);
+    byId("capture-import-clear").addEventListener("click", () => {
+      captureImportInput.value = "";
+      captureImportStatus.textContent = "";
+      resetCaptureImport();
+    });
+
+    byId("capture-import-parse").addEventListener("click", () => {
+      resetCaptureImport();
+      try {
+        const result = extractPatch(captureImportInput.value);
+        captureParsedPatch = result.patch;
+        const { lines, touchedWords } = previewLines(captureParsedPatch, result.multiple);
+        captureTouchedWords = touchedWords;
+        captureImportPreview.replaceChildren(...lines.map(line => element("p", "", line)));
+        captureImportPreview.hidden = false;
+        captureImportLocalBtn.disabled = false;
+        captureImportCloudBtn.disabled = false;
+        captureImportStatus.textContent = "校验通过，请选择仅存本机或同步云端。";
+      } catch (e) {
+        captureImportStatus.textContent = e.message;
+      }
+    });
+
+    function pruneSentInboxIfEnabled() {
+      const sent = activeSentIds();
+      if (!capturePruneWrap.hidden && capturePruneCheck.checked && sent.length) {
+        const sentSet = new Set(sent);
+        try {
+          patchBridge.setInbox(patchBridge.getInbox().filter(item => !sentSet.has(item.id)));
+          for (const id of sentSet) {
+            selectedIds.delete(id);
+            lastSentIds.delete(id);
+          }
+        } catch {}
+      }
+    }
+
+    captureImportLocalBtn.addEventListener("click", () => {
+      if (!captureParsedPatch) return;
+      try {
+        const words = (captureParsedPatch.vocab || []).map(v => v.word.trim()).filter(Boolean);
+        patchBridge.add(captureParsedPatch);
+        pruneSentInboxIfEnabled();
+        const studyCount = captureTouchedWords.length || words.length;
+        captureImportStatus.textContent = `已存入本机词库并立即生效（涉及 ${studyCount} 词）。建议定期到「进度备份 → 导出完整备份」防丢。`;
+        if (studyCount > 0) {
+          captureStudyNewBtn.textContent = `🎯 立即刷刚收录的 ${studyCount} 词`;
+          captureStudyNewBtn.hidden = false;
+        }
+      } catch (e) {
+        captureImportStatus.textContent = e.message;
+      }
+    });
+
+    captureImportCloudBtn.addEventListener("click", async () => {
+      if (!captureParsedPatch) return;
+      if (!confirm("同步到公开云端词库会将本次词条和例句提交到公开 GitHub 仓库（所有人可见）。确认不含付费 FC 或私人笔记并继续？")) return;
+      await dispatchCloudPatch(captureParsedPatch, captureImportStatus, captureImportRunLink, captureImportCloudBtn, pruneSentInboxIfEnabled);
+    });
+
+    captureStudyNewBtn.addEventListener("click", () => {
+      const words = captureTouchedWords.length ? captureTouchedWords : (captureParsedPatch?.vocab || []).map(v => v.word);
+      if (typeof captureSheet.close === "function") captureSheet.close();
+      else captureSheet.removeAttribute("open");
+      patchBridge.startRecentStudy(words);
+    });
+
+    for (const control of captureTabs.children) {
+      control.addEventListener("click", () => switchCaptureTab(control.dataset.choice));
+    }
+
+    captureOpener.addEventListener("click", () => {
+      closeDefinition();
+      addStatus.textContent = "";
+      addFallback.hidden = true;
+      inboxStatus.textContent = "";
+      inboxFallback.hidden = true;
+      if (!sourceInput.value) sourceInput.value = readLastSource();
+      if (typeof captureSheet.showModal === "function") captureSheet.showModal();
+      else captureSheet.setAttribute("open", "");
+      switchCaptureTab(captureTab);
+    });
+
+    byId("close-capture").addEventListener("click", () => {
+      if (typeof captureSheet.close === "function") captureSheet.close();
+      else captureSheet.removeAttribute("open");
+      captureOpener.focus();
+    });
+
+    document.addEventListener("mond-inbox-changed", () => {
+      updateBadges();
+      if (captureSheet.open && captureTab === "inbox") renderInbox();
+      if (captureSheet.open && captureTab === "import") updatePruneControl();
+    });
+    updateBadges();
+  }
+
+  // Light-dismiss fallback for browsers without native <dialog closedby="any"> (e.g. Safari)
+  if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
+    const outside = (e, dialog) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+      let pressedOutside = false;
+      dialog.addEventListener("pointerdown", e => { pressedOutside = outside(e, dialog); });
+      dialog.addEventListener("pointerup", e => { if (pressedOutside && outside(e, dialog) && dialog.open) dialog.close(); });
+    }
+  }
 
   opener.addEventListener("click", () => {
     closeDefinition();

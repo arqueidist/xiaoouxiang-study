@@ -72,7 +72,13 @@ class SiteBuildTests(unittest.TestCase):
                 "meaning": "说白了",
                 "category": "口语表达",
                 "examples": [
-                    {"text": "ぶっちゃけ今日は楽しかった！", "collection": "🎬 字幕摘录 · live_mc (04:12)", "url": ""},
+                    {
+                        "text": "ぶっちゃけ今日は楽しかった！",
+                        "collection": "🎬 字幕摘录 · live_mc (04:12)",
+                        "url": "",
+                        "note": "句首引出真心话",
+                        "cloze": "ぶっちゃけ",
+                    },
                 ],
                 "note": "口语缩约 / 说话人：冨田菜々風",
             },
@@ -91,7 +97,14 @@ class SiteBuildTests(unittest.TestCase):
         ]
         site.collect_vocabulary(posts, [], vocab)
         self.assertEqual(vocab[0]["examples"], [
-            {"text": "ぶっちゃけ今日は楽しかった！", "url": "", "collection": "🎬 字幕摘录 · live_mc (04:12)", "stored": True}
+            {
+                "text": "ぶっちゃけ今日は楽しかった！",
+                "url": "",
+                "collection": "🎬 字幕摘录 · live_mc (04:12)",
+                "stored": True,
+                "note": "句首引出真心话",
+                "cloze": "ぶっちゃけ",
+            }
         ])
         self.assertEqual(vocab[0]["note"], "口语缩约 / 说话人：冨田菜々風")
         # Duplicate text from Mond is skipped, distinct shorter/other Mond sentence is appended after subtitle clip.

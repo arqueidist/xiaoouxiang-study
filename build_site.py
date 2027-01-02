@@ -115,7 +115,12 @@ def collect_vocabulary(posts, feed, vocab):
                 seen_texts.add(key)
                 collection = item.get("collection") if isinstance(item.get("collection"), str) else ""
                 url = item.get("url") if isinstance(item.get("url"), str) else ""
-                static_examples.append({"text": text, "url": url.strip(), "collection": collection.strip(), "stored": True})
+                static_item = {"text": text, "url": url.strip(), "collection": collection.strip(), "stored": True}
+                if isinstance(item.get("note"), str) and item["note"].strip():
+                    static_item["note"] = item["note"].strip()
+                if isinstance(item.get("cloze"), str) and item["cloze"].strip():
+                    static_item["cloze"] = item["cloze"].strip()
+                static_examples.append(static_item)
         entry["freq"] = len(matched_posts)
         ordered = sorted(
             candidates.values(),

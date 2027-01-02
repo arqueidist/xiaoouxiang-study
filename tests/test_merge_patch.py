@@ -102,6 +102,49 @@ class MergePatchVocabTests(unittest.TestCase):
         self.assertEqual(len(vocab[0]["examples"]), 2)
         self.assertEqual(vocab[0]["note"], "语气强调")
 
+    def test_example_level_note_and_cloze_merge_and_backfill(self):
+        vocab = [
+            {
+                "word": "ツボる",
+                "reading": "つぼる",
+                "meaning": "戳中笑点",
+                "category": "口语表达",
+                "note": "已有主讲解",
+                "examples": [
+                    {"text": "もうめっちゃツボっちゃってさ。", "collection": "SR 直播 04:12", "url": ""},
+                ],
+            }
+        ]
+        mp.merge_vocab(vocab, [
+            {
+                "word": "ツボる",
+                "reading": "つぼる",
+                "meaning": "戳中笑点",
+                "category": "口语表达",
+                "examples": [
+                    {
+                        "text": "もうめっちゃツボっちゃってさ。",
+                        "collection": "SR 直播 04:12",
+                        "url": "",
+                        "note": "ツボってしまって 的口语缩约",
+                        "cloze": "ツボっちゃって",
+                    },
+                    {
+                        "text": "今の発言ツボった！",
+                        "collection": "油管直播 11:20",
+                        "url": "",
+                        "note": "过去式，瞬间戳中笑点",
+                        "cloze": "ツボった",
+                    },
+                ],
+            }
+        ], "2027-01-01")
+        self.assertEqual(vocab[0]["note"], "已有主讲解")
+        self.assertEqual(len(vocab[0]["examples"]), 2)
+        self.assertEqual(vocab[0]["examples"][0]["note"], "ツボってしまって 的口语缩约")
+        self.assertEqual(vocab[0]["examples"][0]["cloze"], "ツボっちゃって")
+        self.assertEqual(vocab[0]["examples"][1]["cloze"], "ツボった")
+
     def test_rejects_invalid_category_examples_and_note_shapes(self):
         base = {"word": "テスト", "reading": "てすと", "meaning": "测试", "category": "口语表达"}
         invalid_cases = [
@@ -111,6 +154,8 @@ class MergePatchVocabTests(unittest.TestCase):
             dict(base, examples=[{"text": "  ", "collection": "mc"}]),
             dict(base, examples=[{"text": "例文", "collection": 123}]),
             dict(base, examples=[{"text": "例文", "collection": "mc", "url": "javascript:alert(1)"}]),
+            dict(base, examples=[{"text": "例文", "collection": "mc", "note": 99}]),
+            dict(base, examples=[{"text": "例文", "collection": "mc", "cloze": ["x"]}]),
             dict(base, examples=[{"text": "例文", "collection": "mc", "extra": True}]),
             dict(base, note=123),
             dict(base, note=["list"]),

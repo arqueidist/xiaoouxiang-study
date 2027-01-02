@@ -29,15 +29,17 @@ def normalize_vocab_examples(value):
     if not isinstance(value, list):
         raise ValueError("examples 必须是数组")
     cleaned = []
-    seen = set()
+    seen = {}
     for item in value:
         if not isinstance(item, dict):
             raise ValueError("examples 的每一项必须是对象")
-        unknown = set(item) - {"text", "collection", "url"}
+        unknown = set(item) - {"text", "collection", "url", "note", "cloze"}
         if unknown:
             raise ValueError(f"examples 包含未知字段：{sorted(unknown)}")
         text = required_text(item, "text")
         collection = item.get("collection", "")
+        if collection is None:
+            collection = ""
         if not isinstance(collection, str):
             raise ValueError("examples[].collection 必须是字符串")
         collection = collection.strip()
@@ -54,11 +56,28 @@ def normalize_vocab_examples(value):
                     or (parts.port is not None and not 0 < parts.port < 65536)
                     or any(c.isspace() for c in url)):
                 raise ValueError(f"examples[].url 无效：{url}")
+        note = normalize_vocab_note(item.get("note"))
+        cloze = item.get("cloze", "")
+        if cloze is None:
+            cloze = ""
+        if not isinstance(cloze, str):
+            raise ValueError("examples[].cloze 必须是字符串")
+        cloze = cloze.strip()
         key = normalize("NFKC", text)
         if key in seen:
+            prev = seen[key]
+            if note and not prev.get("note"):
+                prev["note"] = note
+            if cloze and not prev.get("cloze"):
+                prev["cloze"] = cloze
             continue
-        seen.add(key)
-        cleaned.append({"text": text, "collection": collection, "url": url})
+        record = {"text": text, "collection": collection, "url": url}
+        if note:
+            record["note"] = note
+        if cloze:
+            record["cloze"] = cloze
+        seen[key] = record
+        cleaned.append(record)
     return cleaned
 
 
@@ -86,19 +105,25 @@ def merge_vocab(vocab, entries, today):
         if existing is not None:
             if examples:
                 current = list(existing.get("examples") or [])
-                seen = {
-                    normalize("NFKC", item["text"].strip())
-                    for item in current
-                    if isinstance(item, dict) and isinstance(item.get("text"), str) and item["text"].strip()
-                }
-                added = False
+                by_text = {}
+                for item in current:
+                    if isinstance(item, dict) and isinstance(item.get("text"), str) and item["text"].strip():
+                        by_text.setdefault(normalize("NFKC", item["text"].strip()), item)
+                changed = False
                 for ex in examples:
                     key = normalize("NFKC", ex["text"])
-                    if key not in seen:
+                    prev = by_text.get(key)
+                    if prev is None:
                         current.append(ex)
-                        seen.add(key)
-                        added = True
-                if added:
+                        by_text[key] = ex
+                        changed = True
+                    else:
+                        for field in ("collection", "url", "note", "cloze"):
+                            incoming = ex.get(field)
+                            if incoming and not (isinstance(prev.get(field), str) and prev[field].strip()):
+                                prev[field] = incoming
+                                changed = True
+                if changed:
                     existing["examples"] = current
             if note and not (isinstance(existing.get("note"), str) and existing["note"].strip()):
                 existing["note"] = note

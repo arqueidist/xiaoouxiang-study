@@ -8,6 +8,19 @@ const baseData = { groups: payload.groups, vocab: payload.vocab, notes: payload.
 const groups = [], vocab = [], localKey = "mond-notebook-local-patches";
 let localPatches = [];
 try { const saved = JSON.parse(localStorage.getItem(localKey) || "[]"); if (Array.isArray(saved)) localPatches = saved; } catch {}
+let captureInbox = [];
+try {
+  const savedInbox = JSON.parse(localStorage.getItem(CAPTURE_INBOX_KEY) || "[]");
+  if (Array.isArray(savedInbox)) {
+    captureInbox = savedInbox.map(item => { try { return normalizeCaptureItem(item); } catch { return null; } }).filter(Boolean);
+  }
+} catch {}
+const sessionImportWords = new Set();
+const lastBatchWords = new Set();
+function saveInbox() {
+  if (captureInbox.length) localStorage.setItem(CAPTURE_INBOX_KEY, JSON.stringify(captureInbox));
+  else localStorage.removeItem(CAPTURE_INBOX_KEY);
+}
 const memberKey = value => value.normalize("NFKC").toLowerCase().replace(/ß/g,"ss").replace(/ς/g,"σ");
 function findMember(group,name) {
   const key=memberKey(name), members=group?.members || [];
@@ -826,8 +839,8 @@ function renderUsageNote(container, note) {
   container.hidden = false;
 }
 
-function renderHighlightedQuote(target, text, term) {
-  const parts = typeof highlightTermParts === "function" ? highlightTermParts(text, term) : [{ text, hit: false }];
+function renderHighlightedQuote(target, text, term, extraForms = []) {
+  const parts = typeof highlightTermParts === "function" ? highlightTermParts(text, term, undefined, extraForms) : [{ text, hit: false }];
   const frag = document.createDocumentFragment();
   for (const part of parts) {
     if (part.hit) frag.append(element("mark", "term-hit", part.text));
@@ -840,8 +853,12 @@ function buildExampleFigure(example, term) {
   const figure = element("figure");
   const quote = element("blockquote");
   quote.lang = "ja";
-  renderHighlightedQuote(quote, example.text, term);
+  const extraForms = typeof example.cloze === "string" && example.cloze.trim() ? [example.cloze.trim()] : [];
+  renderHighlightedQuote(quote, example.text, term, extraForms);
   figure.append(quote, audioControls(example.text, "朗读原句"));
+  if (typeof example.note === "string" && example.note.trim()) {
+    figure.append(element("p", "example-note", example.note.trim()));
+  }
   const link = element("a", "", "查看原帖");
   link.target = "_blank";
   link.rel = "noopener noreferrer";
@@ -859,30 +876,64 @@ function buildExampleFigure(example, term) {
 }
 
 let dictating = false;
+let dictationCandidates = [];
+let dictationCandidateIndex = 0;
 const answerInput = byId("dictation-input");
 const result = byId("dictation-result");
 
-function renderDictation(term) {
-  const quote = makeCloze(term);
-  byId("dictation-quote").textContent = quote.masked;
+function currentDictationCandidate() {
+  return dictationCandidates[dictationCandidateIndex] || dictationCandidates[0] || null;
+}
+
+function renderDictationCandidate(term) {
+  const candidate = currentDictationCandidate();
+  if (!candidate) return;
+  const metaEl = byId("dictation-meta");
+  const sourceEl = byId("dictation-source");
+  const switchBtn = byId("dictation-switch");
+  const collection = typeof candidate.example?.collection === "string" ? candidate.example.collection.trim() : "";
+  if (sourceEl) sourceEl.textContent = collection;
+  if (switchBtn) {
+    switchBtn.hidden = dictationCandidates.length <= 1;
+    switchBtn.textContent = `换一句 (${dictationCandidateIndex + 1}/${dictationCandidates.length})`;
+  }
+  if (metaEl) metaEl.hidden = !collection && dictationCandidates.length <= 1;
+  byId("dictation-quote").textContent = candidate.masked;
   byId("dictation-meaning").textContent = term.meaning;
-  byId("dictation-audio").replaceChildren(audioControls(quote.text, "朗读原句"));
+  byId("dictation-audio").replaceChildren(audioControls(candidate.text, "朗读原句"));
   answerInput.value = "";
   result.textContent = "";
+  const exNoteEl = byId("dictation-example-note");
+  if (exNoteEl) { exNoteEl.textContent = ""; exNoteEl.hidden = true; }
   renderUsageNote(byId("dictation-usage"), "");
+}
+
+function renderDictation(term) {
+  dictationCandidates = typeof makeClozeCandidates === "function" ? makeClozeCandidates(term) : [];
+  dictationCandidateIndex = 0;
+  renderDictationCandidate(term);
 }
 
 function showAnswer(reveal) {
   if (!dictating || !deck.length) return;
   const term = deck[0];
-  const { correct, difference } = checkAnswer(term, answerInput.value);
+  const candidate = currentDictationCandidate();
+  const extraForms = candidate?.cloze ? [candidate.cloze] : [];
+  const { correct, difference } = checkAnswer(term, answerInput.value, undefined, extraForms);
   if (!reveal && !correct && !difference) {
-    result.textContent = "请先输入原词或假名。";
+    result.textContent = "请先输入原词、活用形或假名。";
     return;
   }
   const hint = reveal ? "答案" : correct ? "答对了" : `从第 ${difference} 个字符起不同`;
-  result.textContent = `${hint} · ${term.word}（${term.reading}）`;
+  const clozeLabel = candidate?.cloze && candidate.cloze !== term.word ? ` · 句中形：${candidate.cloze}` : "";
+  result.textContent = `${hint} · ${term.word}（${term.reading}）${clozeLabel}`;
   result.classList.toggle("miss", !reveal && !correct);
+  const exNoteEl = byId("dictation-example-note");
+  const exNote = typeof candidate?.example?.note === "string" ? candidate.example.note.trim() : "";
+  if (exNoteEl) {
+    exNoteEl.textContent = exNote ? `本句语境：${exNote}` : "";
+    exNoteEl.hidden = !exNote;
+  }
   renderUsageNote(byId("dictation-usage"), term.note);
   flipped = true;
   byId("flash-grades").hidden = false;
@@ -894,8 +945,17 @@ byId("dictation").addEventListener("submit", event => {
   showAnswer(false);
 });
 byId("reveal-answer").addEventListener("click", () => showAnswer(true));
+byId("dictation-switch")?.addEventListener("click", () => {
+  if (!dictating || !deck.length || dictationCandidates.length <= 1) return;
+  dictationCandidateIndex = (dictationCandidateIndex + 1) % dictationCandidates.length;
+  flipped = false;
+  byId("flash-grades").hidden = true;
+  renderDictationCandidate(deck[0]);
+});
 answerInput.addEventListener("input", () => {
   result.textContent = "";
+  const exNoteEl = byId("dictation-example-note");
+  if (exNoteEl) { exNoteEl.textContent = ""; exNoteEl.hidden = true; }
   renderUsageNote(byId("dictation-usage"), "");
   flipped = false;
   byId("flash-grades").hidden = true;
@@ -984,11 +1044,15 @@ function vocabCard(term) {
   return card;
 }
 
+function getRecentWords() {
+  return recentVocabSet(vocab, localPatches, sessionImportWords, Date.now());
+}
+
 function renderVocabBrowser(append = false) {
   const browser = byId("vocab-browser");
   if (!browser) return;
   const query = byId("vocab-search")?.value || "";
-  const matches = filterVocab(vocab, { category: vocabGroup, query, remembered, sort: vocabSort });
+  const matches = filterVocab(vocab, { category: vocabGroup, query, remembered, sort: vocabSort, recentWords: getRecentWords(), batchWords: lastBatchWords });
   const list = byId("vocab-list");
   if (append) list.append(...matches.slice(shownVocab - VOCAB_PAGE_SIZE, shownVocab).map(vocabCard));
   else list.replaceChildren(...matches.slice(0, shownVocab).map(vocabCard));
@@ -1071,16 +1135,45 @@ function renderDeck() {
 }
 
 function matchesGroup(term) {
-  return vocabGroup === "全部" || term.category === vocabGroup ||
-    (vocabGroup === "未掌握" && !remembered.has(term.word));
+  if (vocabGroup === "全部") return true;
+  if (vocabGroup === "本次导入") return lastBatchWords.has(term.word);
+  if (vocabGroup === "近期新收") return getRecentWords().has(term.word);
+  if (vocabGroup === "未掌握") return !remembered.has(term.word);
+  return term.category === vocabGroup;
+}
+
+function localPatchWordSet() {
+  const words = new Set();
+  for (const patch of localPatches) {
+    for (const v of patch?.vocab || []) {
+      if (typeof v?.word === "string" && v.word.trim()) words.add(v.word.trim());
+    }
+  }
+  return words;
 }
 
 function selectVocabGroup(group) {
   vocabGroup = group;
   dictating = practiceMode === "dictate";
   shownVocab = VOCAB_PAGE_SIZE;
-  const terms = vocab.filter(term => matchesGroup(term) && (!dictating || makeCloze(term)));
+  let terms = vocab.filter(term => matchesGroup(term) && (!dictating || makeCloze(term)));
+  if (group === "本次导入") {
+    const order = [...lastBatchWords];
+    terms = [...terms].sort((a, b) => order.indexOf(a.word) - order.indexOf(b.word));
+  } else if (group === "近期新收") {
+    const localWords = localPatchWordSet();
+    const rank = term => lastBatchWords.has(term.word) ? 0 : sessionImportWords.has(term.word) ? 1 : localWords.has(term.word) ? 2 : 3;
+    terms = [...terms].sort((a, b) => (rank(a) - rank(b)) || String(b.added_at || "").localeCompare(String(a.added_at || "")));
+  }
   deck = reviewQueue(terms, cards, remembered, Date.now(), flashMode === "all");
+  if (group === "本次导入" && lastBatchWords.size) {
+    const order = [...lastBatchWords];
+    deck = [...deck].sort((a, b) => order.indexOf(a.word) - order.indexOf(b.word));
+  } else if (group === "近期新收" && sessionImportWords.size) {
+    const freshBatch = deck.filter(term => sessionImportWords.has(term.word));
+    const rest = deck.filter(term => !sessionImportWords.has(term.word));
+    deck = [...freshBatch, ...rest];
+  }
   setChoices(byId("practice-modes"), practiceMode);
   setChoices(byId("flash-modes"), flashMode);
   setChoices(byId("vocab-groups"), group);
@@ -1128,6 +1221,22 @@ byId("open-backup").addEventListener("click", event => {
   panel.hidden = !panel.hidden;
   event.currentTarget.setAttribute("aria-expanded", !panel.hidden);
 });
+byId("export-full-backup")?.addEventListener("click", () => {
+  const status = byId("backup-status");
+  const serialized = encodeFullBackup(cards, remembered, localPatches, captureInbox);
+  const byteSize = new Blob([serialized]).size;
+  if (byteSize > MAX_FULL_BACKUP_BYTES) {
+    status.textContent = `完整备份体积（${(byteSize / 1048576).toFixed(1)} MB）超出单文件导入上限（${MAX_FULL_BACKUP_BYTES / 1048576} MB），请先清理旧补丁或分批导出。`;
+    return;
+  }
+  const blob = new Blob([serialized], { type: "application/json" });
+  const link = element("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `mond-full-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  status.textContent = "已导出完整本机备份。";
+});
 byId("export-progress").addEventListener("click", () => {
   const blob = new Blob([encodeProgress(cards, remembered)], { type: "application/json" });
   const link = element("a");
@@ -1145,28 +1254,78 @@ byId("progress-file").addEventListener("change", async event => {
   status.textContent = "";
   let next;
   try {
-    if (file.size > MAX_PROGRESS_BYTES) throw Error();
-    next = decodeProgress(await file.text());
+    if (file.size > MAX_FULL_BACKUP_BYTES) throw Error();
+    const rawText = await file.text();
+    next = decodeAnyBackup(rawText);
+    if (next.version === 1 && file.size > MAX_PROGRESS_BYTES) throw Error();
+    if (next.version === 2) {
+      // Dry-run patch overlay before touching localStorage so invalid patches can never brick startup.
+      const trial = JSON.parse(JSON.stringify(baseData));
+      for (const patch of next.localPatches) mergeOverlay(trial, patch);
+    }
   } catch {
-    status.textContent = "无法导入，请选择有效的 v1 闪卡备份（最大 2 MB）。原进度已保留。";
+    status.textContent = "无法导入，请选择有效的 v1 进度备份（≤2 MB）或 v2 完整备份（≤8 MB）。原进度已保留。";
     return;
   }
-  if (!confirm(`备份含 ${next.cards.size} 条调度记录、${next.remembered.size} 个已掌握词。替换本机闪卡进度？`)) return;
+  const summary = next.version === 2
+    ? `完整备份含 ${next.cards.size} 条调度记录、${next.remembered.size} 个已掌握词、${next.localPatches.length} 批本机私有补丁、${next.inbox.length} 条待精讲。替换本机数据？`
+    : `备份含 ${next.cards.size} 条调度记录、${next.remembered.size} 个已掌握词。替换本机闪卡进度？`;
+  if (!confirm(summary)) return;
+  const prevStorage = [SRS_KEY, "mond-notebook-vocab", localKey, CAPTURE_INBOX_KEY].map(key => {
+    try { return [key, localStorage.getItem(key)]; } catch { return [key, null]; }
+  });
+  const prevPatches = localPatches;
+  const prevInbox = captureInbox;
   try {
     persistProgress(next.cards, next.remembered);
+    if (next.version === 2) {
+      localPatches = next.localPatches;
+      saveLocal();
+      captureInbox = next.inbox;
+      saveInbox();
+    }
   } catch {
-    status.textContent = "无法写入浏览器存储，原进度已保留。";
+    localPatches = prevPatches;
+    captureInbox = prevInbox;
+    for (const [key, val] of prevStorage) {
+      try {
+        if (val === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, val);
+      } catch {}
+    }
+    status.textContent = "无法写入浏览器存储，已回滚并保留原数据。";
     return;
   }
   ({ cards, remembered } = next);
   studyDirty = true;
-  selectVocabGroup(vocabGroup);
-  status.textContent = "已恢复闪卡进度。";
+  if (next.version === 2) {
+    lastBatchWords.clear();
+    patchBridge.refresh();
+    document.dispatchEvent(new Event("mond-inbox-changed"));
+    status.textContent = "已恢复完整本机备份（进度、私有词条与待精讲）。";
+  } else {
+    selectVocabGroup(vocabGroup);
+    status.textContent = "已恢复闪卡进度。";
+  }
 });
 
 function rebuildVocabControls() {
   byId("vocab-groups").replaceChildren();
-  for(const group of ["全部",...new Set(vocab.map(term=>term.category)),"未掌握"]) {const choice=button(group,()=>selectVocabGroup(group)); choice.dataset.choice=group; byId("vocab-groups").append(choice);}
+  const recent = getRecentWords();
+  const categories = ["全部"];
+  if (lastBatchWords.size > 0) categories.push("本次导入");
+  if (recent.size > 0) categories.push("近期新收");
+  categories.push(...new Set(vocab.map(term => term.category)), "未掌握");
+  for (const group of categories) {
+    const label = group === "本次导入"
+      ? `🎯 本次导入 (${lastBatchWords.size})`
+      : group === "近期新收"
+        ? `✨ 近期新收 (${recent.size})`
+        : group;
+    const choice = button(label, () => selectVocabGroup(group));
+    choice.dataset.choice = group;
+    byId("vocab-groups").append(choice);
+  }
 }
 rebuildVocabControls();
 for (const control of byId("practice-modes").children) {
@@ -1205,7 +1364,7 @@ for (const control of byId("flash-modes").children) {
 document.addEventListener("keydown", event => {
   if (activeTab !== "flashcards" || practiceMode === "browse" || !deck.length || event.defaultPrevented || event.isComposing ||
       event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.isContentEditable ||
-      event.target.closest("input, textarea, select, dialog, [role=textbox]") || byId("sync-sheet").open) return;
+      event.target.closest("input, textarea, select, dialog, [role=textbox]") || byId("sync-sheet").open || byId("capture-sheet")?.open) return;
   if (!dictating && !event.target.closest(".audio-controls") && (event.code === "Space" || event.key === " ")) {
     event.preventDefault();
     if (!event.repeat) byId("flash-card").click();
@@ -1224,8 +1383,28 @@ selectVocabGroup("全部");
 
 const patchBridge={
   get patches(){return localPatches;}, groups,vocab,notes,feed,posts,url:normalizeUrl,findMember,
-  add(patch){localPatches.push(patch); try{saveLocal();}catch(e){localPatches.pop(); throw Error("无法保存本机补丁，请检查浏览器存储权限或空间");} this.refresh();},
-  clear(){localPatches=[]; saveLocal(); this.refresh();},
+  getInbox(){return captureInbox;},
+  setInbox(next){captureInbox=next; try{saveInbox();}catch{throw Error("无法保存待精讲列表，请检查浏览器存储权限或空间");} document.dispatchEvent(new Event("mond-inbox-changed"));},
+  markSessionWords(words){for(const w of words || []) if(typeof w==="string" && w.trim()) sessionImportWords.add(w.trim());},
+  startRecentStudy(words){
+    lastBatchWords.clear();
+    for(const w of words || []) if(typeof w==="string" && w.trim()) lastBatchWords.add(w.trim());
+    this.markSessionWords(words);
+    practiceMode="flip";
+    dictating=false;
+    flashMode="all";
+    rebuildVocabControls();
+    showTab("flashcards");
+    selectVocabGroup(lastBatchWords.size ? "本次导入" : getRecentWords().size ? "近期新收" : "全部");
+    window.scrollTo(0, 0);
+  },
+  add(patch){
+    localPatches.push(patch);
+    try{saveLocal();}catch(e){localPatches.pop(); throw Error("无法保存本机补丁，请检查浏览器存储权限或空间");}
+    this.markSessionWords((patch.vocab || []).map(v => v.word));
+    this.refresh();
+  },
+  clear(){localPatches=[]; sessionImportWords.clear(); lastBatchWords.clear(); saveLocal(); this.refresh();},
   refresh(){
     const next=JSON.parse(JSON.stringify(baseData)); for(const patch of localPatches) mergeOverlay(next,patch);
     groups.splice(0,groups.length,...next.groups); vocab.splice(0,vocab.length,...next.vocab); vocabByWord.clear(); vocab.forEach(v=>vocabByWord.set(v.word,v));

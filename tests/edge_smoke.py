@@ -244,6 +244,115 @@ def check_viewport(browser, url, width, height):
     click("#flash-card")
     click("#remember")
     assert legacy in state()["remembered"] and len(state()["remembered"]) == 2
+
+    # Mobile-first P0 video capture -> Gemini prompt -> local import -> recent study -> cloze switch -> v2 full backup.
+    click("#open-capture")
+    assert loc("#capture-sheet").is_visible()
+    loc("#capture-term").fill("ツボっちゃって")
+    loc("#capture-context").fill("もうめっちゃツボっちゃってさ。")
+    loc("#capture-source").fill("SR 直播")
+    loc("#capture-timecode").fill("04:12")
+    click("#capture-save")
+    assert loc("#capture-badge").inner_text() == "1"
+    assert loc("#capture-source").input_value() == "SR 直播"
+    page.evaluate("window.copied = null")
+    loc("#capture-term").fill("普通に気まずい")
+    loc("#capture-timecode").fill("08:30")
+    click("#capture-save-copy")
+    assert "视频遇词精讲包" in (page.evaluate("window.copied") or "")
+    check("capture-add", True)
+
+    click('#capture-tabs [data-choice="inbox"]')
+    assert loc("#capture-inbox-list .export-item").count() == 2
+    # Verify select-all / unselect-all toggle stays unselected and does not snap back.
+    click("#capture-select-all")
+    assert "已选 0/2 条" in loc("#capture-inbox-count").inner_text()
+    click("#capture-select-all")
+    assert "已选 2/2 条" in loc("#capture-inbox-count").inner_text()
+    page.evaluate("window.copied = null")
+    click("#capture-copy-prompt")
+    batch_prompt = page.evaluate("window.copied") or ""
+    assert "共 2 条" in batch_prompt and "examples[].cloze" in batch_prompt
+    check("capture-inbox", True)
+
+    click("#capture-go-import")
+    gemini_reply = (
+        "这里是 Gemini 的精讲说明：\n```json\n"
+        + json.dumps({
+            "vocab": [{
+                "word": "ツボる",
+                "reading": "つぼる",
+                "meaning": "戳中笑点",
+                "category": "口语表达",
+                "note": "用法：表示某件事正中自己笑点。\n语气：轻松口语。",
+                "examples": [
+                    {
+                        "text": "もうめっちゃツボっちゃってさ。",
+                        "collection": "🎬 视频摘录 · SR直播 04:12",
+                        "url": "",
+                        "cloze": "ツボっちゃって",
+                        "note": "ツボってしまって的口语缩约",
+                    },
+                    {
+                        "text": "今のツボるわ。",
+                        "collection": "🎬 视频摘录 · SR直播 09:00",
+                        "url": "",
+                    },
+                ],
+            }],
+            "profiles": [],
+            "notes": {},
+        }, ensure_ascii=False)
+        + "\n```"
+    )
+    loc("#capture-import-input").fill(gemini_reply)
+    click("#capture-import-parse")
+    assert loc("#capture-import-preview").is_visible()
+    click("#capture-import-local")
+    assert loc("#capture-study-new").is_visible()
+    assert loc("#capture-badge").is_hidden()
+    check("capture-import", True)
+
+    click("#capture-study-new")
+    assert loc("#capture-sheet").is_hidden()
+    assert loc("#flash-word").inner_text() == "ツボる"
+    assert "当前 1 张" in loc("#flash-status").inner_text()
+    click("#flash-card")
+    assert loc("#flash-examples .example-note").is_visible()
+    assert loc("#flash-examples .term-hit").first.inner_text() == "ツボっちゃって"
+
+    click('#practice-modes [data-choice="dictate"]')
+    assert loc("#dictation-quote").inner_text() == "もうめっちゃ____さ。"
+    assert loc("#dictation-switch").is_visible() and "1/2" in loc("#dictation-switch").inner_text()
+    click("#dictation-switch")
+    assert "2/2" in loc("#dictation-switch").inner_text() and "____" in loc("#dictation-quote").inner_text()
+    click("#dictation-switch")
+    loc("#dictation-input").fill("ツボっちゃって")
+    click("#dictation button[type=submit]")
+    assert "答对了" in loc("#dictation-result").inner_text()
+    assert loc("#dictation-example-note").is_visible()
+
+    # Full v2 backup roundtrip (progress + private local patch + inbox).
+    click("#open-capture")
+    click('#capture-tabs [data-choice="add"]')
+    loc("#capture-term").fill("待备份草稿")
+    click("#capture-save")
+    click("#close-capture")
+    if not loc("#flash-backup").is_visible():
+        click("#open-backup")
+    with page.expect_download() as full_dl:
+        click("#export-full-backup")
+    v2_data = json.loads(full_dl.value.path().read_text(encoding="utf8"))
+    assert v2_data["version"] == 2 and len(v2_data["localPatches"]) == 1 and len(v2_data["inbox"]) == 1
+    page.evaluate("localStorage.clear()")
+    page.reload()
+    click("#tab-flashcards")
+    assert loc("#capture-badge").is_hidden()
+    click("#open-backup")
+    page.once("dialog", lambda dialog: dialog.accept())
+    loc("#progress-file").set_input_files(full_dl.value.path())
+    page.wait_for_function("document.querySelector('#backup-status').textContent.includes('完整本机备份')")
+    assert loc("#capture-badge").inner_text() == "1"
     check("finished")
     context.close()
     print(f"{width}x{height}: four tabs, two posts, fallback, SRS, restore, offline reload, speech controls, dictation OK. "

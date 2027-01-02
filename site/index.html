@@ -16,11 +16,14 @@
   <div class="shell">
     <header class="masthead">
       <img src="./icon-192.png" width="42" height="42" alt="" class="brand-icon">
-      <div>
+      <div class="brand-copy">
         <div class="brand" lang="ja">推し語手帖</div>
         <div class="archive-meta"><span id="update-label"></span><span id="new-count"></span></div>
       </div>
-      <button type="button" id="open-sync" class="secondary header-sync" aria-haspopup="dialog" aria-controls="sync-sheet">⚙️ 导入/同步</button>
+      <div class="header-actions">
+        <button type="button" id="open-capture" class="primary header-capture" aria-haspopup="dialog" aria-controls="capture-sheet">＋ 随手记<span id="capture-badge" class="capture-badge" hidden>0</span></button>
+        <button type="button" id="open-sync" class="secondary header-sync" aria-haspopup="dialog" aria-controls="sync-sheet" aria-label="词库导入与同步">⚙️<span class="sync-btn-label"> 导入/同步</span></button>
+      </div>
     </header>
 
     <main>
@@ -114,10 +117,11 @@
           <button type="button" id="open-backup" class="secondary" aria-expanded="false" aria-controls="flash-backup">进度备份</button>
         </div>
         <div class="card" id="flash-backup" hidden>
-          <p class="sync-note">仅备份闪卡评分和已掌握词。导入会替换本机闪卡进度，建议先导出。</p>
+          <p class="sync-note">推荐使用「完整备份」（含闪卡进度、本机私有词条与待精讲草稿）；导入同时兼容旧版 v1 进度文件与新版 v2 完整备份。</p>
           <div class="import-actions">
-            <button type="button" id="export-progress" class="secondary">导出 JSON</button>
-            <button type="button" id="import-progress" class="secondary">导入 JSON</button>
+            <button type="button" id="export-full-backup" class="primary">导出完整备份</button>
+            <button type="button" id="export-progress" class="secondary">仅导进度 JSON</button>
+            <button type="button" id="import-progress" class="secondary">导入备份 JSON</button>
             <input type="file" id="progress-file" accept=".json,application/json" hidden>
           </div>
           <p id="backup-status" class="sync-note" role="status"></p>
@@ -164,15 +168,20 @@
           </button>
           <div id="flash-audio"></div>
           <form id="dictation" class="card" hidden>
+            <div id="dictation-meta" class="dictation-meta" hidden>
+              <span id="dictation-source" class="example-source"></span>
+              <button type="button" id="dictation-switch" class="secondary export-chip" hidden>换一句</button>
+            </div>
             <p id="dictation-quote" lang="ja"></p>
             <p id="dictation-meaning"></p>
             <div id="dictation-audio"></div>
             <div class="answer-row">
-              <input id="dictation-input" lang="ja" aria-label="填写挖空词" placeholder="输入原词或假名" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="256">
+              <input id="dictation-input" lang="ja" aria-label="填写挖空词" placeholder="输入原词、活用形或假名" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="256">
               <button type="submit" class="primary">核对</button>
               <button type="button" class="secondary" id="reveal-answer">看答案</button>
             </div>
             <p id="dictation-result" role="status"></p>
+            <div id="dictation-example-note" class="example-note" hidden></div>
             <div id="dictation-usage" class="flash-note" hidden></div>
           </form>
           <div id="flash-examples" class="card examples" hidden></div>
@@ -211,7 +220,81 @@
     </div>
   </aside>
 
-  <dialog id="sync-sheet" class="sync-sheet card" aria-labelledby="sync-title">
+  <dialog id="capture-sheet" class="sync-sheet card" closedby="any" aria-labelledby="capture-title">
+    <header class="sync-heading">
+      <h2 id="capture-title">🎬 视频遇词 · 随手记</h2>
+      <button type="button" id="close-capture" class="secondary">关闭</button>
+    </header>
+    <div id="capture-tabs" class="choices capture-tabs" role="group" aria-label="随手记步骤">
+      <button type="button" data-choice="add" aria-pressed="true">✏️ 记一条</button>
+      <button type="button" data-choice="inbox" aria-pressed="false">📋 待精讲 <span id="capture-inbox-tab-count"></span></button>
+      <button type="button" data-choice="import" aria-pressed="false">📥 贴回入库</button>
+    </div>
+
+    <form id="capture-add-panel" class="capture-panel" autocomplete="off">
+      <label class="field-group">
+        <span>听到的词 / 短句（必填）</span>
+        <input id="capture-term" type="text" lang="ja" placeholder="例如：ツボっちゃって / それな / 普通に気まずい" maxlength="300" autofocus>
+      </label>
+      <label class="field-group">
+        <span>整句上下文（选填）</span>
+        <textarea id="capture-context" rows="2" lang="ja" placeholder="可粘贴或简记整句，方便 Gemini 按语境精讲并生成挖空题" maxlength="1000"></textarea>
+      </label>
+      <div class="capture-meta-row">
+        <label class="field-group">
+          <span>视频来源（自动记住上次）</span>
+          <input id="capture-source" type="text" placeholder="例如：SR 直播 / 油管切片" maxlength="120">
+        </label>
+        <label class="field-group">
+          <span>时间点</span>
+          <input id="capture-timecode" type="text" placeholder="04:12" maxlength="32">
+        </label>
+      </div>
+      <div class="capture-actions">
+        <button type="submit" id="capture-save" class="primary">先存待精讲</button>
+        <button type="button" id="capture-save-copy" class="secondary">存并复制给 Gemini</button>
+      </div>
+      <p id="capture-add-status" class="sync-note" role="status" aria-live="polite"></p>
+      <textarea id="capture-add-fallback" class="prompt-fallback" rows="4" aria-label="Gemini 精讲提示词" readonly hidden></textarea>
+    </form>
+
+    <div id="capture-inbox-panel" class="capture-panel" hidden>
+      <div class="export-toolbar" role="group" aria-label="待精讲批量操作">
+        <button type="button" id="capture-select-all" class="secondary export-chip">全选</button>
+        <button type="button" id="capture-clear-checked" class="secondary export-chip">删除已选</button>
+        <span id="capture-inbox-count" class="export-count" aria-live="polite"></span>
+      </div>
+      <div id="capture-inbox-list" class="export-list" role="group" aria-label="待精讲词句列表"></div>
+      <p id="capture-inbox-empty" class="empty" hidden>还没有待精讲词条。切回「✏️ 记一条」随手记下看视频遇到的词吧。</p>
+      <button type="button" id="capture-copy-prompt" class="primary" disabled>📋 复制已选给 Gemini 精讲</button>
+      <button type="button" id="capture-go-import" class="secondary">下一步：贴回 Gemini 回复 →</button>
+      <p id="capture-inbox-status" class="sync-note" role="status" aria-live="polite"></p>
+      <textarea id="capture-inbox-fallback" class="prompt-fallback" rows="5" aria-label="视频遇词精讲包" readonly hidden></textarea>
+    </div>
+
+    <div id="capture-import-panel" class="capture-panel" hidden>
+      <p class="sync-note">直接粘贴 Gemini 整段回复，小站会自动提取 <code>patch.json</code>。私人/付费 FC 摘录请点「仅存本机」。</p>
+      <textarea id="capture-import-input" rows="5" placeholder="粘贴 Gemini 的整段精讲回复（会自动提取末尾 JSON 补丁）"></textarea>
+      <div class="import-actions">
+        <button type="button" id="capture-import-parse" class="secondary">解析并预览</button>
+        <button type="button" id="capture-import-clear" class="secondary">清空</button>
+      </div>
+      <div id="capture-import-preview" class="capture-preview" hidden></div>
+      <label id="capture-prune-wrap" class="switch-row capture-prune" hidden>
+        <span>入库后自动清理已勾选的待精讲条目</span>
+        <input id="capture-prune-inbox" type="checkbox" role="switch" checked>
+      </label>
+      <div class="capture-save-stack">
+        <button type="button" id="capture-import-local" class="primary" disabled>仅存本机立即复习（推荐 · 私有/FC 安全）</button>
+        <button type="button" id="capture-import-cloud" class="secondary" disabled>同步到公开云端词库（⚠️ 公开仓库可见）</button>
+      </div>
+      <button type="button" id="capture-study-new" class="primary" hidden>🎯 立即刷刚收录的新词</button>
+      <p id="capture-import-status" class="sync-note" role="status" aria-live="polite"></p>
+      <a id="capture-import-run-link" target="_blank" rel="noopener noreferrer" hidden>查看这次云端导入运行 ↗</a>
+    </div>
+  </dialog>
+
+  <dialog id="sync-sheet" class="sync-sheet card" closedby="any" aria-labelledby="sync-title">
     <header class="sync-heading">
       <h2 id="sync-title">词库导入与同步</h2>
       <button type="button" id="close-sync" class="secondary" autofocus>关闭</button>

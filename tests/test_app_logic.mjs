@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import logic from "../site/learning.js";
 
-const { normalizeUrl, learningUrl, formatAnalysis, schedule, reviewQueue, flashStats, encodeProgress, decodeProgress, loadFlashProgress, countMemberTags, resolveMemberNames, matchesSearchQuery, isPostUnread, VOCAB_CATEGORIES, normalizeVocabExamples, validateVocabEntry, isVocabPatchPending, mergeVocabEntry, parseUsageNote, filterVocab } = logic;
+const { normalizeUrl, learningUrl, formatAnalysis, schedule, reviewQueue, flashStats, encodeProgress, decodeProgress, encodeFullBackup, decodeAnyBackup, loadFlashProgress, countMemberTags, resolveMemberNames, matchesSearchQuery, isPostUnread, VOCAB_CATEGORIES, normalizeVocabExamples, validateVocabEntry, isVocabPatchPending, mergeVocabEntry, parseUsageNote, filterVocab, normalizeCaptureItem, formatVideoGeminiPrompt, recentVocabSet } = logic;
 const now = new Date(2026, 11, 12, 12).getTime();
 const day = 86400000;
 
@@ -327,4 +327,115 @@ test("highlightTermParts highlights inflected and compound term occurrences insi
   assert.deepEqual(practice.highlightTermParts("関係ない文", verb), [
     { text: "関係ない文", hit: false },
   ]);
+});
+
+test("video capture prompt, explicit example cloze/note, recent filter, and v2 full backup roundtrip", () => {
+  const item = normalizeCaptureItem({
+    term: "ツボっちゃって",
+    context: "もうめっちゃツボっちゃってさ",
+    source: "SR 直播",
+    timecode: "04:12",
+  }, now);
+  const prompt = formatVideoGeminiPrompt([item]);
+  assert.match(prompt, /视频遇词精讲包（共 1 条）/);
+  assert.match(prompt, /ツボっちゃって/);
+  assert.match(prompt, /SR 直播 04:12/);
+  assert.match(prompt, /examples\[\]\.cloze/);
+  assert.match(prompt, /examples\[\]\.note/);
+
+  const tsuboru = {
+    word: "ツボる",
+    reading: "つぼる",
+    meaning: "戳中笑点",
+    category: "口语表达",
+    note: "已有主讲解",
+    examples: [
+      {
+        text: "もうめっちゃツボっちゃってさ。",
+        collection: "🎬 视频摘录 · SR直播 04:12",
+        url: "",
+        cloze: "ツボっちゃって",
+        note: "ツボってしまって的口语缩约",
+      },
+      {
+        text: "今のツボるわ。",
+        collection: "Mond",
+        url: "",
+      },
+    ],
+  };
+  assert.doesNotThrow(() => validateVocabEntry(tsuboru));
+  const candidates = practice.makeClozeCandidates(tsuboru);
+  assert.equal(candidates.length, 2);
+  assert.equal(candidates[0].masked, "もうめっちゃ____さ。");
+  assert.equal(candidates[0].cloze, "ツボっちゃって");
+  assert.equal(practice.checkAnswer(tsuboru, "ツボっちゃって", undefined, [candidates[0].cloze]).correct, true);
+  assert.equal(practice.checkAnswer(tsuboru, "つぼっちゃって", undefined, [candidates[0].cloze]).correct, true);
+  assert.equal(practice.checkAnswer(tsuboru, "ツボる", undefined, [candidates[0].cloze]).correct, true);
+  assert.deepEqual(
+    practice.highlightTermParts("もうめっちゃツボっちゃってさ。", tsuboru, undefined, ["ツボっちゃって"]),
+    [{ text: "もうめっちゃ", hit: false }, { text: "ツボっちゃって", hit: true }, { text: "さ。", hit: false }]
+  );
+
+  // Backfilling note/cloze onto an already-stored example marks patch as updated and pending.
+  const list = [{
+    word: "ツボる",
+    reading: "つぼる",
+    meaning: "戳中笑点",
+    category: "口语表达",
+    note: "已有主讲解",
+    examples: [{ text: "もうめっちゃツボっちゃってさ。", collection: "🎬 视频摘录 · SR直播 04:12", url: "", stored: true }],
+  }];
+  assert.equal(isVocabPatchPending(tsuboru, list), true);
+  assert.equal(mergeVocabEntry(list, tsuboru, "2027-01-01"), "updated");
+  assert.equal(list[0].examples[0].cloze, "ツボっちゃって");
+  assert.equal(list[0].examples[0].note, "ツボってしまって的口语缩约");
+  assert.equal(list[0].examples.length, 2);
+
+  // Recent filter includes localPatches words and recent added_at.
+  const recent = recentVocabSet(
+    [{ word: "旧词", added_at: "2026-01-01" }, { word: "本周词", added_at: "2026-12-10" }],
+    [{ vocab: [tsuboru], profiles: [], notes: {} }],
+    new Set(["刚导入"]),
+    now
+  );
+  assert.equal(recent.has("ツボる"), true);
+  assert.equal(recent.has("刚导入"), true);
+  assert.equal(recent.has("本周词"), true);
+  assert.equal(recent.has("旧词"), false);
+  const filteredRecent = filterVocab(
+    [{ word: "旧词", category: "口语表达" }, { word: "ツボる", category: "口语表达" }],
+    { category: "近期新收", recentWords: recent }
+  );
+  assert.deepEqual(filteredRecent.map(t => t.word), ["ツボる"]);
+
+  // Full backup v2 roundtrip + v1 backwards compatibility.
+  const cards = new Map([["ツボる", schedule(null, 3, now)]]);
+  const remembered = new Set(["ツボる"]);
+  const v2 = encodeFullBackup(cards, remembered, [{ vocab: [tsuboru], profiles: [], notes: {} }], [item]);
+  const decodedV2 = decodeAnyBackup(v2);
+  assert.equal(decodedV2.version, 2);
+  assert.deepEqual(decodedV2.cards, cards);
+  assert.deepEqual(decodedV2.remembered, remembered);
+  assert.equal(decodedV2.localPatches.length, 1);
+  assert.equal(decodedV2.inbox.length, 1);
+  assert.equal(decodedV2.inbox[0].term, "ツボっちゃって");
+
+  const v1 = encodeProgress(cards, remembered);
+  const decodedV1 = decodeAnyBackup(v1);
+  assert.equal(decodedV1.version, 1);
+  assert.deepEqual(decodedV1.cards, cards);
+  assert.equal(decodedV1.localPatches, null);
+  assert.equal(decodedV1.inbox, null);
+  assert.throws(() => decodeAnyBackup('{"version":2,"cards":[],"remembered":[],"localPatches":"bad","inbox":[]}'));
+  // Reject malformed profiles or notes inside v2 localPatches so corrupted backups cannot brick startup.
+  assert.throws(() => decodeAnyBackup(JSON.stringify({
+    version: 2, cards: [], remembered: [], localPatches: [{ vocab: [], profiles: [{}], notes: {} }], inbox: [],
+  })));
+  assert.throws(() => decodeAnyBackup(JSON.stringify({
+    version: 2, cards: [], remembered: [], localPatches: [{ vocab: [], profiles: [], notes: { "not-a-url": { zh_summary: "x", gossip_point: "", study_worthy: true } } }], inbox: [],
+  })));
+  assert.throws(() => decodeAnyBackup(JSON.stringify({
+    version: 2, cards: [], remembered: [], localPatches: [{ vocab: [], profiles: [], notes: { "https://mond.how/q/1": { zh_summary: "", gossip_point: "", study_worthy: true } } }], inbox: [],
+  })));
 });
